@@ -1,9 +1,24 @@
 ---
 import SoftwareLayout from '../../layouts/SoftwareLayout.astro';
 import evidence from '../../../public/downloads/cloudos/verification.json';
+import benchmark from '../../../public/downloads/cloudos/benchmark.json';
 
 const downloads = '/downloads/cloudos/';
 const fanout = evidence.runs['browser-fanout'];
+const benchmarkModes = [
+  ['desktop', 'Desktop'],
+  ['cloudflare', 'Cloudflare'],
+  ['healthy', 'Cloudflare + Google'],
+  ['handoff', 'Forced handoff']
+] as const;
+const whole = new Intl.NumberFormat('en-US');
+const duration = (ms: number) => ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` :
+  ms >= 10 ? `${Math.round(ms)} ms` : `${ms.toFixed(2)} ms`;
+const medians = benchmark.sizes.map(samples => ({
+  samples,
+  modes: benchmarkModes.map(([mode]) => benchmark.groups.find(group => group.samples === samples && group.mode === mode)!)
+}));
+const slowdown = medians.map(({modes}) => 100 * (modes[2].medianMs / modes[1].medianMs - 1));
 const sources = [
   ['Cloudflare Durable Objects', 'https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/'],
   ['Durable Object alarms', 'https://developers.cloudflare.com/durable-objects/api/alarms/'],
@@ -12,6 +27,7 @@ const sources = [
   ['Cloudflare Workflows', 'https://blog.cloudflare.com/workflows-v2/'],
   ['Cloudflare Linux Sandbox lifecycle', 'https://developers.cloudflare.com/sandbox/concepts/lifetime/'],
   ['Google Cloud Free Tier', 'https://docs.cloud.google.com/free/docs/free-cloud-features'],
+  ['Google Cloud Shell pricing', 'https://cloud.google.com/shell/pricing'],
   ['Google Cloud budgets', 'https://docs.cloud.google.com/billing/docs/how-to/budgets'],
   ['Deno Deploy lifecycle and limits', 'https://docs.deno.com/deploy/usage/'],
   ['GitHub Actions billing', 'https://docs.github.com/en/billing/concepts/product-billing/github-actions'],
@@ -24,7 +40,7 @@ const sources = [
 <SoftwareLayout title="CloudOS" description="A persistent Linux desktop and a distributed batch system built with Cloudflare, Google Cloud, and processing contributed by connected devices." canonicalPath="/software/cloudos/" eyebrow="Independent systems build · November 2026" compactHeader>
   <article class="cloudos">
     <nav class="contents" aria-label="On this page">
-      <a href="#architecture">Architecture</a><a href="#desktop">Persistent desktop</a><a href="#jobs">Distributed jobs</a><a href="#verification">Verification</a><a href="#guardrails">Cost controls</a><a href="#reproduce">Source &amp; setup</a>
+      <a href="#architecture">Architecture</a><a href="#desktop">Persistent desktop</a><a href="#jobs">Distributed jobs</a><a href="#verification">Verification</a><a href="#benchmark">Benchmark</a><a href="#guardrails">Cost controls</a><a href="#reproduce">Source &amp; setup</a>
     </nav>
 
     <section aria-labelledby="architecture">
@@ -70,8 +86,31 @@ const sources = [
         <div><dt>4,096 samples across two runtimes</dt><dd>One engineering job completed with <strong>{fanout.unitsByRuntime['cf-edge']} Cloudflare pieces</strong> and <strong>{fanout.unitsByRuntime.browser} browser pieces</strong>. One coordinator produced the combined result.</dd></div>
         <div><dt>Two local native workers</dt><dd>The connectors compiled three Python modules and divided two unittest modules. Four tests passed. The two workers were separate containers on one desktop.</dd></div>
       </dl>
-      <p>The v1 proof booted real browser Linux, committed a checkpoint, and restored it in a fresh browser. The v2 cloud engineering and dataset work advanced after the submitting client exited. A validated performance or cost comparison against a single desktop is still open. No unattended v2 run across two independent cloud providers was recorded.</p>
+      <p>The v1 proof booted real browser Linux, committed a checkpoint, and restored it in a fresh browser. The v2 cloud engineering and dataset work advanced after the submitting client exited. In a later test, Cloudflare computed a piece without saving it. A manually started Google Cloud Shell worker completed that same piece after its lease expired. The coordinator accepted the new result and rejected the late Cloudflare submission.</p>
       <p>The design follows established work. MapReduce popularized splitting and reducing tasks, BOINC used volunteered machines, and Pando demonstrated personal browser-based volunteer computing. Cloudflare advertises coordination, retryable workflows and Linux sandboxes as building blocks. The contribution here is the implementation that brings browser participation, an independent queue, and a personal cloud desktop together with free-tier controls.</p>
+    </section>
+
+    <section aria-labelledby="benchmark">
+      <h2 id="benchmark">Cross-provider benchmark</h2>
+      <p><strong>All {benchmark.trials.total} trials completed. All {benchmark.trials.forcedHandoffs} forced handoffs recovered the exact unfinished piece with one extra attempt.</strong> The main benefit on these workloads was recovery. Healthy mixed-cloud runs took {Math.round(Math.min(...slowdown))}–{Math.round(Math.max(...slowdown))}% longer at the median than Cloudflare-only runs.</p>
+      <table class="benchmark-table">
+        <caption>Median completion time across {benchmark.repeats} trials per configuration and size</caption>
+        <thead><tr><th scope="col">Samples</th>{benchmarkModes.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+        <tbody>{medians.map(({samples, modes}) => (
+          <tr><th scope="row">{whole.format(samples)}</th>{modes.map(group => <td>{duration(group.medianMs)}</td>)}</tr>
+        ))}</tbody>
+      </table>
+      <h3>Test design</h3>
+      <p>Every configuration used the same cantilever Monte Carlo kernel, inputs, and seed for each paired trial. Each work unit contained 256 samples. A warm desktop Node process planned, executed, and reduced its pieces locally. Each cloud trial included submission, scheduler and network work, and retrieval of the final result. Cloudflare-only used two Cloudflare execution lanes. Healthy mixed mode used one Cloudflare lane and one Google Cloud Shell lane. All {benchmark.trials.cloud} cloud results matched their paired desktop references.</p>
+      <h3>Recovery timing</h3>
+      <p>In the forced case, Cloudflare saved its first piece and held back the second result. The Cloudflare lane waited while Google reclaimed the abandoned piece. Median time from observing the fault to receiving the replacement claim was <strong>{duration(benchmark.recoveryMs.median)}</strong> with a {benchmark.leaseMs / 1000}-second lease, ranging from {duration(benchmark.recoveryMs.min)} to {duration(benchmark.recoveryMs.max)}. Every late submission was rejected. Google Cloud Shell connection and runtime setup took {duration(benchmark.googleStartupMs)} separately. The measured recovery assumes an already connected Google worker.</p>
+      <h3>Resource use and scope</h3>
+      <p>The client counted {whole.format(benchmark.requests.client)} requests, including its readiness check. Cloudflare's analytics snapshot reported {whole.format(benchmark.requests.cloudflareAnalytics)} benchmark invocations and {duration(benchmark.cloudflareWorkerCpuMs)} of Worker CPU. Account Worker requests remained below the published daily Free allowance. The run used free Google Cloud Shell and an isolated SQLite Durable Object, with no R2 binding or plan change. Durable Object telemetry lagged the immediate snapshot. Both production deployments and the v1 VM stayed unchanged, and the benchmark endpoint was disabled afterward.</p>
+      <p>These measurements describe small, bounded workloads and a controlled failure. They show a reliable retry path and the latency it adds. Unattended Google startup and performance at larger job sizes remain open.</p>
+      <ul class="download-list">
+        <li><a href={downloads + 'benchmark-trials.csv'} download>Download all {benchmark.trials.total} trials</a><span>Per-run timing, worker counts, retries, and result checks · CSV</span></li>
+        <li><a href={downloads + 'benchmark.json'} download>Download the benchmark summary</a><span>Timing ranges, usage measurements, and methodology metadata · JSON</span></li>
+      </ul>
     </section>
 
     <section aria-labelledby="guardrails">
@@ -83,7 +122,7 @@ const sources = [
 
     <section aria-labelledby="reproduce">
       <h2 id="reproduce">Download and reproduce the build</h2>
-      <p>The archives include each version’s source tree, package lockfiles, configuration templates, provider adapters, tests, and setup notes. The v1 archive also includes the CloudOS-specific Aegis bridge, Linux firewall units, and pinned browser-emulator asset definitions. Provider targets use example identifiers. Owner credentials, saved desktops, raw session records and billing data remain private.</p>
+      <p>The archives include each version’s source tree, package lockfiles, configuration templates, provider adapters, tests, and setup notes. The v1 archive also includes the CloudOS-specific Aegis bridge, Linux firewall units, and pinned browser-emulator asset definitions. The v2 archive includes the handoff and benchmark harnesses in <code>proof/</code>. Provider targets use example identifiers. Owner credentials, saved desktops, raw session records and billing data remain private.</p>
       <ul class="download-list">
         {evidence.archives.map((archive, index) => (
           <li>
@@ -125,6 +164,10 @@ const sources = [
   dd { margin: 0; }
   .job-steps { padding-inline-start: 1.4rem; }
   .job-steps li + li { margin-top: .65rem; }
+  .benchmark-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1.25rem; font-variant-numeric: tabular-nums; }
+  .benchmark-table caption { text-align: left; margin-bottom: .5rem; }
+  .benchmark-table th, .benchmark-table td { border-bottom: 1px solid var(--line, currentColor); padding: .6rem .4rem; text-align: right; vertical-align: bottom; }
+  .benchmark-table th:first-child { text-align: left; }
   .download-list { padding: 0; list-style: none; }
   .download-list li { border: 1px solid var(--line, currentColor); margin-bottom: .65rem; padding: .8rem 1rem; }
   .download-list li > a { font-weight: 700; }
@@ -136,6 +179,8 @@ const sources = [
   .references li { break-inside: avoid; }
   @media (max-width: 42rem) {
     .architecture, .run-results, .providers > div { grid-template-columns: minmax(0, 1fr); }
+    .benchmark-table { font-size: .82rem; line-height: 1.3; }
+    .benchmark-table th, .benchmark-table td { padding: .5rem .2rem; }
     .references { columns: 1; }
   }
 </style>

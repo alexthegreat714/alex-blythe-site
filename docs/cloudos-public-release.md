@@ -32,4 +32,6 @@ npm test
 
 The suite verifies numerical reducers, persistence, access checks, lease fencing and native graph dependencies using local fixtures. Production browser and connector proofs in `scripts/` require your own disposable deployment and private operator configuration. Native workers additionally require Docker. Deno and GitHub runners are optional adapters with separate provider requirements.
 
+`proof/handoff/` and `proof/benchmark/` contain the isolated two-provider proof and timing harness. Read their setup guides before starting a new account-bound deployment. The website publishes all 60 benchmark trials as CSV and timing, methodology, and usage summaries as JSON.
+
 `verification.json` beside the website downloads contains the selected observed results from the original live runs. The source bundles use example hostnames, account and project identifiers, an empty identity registry, and no saved sessions, billing records, production credentials, VM images or checkpoints. Original unpublished proof records and runtime state are separate from the public package. Provider service definitions and source notices are preserved. See v1 `LICENSE` and the third-party notices included with v1.

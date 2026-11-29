@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "recordedDate": "2026-11-29",
+  "workload": {
+    "kernel": "v2-kernels-1",
+    "kind": "Cantilever Monte Carlo",
+    "samplesPerPiece": 256,
+    "initialSeed": 76130,
+    "seedPerRepeatIncrement": 1
+  },
+  "trials": {
+    "total": 60,
+    "desktop": 15,
+    "cloud": 45,
+    "forcedHandoffs": 15,
+    "cloudResultsMatchedReference": 45,
+    "lateResultsRejected": 15
+  },
+  "repeats": 5,
+  "sizes": [
+    1024,
+    4096,
+    8192
+  ],
+  "desktopRuntime": {
+    "node": "v22.23.5",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5800X 8-Core Processor",
+    "logicalCpus": 16
+  },
+  "cloudRuntime": {
+    "node": "v22.23.5",
+    "architecture": "x64",
+    "secondProvider": "Google Cloud Shell"
+  },
+  "leaseMs": 4000,
+  "googleStartupMs": 17003.7009,
+  "recoveryMs": {
+    "median": 4037.1326259999996,
+    "min": 4026.720591000001,
+    "max": 4056.0253940000002
+  },
+  "requests": {
+    "client": 1284,
+    "cloudflareAnalytics": 1275
+  },
+  "cloudflareWorkerCpuMs": 1451.368,
+  "usageNotes": "Cloudflare adaptive analytics snapshot. Durable Object counters lagged the immediate post-run reading. The test used free Cloud Shell, an isolated SQLite Durable Object, no R2 binding, and no plan change.",
+  "isolation": {
+    "v1VmUnchanged": true,
+    "productionV1AndV2WorkerDeploymentsUnchanged": true,
+    "benchmarkEndpointDisabled": true
+  },
+  "groups": [
+    {
+      "samples": 1024,
+      "mode": "desktop",
+      "medianMs": 0.21249999999999858,
+      "minMs": 0.20899999999998897,
+      "maxMs": 0.4539999999999935,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 0
+    },
+    {
+      "samples": 1024,
+      "mode": "cloudflare",
+      "medianMs": 280.7791060000018,
+      "minMs": 258.30228299999726,
+      "maxMs": 314.3383389999999,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 40
+    },
+    {
+      "samples": 1024,
+      "mode": "healthy",
+      "medianMs": 314.2138569999952,
+      "minMs": 302.076685,
+      "maxMs": 315.60874799999874,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 10,
+      "combinedRequests": 50
+    },
+    {
+      "samples": 1024,
+      "mode": "handoff",
+      "medianMs": 4389.744307000001,
+      "minMs": 4379.258801999997,
+      "maxMs": 4496.213507999997,
+      "medianRecoveryMs": 4035.229908999998,
+      "minRecoveryMs": 4026.720591000001,
+      "maxRecoveryMs": 4037.367603999999,
+      "combinedGooglePieces": 15,
+      "combinedRequests": 70
+    },
+    {
+      "samples": 4096,
+      "mode": "desktop",
+      "medianMs": 0.8252000000000024,
+      "minMs": 0.8020000000000067,
+      "maxMs": 0.9884999999999948,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 0
+    },
+    {
+      "samples": 4096,
+      "mode": "cloudflare",
+      "medianMs": 721.6630869999999,
+      "minMs": 701.4833750000034,
+      "maxMs": 784.810455999992,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 100
+    },
+    {
+      "samples": 4096,
+      "mode": "healthy",
+      "medianMs": 932.6091240000023,
+      "minMs": 859.9118330000056,
+      "maxMs": 1316.355906,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 40,
+      "combinedRequests": 140
+    },
+    {
+      "samples": 4096,
+      "mode": "handoff",
+      "medianMs": 4830.194718999999,
+      "minMs": 4791.398883999995,
+      "maxMs": 4871.468200999996,
+      "medianRecoveryMs": 4037.6377779999966,
+      "minRecoveryMs": 4031.0094129999998,
+      "maxRecoveryMs": 4040.946219999998,
+      "combinedGooglePieces": 45,
+      "combinedRequests": 160
+    },
+    {
+      "samples": 8192,
+      "mode": "desktop",
+      "medianMs": 1.7085000000000008,
+      "minMs": 1.6082000000000036,
+      "maxMs": 1.9084999999999965,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 0
+    },
+    {
+      "samples": 8192,
+      "mode": "cloudflare",
+      "medianMs": 1294.1615779999993,
+      "minMs": 1244.686185999999,
+      "maxMs": 1341.0125689999986,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 0,
+      "combinedRequests": 180
+    },
+    {
+      "samples": 8192,
+      "mode": "healthy",
+      "medianMs": 1713.4117069999993,
+      "minMs": 1610.9348200000004,
+      "maxMs": 1784.0181090000042,
+      "medianRecoveryMs": null,
+      "minRecoveryMs": null,
+      "maxRecoveryMs": null,
+      "combinedGooglePieces": 80,
+      "combinedRequests": 260
+    },
+    {
+      "samples": 8192,
+      "mode": "handoff",
+      "medianMs": 5366.239039000007,
+      "minMs": 5353.033280999996,
+      "maxMs": 5417.938687999995,
+      "medianRecoveryMs": 4038.172151000006,
+      "minRecoveryMs": 4036.559592000005,
+      "maxRecoveryMs": 4056.0253940000002,
+      "combinedGooglePieces": 85,
+      "combinedRequests": 280
+    }
+  ]
+}

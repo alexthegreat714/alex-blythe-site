@@ -9,9 +9,9 @@
     },
     {
       "file": "cloudos-v2-source.zip",
-      "files": 35,
-      "bytes": 86603,
-      "sha256": "c95852c09116d1ec296873ad58cfbb9f585cb5fa376ddcad5db73fef771d85b0"
+      "files": 45,
+      "bytes": 105351,
+      "sha256": "26eaef2c093679ca57ded4fe438822846189fad49fc225ffe5ba73c25885f79c"
     }
   ],
   "description": "Selected outputs from recorded v2 execution. Private job identifiers and session data removed.",
@@ -25,7 +25,7 @@
         "cf-edge": 48
       },
       "result": {
-        "model": "Linear Euler\u2013Bernoulli cantilever, independent lognormal input uncertainty; SI units",
+        "model": "Linear Euler–Bernoulli cantilever, independent lognormal input uncertainty; SI units",
         "scenarios": [
           {
             "name": "Design 0",
@@ -122,7 +122,7 @@
         "cf-edge": 8
       },
       "result": {
-        "model": "Linear Euler\u2013Bernoulli cantilever, independent lognormal input uncertainty; SI units",
+        "model": "Linear Euler–Bernoulli cantilever, independent lognormal input uncertainty; SI units",
         "scenarios": [
           {
             "name": "Cross-runtime reference",
@@ -141,5 +141,35 @@
         ]
       }
     }
+  },
+  "independentCloudHandoff": {
+    "recordedDate": "2026-11-29",
+    "samples": 1024,
+    "completedPieces": 4,
+    "cloudflareCommittedPiece": 0,
+    "googleRetriedPiece": 2,
+    "googleRetryAttempt": 2,
+    "staleCloudflareCompletionRejected": true,
+    "resultMatchesReference": true,
+    "finalResult": {
+      "model": "Linear Eulerâ€“Bernoulli cantilever, independent lognormal input uncertainty; SI units",
+      "scenarios": [
+        {
+          "name": "Beam handoff",
+          "samples": 1024,
+          "meanDeflectionM": 0.01030880896684698,
+          "stdDeflectionM": 0.002655705168855965,
+          "minDeflectionM": 0.004599965439581046,
+          "maxDeflectionM": 0.019368694741393834,
+          "exceedances": 508,
+          "exceedanceProbability": 0.49609375,
+          "confidence95": [
+            0.4655415638200733,
+            0.5266751357180656
+          ]
+        }
+      ]
+    },
+    "secondWorkerManuallyStarted": true
   }
 }
