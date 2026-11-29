@@ -1,0 +1,141 @@
+---
+import SoftwareLayout from '../../layouts/SoftwareLayout.astro';
+import evidence from '../../../public/downloads/cloudos/verification.json';
+
+const downloads = '/downloads/cloudos/';
+const fanout = evidence.runs['browser-fanout'];
+const sources = [
+  ['Cloudflare Durable Objects', 'https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/'],
+  ['Durable Object alarms', 'https://developers.cloudflare.com/durable-objects/api/alarms/'],
+  ['Cloudflare Workers limits', 'https://developers.cloudflare.com/workers/platform/limits/'],
+  ['Cloudflare R2 pricing', 'https://developers.cloudflare.com/r2/pricing/'],
+  ['Cloudflare Workflows', 'https://blog.cloudflare.com/workflows-v2/'],
+  ['Cloudflare Linux Sandbox lifecycle', 'https://developers.cloudflare.com/sandbox/concepts/lifetime/'],
+  ['Google Cloud Free Tier', 'https://docs.cloud.google.com/free/docs/free-cloud-features'],
+  ['Google Cloud budgets', 'https://docs.cloud.google.com/billing/docs/how-to/budgets'],
+  ['Deno Deploy lifecycle and limits', 'https://docs.deno.com/deploy/usage/'],
+  ['GitHub Actions billing', 'https://docs.github.com/en/billing/concepts/product-billing/github-actions'],
+  ['Pando research paper', 'https://www.dpss.inesc-id.pt/~mpc/pubs/pando.pdf'],
+  ['Google MapReduce paper', 'https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/'],
+  ['Berkeley BOINC', 'https://boinc.berkeley.edu/central/'],
+];
+---
+
+<SoftwareLayout title="CloudOS" description="A persistent Linux desktop and a distributed batch system built with Cloudflare, Google Cloud, and processing contributed by connected devices." canonicalPath="/software/cloudos/" eyebrow="Independent systems build · November 2026" compactHeader>
+  <article class="cloudos">
+    <nav class="contents" aria-label="On this page">
+      <a href="#architecture">Architecture</a><a href="#desktop">Persistent desktop</a><a href="#jobs">Distributed jobs</a><a href="#verification">Verification</a><a href="#guardrails">Cost controls</a><a href="#reproduce">Source &amp; setup</a>
+    </nav>
+
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">One interface for a desktop and background jobs</h2>
+      <p>The goal was to start work from a phone, close the browser or turn off the home computer, and come back to saved work. I built the desktop first and kept it as <strong>v1</strong>. I then built <strong>v2</strong> as a separate scheduler for jobs that could actually be divided across providers and devices. Each version has its own deployment and state.</p>
+      <div class="architecture" aria-label="CloudOS execution paths">
+        <div><strong>v1 · Personal computer</strong><span>Browser or Aegis → Cloudflare Pages and Worker → private Ubuntu viewer</span><span>Google persistent disk holds the native desktop. Private R2 holds shared files and browser checkpoints.</span></div>
+        <div><strong>v2 · Batch processing</strong><span>Browser or CLI → Cloudflare Worker → SQLite Durable Object → eligible workers</span><span>The coordinator records each result and combines completed pieces. The job record stays available after the workers disconnect.</span></div>
+      </div>
+      <dl class="providers">
+        <div><dt>Custom CloudOS software</dt><dd>Dashboards, access handoff, job recipes, worker selection, recovery, usage reporting and power controls.</dd></div>
+        <div><dt>Cloudflare</dt><dd>Pages and Workers host the interfaces and APIs. Durable Objects coordinate state and alarms. R2 stores v1 object data. v2 portable work can run on Cloudflare.</dd></div>
+        <div><dt>Google Cloud</dt><dd>An Iowa e2-micro instance with 1 GB RAM and a 30 GB standard persistent disk hosts Ubuntu and the local Codex CLI process.</dd></div>
+        <div><dt>GitHub and Deno</dt><dd>GitHub holds version history and build workflows. Deno is a limited v1 fallback. Their optional v2 compute adapters were prepared without a completed cloud execution proof.</dd></div>
+        <div><dt>Connected devices and OpenAI</dt><dd>A device supplies CPU for v86 and can contribute to v2 through a Web Worker or a native connector. Codex model calls use the separate OpenAI service.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="desktop">
+      <h2 id="desktop">How v1 keeps a desktop and files</h2>
+      <p>Ubuntu runs X and Openbox inside Google Cloud. A loopback VNC server feeds a browser viewer over an authenticated tunnel. Closing the viewer leaves Linux running. Stopping the VM ends Linux processes and retains files on the persistent disk. When the VM starts again its configured services start new processes.</p>
+      <p>The browser Linux option is a separate x86 guest running in <code>v86</code>. The browser stops the emulator before saving CPU, memory, device, disk and shared-filesystem state. The client uploads independently checked chunks to private R2. The coordinator publishes a checkpoint only after verifying every chunk. A fresh browser restores the saved state only with a matching emulator and guest build. One active writer lease prevents competing saves.</p>
+      <p><strong>Cloud</strong> is the native Ubuntu desktop with background service available when network policy permits. <strong>Device</strong> stops the native VM and restores the supported browser guest on the connected device. <strong>Sleep</strong> pauses managed processing and retains the disk, committed checkpoints, and web controls. A device switch changes which environment runs. Native Ubuntu memory and processes stay with that VM.</p>
+      <p>Aegis provides an optional private entry point and an embedded viewer. The Cloudflare control page has its own owner session and can operate with the home Aegis host offline. The downloadable reference keeps the owner gate enabled. The native desktop and stored checkpoints belong to the operator’s own deployment.</p>
+    </section>
+
+    <section aria-labelledby="jobs">
+      <h2 id="jobs">How v2 divides a real job</h2>
+      <ol class="job-steps">
+        <li><strong>Validate and split.</strong> A versioned recipe validates the inputs and chooses a bounded shard plan. The beam kernel assigns 256 samples to each piece and uses deterministic seeds so a retry reproduces the same sample stream.</li>
+        <li><strong>Lease work to an eligible runtime.</strong> Cloudflare can run portable kernels. A connected browser can opt in and claim compatible pieces through a Web Worker. Native build and test stages use a registered connector and respect their build dependencies.</li>
+        <li><strong>Retry unfinished pieces.</strong> The coordinator records each lease and issues a delivery token that becomes invalid when the lease is replaced. An expired piece can retry, and a duplicate completion cannot increase the job totals. A Durable Object alarm can advance a cloud job in the background.</li>
+        <li><strong>Reduce and retain.</strong> Engineering pieces return sample statistics and exceedance counts. Dataset pieces return grouped statistics for the final regression. The coordinator reduces those summaries and retains the results independently of the page that submitted the work.</li>
+      </ol>
+      <p>The shared portable kernels are in <code>lib/kernels.mjs</code>. The build copies the same implementation into the browser and Deno adapters. <code>worker/index.js</code> contains the coordinator and queue, <code>public/device.js</code> runs browser work, and <code>native/</code> contains the connector. Native test code runs in disposable containers with bounded CPU, memory, time and output, without network access or host credentials.</p>
+    </section>
+
+    <section aria-labelledby="verification">
+      <h2 id="verification">What ran</h2>
+      <dl class="run-results">
+        <div><dt>12,288 samples</dt><dd>Cloudflare completed 48 pieces for a three-design cantilever beam sweep and returned deflection and exceedance estimates.</dd></div>
+        <div><dt>8,192 observations</dt><dd>Cloudflare completed 64 dataset pieces. Both synthetic data groups recovered slope 2.5, intercept 7, and R² of 1.</dd></div>
+        <div><dt>4,096 samples across two runtimes</dt><dd>One engineering job completed with <strong>{fanout.unitsByRuntime['cf-edge']} Cloudflare pieces</strong> and <strong>{fanout.unitsByRuntime.browser} browser pieces</strong>. One coordinator produced the combined result.</dd></div>
+        <div><dt>Two local native workers</dt><dd>The connectors compiled three Python modules and divided two unittest modules. Four tests passed. The two workers were separate containers on one desktop.</dd></div>
+      </dl>
+      <p>The v1 proof booted real browser Linux, committed a checkpoint, and restored it in a fresh browser. The v2 cloud engineering and dataset work advanced after the submitting client exited. A validated performance or cost comparison against a single desktop is still open. No unattended v2 run across two independent cloud providers was recorded.</p>
+      <p>The design follows established work. MapReduce popularized splitting and reducing tasks, BOINC used volunteered machines, and Pando demonstrated personal browser-based volunteer computing. Cloudflare advertises coordination, retryable workflows and Linux sandboxes as building blocks. The contribution here is the implementation that brings browser participation, an independent queue, and a personal cloud desktop together with free-tier controls.</p>
+    </section>
+
+    <section aria-labelledby="guardrails">
+      <h2 id="guardrails">Free allowances, spending controls and capacity</h2>
+      <p>Four infrastructure account sets are involved in the original build. Cloudflare provides the edge services, Google Cloud provides the VM and disk, GitHub provides source hosting and CI, and Deno provides optional fallback execution. Their allowances and reset periods differ. OpenAI is a separate account. Google’s recurring eligible VM and disk allowances are separate from its introductory trial credit. R2 and Google resources can incur overages on billing-enabled accounts.</p>
+      <p>v1 uses three protections. Instance-scoped Google VPC rules can close outbound networking during maintenance. A Linux <code>nftables</code> rule enforces an explicitly reserved monthly IP byte allowance, with zero public access if no valid allowance is present. A systemd timer records the quota, and an external Cloudflare check can request Sleep when Google traffic readings exceed its threshold or cannot be verified. The app records usage separately from provider billing. Each provider’s usage and other resources on the account still matter.</p>
+      <p>A November 29 protected boot verified both IP families blocked at the guest, loopback still worked, and the local Ubuntu and Codex CLI services started. The zero-egress state also prevented the remote viewer and model calls. Running a native Linux workload unattended still depends on one small VM, its memory and available egress. Cloudflare Workers Free limits a standard HTTP invocation to short CPU bursts, so the v2 scheduler relies on explicitly bounded pieces. Deno’s announced Deploy sunset makes the adapter optional for long-term reproduction.</p>
+    </section>
+
+    <section aria-labelledby="reproduce">
+      <h2 id="reproduce">Download and reproduce the build</h2>
+      <p>The archives include each version’s source tree, package lockfiles, configuration templates, provider adapters, tests, and setup notes. The v1 archive also includes the CloudOS-specific Aegis bridge, Linux firewall units, and pinned browser-emulator asset definitions. Provider targets use example identifiers. Owner credentials, saved desktops, raw session records and billing data remain private.</p>
+      <ul class="download-list">
+        {evidence.archives.map((archive, index) => (
+          <li>
+            <a href={downloads + archive.file} download>Download CloudOS v{index + 1} source ZIP</a>
+            <span>{archive.files} files · {Math.round(archive.bytes / 1024)} KiB</span>
+            <details><summary>SHA-256 checksum</summary><code>{archive.sha256}</code></details>
+          </li>
+        ))}
+        <li><a href={downloads + 'verification.json'} download>Download the verification records</a><span>Observed v2 outputs and work counts by runtime · JSON</span></li>
+        <li><a href={downloads + 'reproduction.md'} download>Download the reproduction guide</a><span>Local tests, service bindings and deployment order · Markdown</span></li>
+      </ul>
+      <ol class="job-steps">
+        <li><strong>Run the local build first.</strong> Extract the archive and read <code>PUBLIC-RELEASE.md</code>. Install Node.js 22 and run <code>npm ci</code>. In v1, fetch the pinned emulator assets with <code>npm run assets</code>. Run <code>npm run build</code> and <code>npm test</code> in each version.</li>
+        <li><strong>Verify state and work locally.</strong> For v1, install Playwright Chromium and run <code>npm run proof</code> to boot the guest and exercise a save and restore. For v2, the local tests check numerical reduction, retry fencing and persisted state. Docker is needed for the native connector.</li>
+        <li><strong>Connect your own providers.</strong> v1 needs a private Standard R2 bucket, the Worker and its SQLite Durable Object, then the Pages project that binds to that Worker. v2 uses its own Worker, assets and SQLite Durable Object. Replace example origins and resource IDs, create private credentials, and test with disposable data before enrolling an Ubuntu VM or extra worker.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="references">
+      <h2 id="references">Technical references</h2>
+      <ul class="references">{sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </section>
+  </article>
+</SoftwareLayout>
+
+<style>
+  .cloudos { max-width: 72rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; line-height: 1.65; }
+  .cloudos section { padding-block: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--line, currentColor); }
+  .cloudos section h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 1rem; }
+  .cloudos section p, .job-steps { max-width: 81ch; }
+  .cloudos a { text-underline-offset: .18em; }
+  .contents { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; padding-block: 1.25rem; }
+  .architecture, .run-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.25rem; }
+  .architecture > div, .run-results > div { border: 1px solid var(--line, currentColor); padding: 1rem; min-width: 0; }
+  .architecture strong, .architecture span { display: block; }
+  .architecture span + span { margin-top: .55rem; }
+  .providers > div { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: .6rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line, currentColor); }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .job-steps { padding-inline-start: 1.4rem; }
+  .job-steps li + li { margin-top: .65rem; }
+  .download-list { padding: 0; list-style: none; }
+  .download-list li { border: 1px solid var(--line, currentColor); margin-bottom: .65rem; padding: .8rem 1rem; }
+  .download-list li > a { font-weight: 700; }
+  .download-list span { display: block; }
+  .download-list details { margin-top: .4rem; }
+  .download-list summary { cursor: pointer; }
+  .download-list code { overflow-wrap: anywhere; }
+  .references { columns: 2; padding-inline-start: 1.2rem; }
+  .references li { break-inside: avoid; }
+  @media (max-width: 42rem) {
+    .architecture, .run-results, .providers > div { grid-template-columns: minmax(0, 1fr); }
+    .references { columns: 1; }
+  }
+</style>

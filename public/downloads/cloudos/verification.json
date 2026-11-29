@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "archives": [
+    {
+      "file": "cloudos-v1-source.zip",
+      "files": 203,
+      "bytes": 526606,
+      "sha256": "f1349a84f661b2e9a0c29fc34d5f895e1f03ac745d77087fb1e89fda834ea0c0"
+    },
+    {
+      "file": "cloudos-v2-source.zip",
+      "files": 35,
+      "bytes": 86603,
+      "sha256": "c95852c09116d1ec296873ad58cfbb9f585cb5fa376ddcad5db73fef771d85b0"
+    }
+  ],
+  "description": "Selected outputs from recorded v2 execution. Private job identifiers and session data removed.",
+  "recordedDate": "2026-11-21",
+  "runs": {
+    "engineering": {
+      "status": "done",
+      "completed": 48,
+      "total": 48,
+      "unitsByRuntime": {
+        "cf-edge": 48
+      },
+      "result": {
+        "model": "Linear Euler\u2013Bernoulli cantilever, independent lognormal input uncertainty; SI units",
+        "scenarios": [
+          {
+            "name": "Design 0",
+            "samples": 4096,
+            "meanDeflectionM": 0.020636966565175423,
+            "stdDeflectionM": 0.005386537624316659,
+            "minDeflectionM": 0.007646128201116783,
+            "maxDeflectionM": 0.053221798923281216,
+            "exceedances": 4084,
+            "exceedanceProbability": 0.9970703125,
+            "confidence95": [
+              0.9948858189486065,
+              0.9983232845445627
+            ]
+          },
+          {
+            "name": "Design 1",
+            "samples": 4096,
+            "meanDeflectionM": 0.010318483282587712,
+            "stdDeflectionM": 0.0026932688121583297,
+            "minDeflectionM": 0.0038230641005583916,
+            "maxDeflectionM": 0.026610899461640608,
+            "exceedances": 2069,
+            "exceedanceProbability": 0.505126953125,
+            "confidence95": [
+              0.48981762867527984,
+              0.5204266695434611
+            ]
+          },
+          {
+            "name": "Design 2",
+            "samples": 4096,
+            "meanDeflectionM": 0.005159241641293856,
+            "stdDeflectionM": 0.0013466344060791649,
+            "minDeflectionM": 0.0019115320502791958,
+            "maxDeflectionM": 0.013305449730820304,
+            "exceedances": 17,
+            "exceedanceProbability": 0.004150390625,
+            "confidence95": [
+              0.0025929558322744703,
+              0.006637059298066176
+            ]
+          }
+        ]
+      }
+    },
+    "dataset": {
+      "status": "done",
+      "completed": 64,
+      "total": 64,
+      "unitsByRuntime": {
+        "cf-edge": 64
+      },
+      "result": {
+        "rows": 8192,
+        "validRows": 8192,
+        "missingRows": 0,
+        "groups": {
+          "B": {
+            "count": 4096,
+            "meanX": 4095,
+            "meanY": 10244.5,
+            "slope": 2.5,
+            "intercept": 7,
+            "rSquared": 1
+          },
+          "A": {
+            "count": 4096,
+            "meanX": 4096,
+            "meanY": 10247,
+            "slope": 2.5,
+            "intercept": 7,
+            "rSquared": 1
+          }
+        }
+      }
+    },
+    "coding": {
+      "status": "done",
+      "completed": 3,
+      "total": 3,
+      "unitsByRuntime": {
+        "native-a": 2,
+        "native-b": 1
+      },
+      "passed": true
+    },
+    "browser-fanout": {
+      "status": "done",
+      "completed": 16,
+      "total": 16,
+      "unitsByRuntime": {
+        "browser": 8,
+        "cf-edge": 8
+      },
+      "result": {
+        "model": "Linear Euler\u2013Bernoulli cantilever, independent lognormal input uncertainty; SI units",
+        "scenarios": [
+          {
+            "name": "Cross-runtime reference",
+            "samples": 4096,
+            "meanDeflectionM": 0.010231135440910071,
+            "stdDeflectionM": 0.0026145662785775356,
+            "minDeflectionM": 0.004469247514529495,
+            "maxDeflectionM": 0.025206559240750707,
+            "exceedances": 1995,
+            "exceedanceProbability": 0.487060546875,
+            "confidence95": [
+              0.4717724681518439,
+              0.5023728744389528
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
