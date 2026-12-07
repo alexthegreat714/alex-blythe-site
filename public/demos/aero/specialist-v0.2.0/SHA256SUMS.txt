@@ -1,0 +1,4 @@
+e14708ad1b2a4086461bdc26e015d94c52d5698bc5a2092e9288d49160393d3f  aerofea-specialist-v0.2.0-bundle.zip
+7e33a32fc2fb05a3003ae22003c557ea43d526c4188b2c7dee1a76706577aeed  aerofea-specialist-v0.2.0-source.zip
+0dd265203c53b8f66cf2d13dab30b789b0af54f35b4ba13de6f6fb69cd1f6283  BENCHMARK_SUMMARY.json
+04633ede671d3e6da309926d0ec5881b7288377ede77b1888f5d8c290ab385d9  adapter_model.safetensors

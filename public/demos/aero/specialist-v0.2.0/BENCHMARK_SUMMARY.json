@@ -1,0 +1,49 @@
+{
+  "schema": "aero.fea.specialist.open_source_release.v1",
+  "version": "0.2.0",
+  "adapter_id": "candidate002",
+  "base_model": "Qwen/Qwen2.5-14B-Instruct",
+  "base_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "licenses": {
+    "pipeline_and_adapter": "MIT",
+    "base_model": "Apache-2.0"
+  },
+  "quantization_runtime": {
+    "default_dtype": "nf4",
+    "measured_vram_reserved_mib": 9666.0,
+    "recommended_gpu": "16 GB NVIDIA GPU (e.g., RTX A4000) or 30+ GB for bf16"
+  },
+  "offline_comparison_864": {
+    "named_240": {
+      "base_full_schema": 69,
+      "candidate002_full_schema": 240,
+      "base_exact_material": 232,
+      "candidate002_exact_material": 240,
+      "base_parse_failures": 8,
+      "candidate002_parse_failures": 0,
+      "base_filled_missing_modulus": 23,
+      "candidate002_filled_missing_modulus": 0
+    },
+    "heldout_48": {
+      "repeats": 2,
+      "base_full_schema": 20,
+      "candidate002_full_schema": 45,
+      "base_exact_material": 40,
+      "candidate002_exact_material": 47
+    },
+    "historical_48": {
+      "repeats": 2,
+      "base_full_schema": 24,
+      "candidate002_full_schema": 43,
+      "base_exact_material": 48,
+      "candidate002_exact_material": 48
+    }
+  },
+  "material_identity_guard_replay_864": {
+    "outputs_replayed": 864,
+    "unsupported_material_in_raw_outputs": 18,
+    "unsupported_caught_by_guard": 18,
+    "unsupported_missed_by_guard": 0,
+    "regressions_vs_original_guard_correctly_admitted": 0
+  }
+}

@@ -1,0 +1,69 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+const release = 'https://github.com/alexthegreat714/alex-blythe-site/releases/download/aerofea-specialist-v0.2.0/';
+const demoBase = '/demos/aero/specialist-v0.2.0/';
+---
+<ArticleLayout title="AeroFEA Specialist + Guard" description="Open-source 14B QLoRA FEA intent extractor paired with a deterministic CPU source-binding material guard. Downloadable package for local desktop GPUs." date="7 December 2026 · Version 0.2.0" category="Local AI / Open-Source FEA" canonicalPath="/downloads/aerofea-specialist/" backHref="/software/" backLabel="Software & tools" initialTheme="dark">
+  <div class="download-panel">
+    <span class="badge">OPEN SOURCE (MIT + APACHE 2.0) · DOWNLOAD ONLY</span>
+    <h2>Local first-cut FEA extraction with fail-closed material checks.</h2>
+    <p>No gateway account or cloud proxy needed. Download the MIT-licensed runner, deterministic material-identity guard, and <code>candidate002</code> LoRA weights (for <code>Qwen/Qwen2.5-14B-Instruct</code>) to run locally on a 16 GB desktop GPU such as an RTX A4000 or RTX 3090.</p>
+    <div class="buttons">
+      <a class="download" href={`${release}aerofea-specialist-v0.2.0-bundle.zip`}>Download Full Bundle + Weights (~254 MB ZIP) <span aria-hidden="true">↓</span></a>
+      <a href={`${demoBase}aerofea-specialist-v0.2.0-source.zip`}>Source + Guard + Tests only (19.4 KB ZIP) →</a>
+    </div>
+    <p class="details">4-bit NF4 takes ~9.4 GiB VRAM (fits 16 GB desktop GPUs) · BF16 takes ~30+ GiB · MIT code &amp; adapter · Apache 2.0 base model</p>
+  </div>
+
+  <h2>What is in the package</h2>
+  <ul>
+    <li><code>aerofea_prefill.py</code> — Portable CLI and Python class (<code>AeroFEALocalExtractor</code>) supporting <code>nf4</code> or <code>bf16</code>, local snapshot paths (<code>--base-model</code>), batch JSONL, and CPU mock mode (<code>--mock-output-json</code>).</li>
+    <li><code>material_identity_guard.py</code> — Deterministic CPU source-binding verifier (zero network/LLM calls) that validates emitted material names against source prose, blocks cross-attribution from fixtures/walls, preserves missing moduli, and flags unresolved conflicting materials for escalation.</li>
+    <li><code>schema.py</code> — The strict 17-field structural FEA JSON Schema (<code>INTENT_SCHEMA</code>) and native prompt (<code>sha256: 2f6c3c3b...</code>).</li>
+    <li><code>adapter/</code> <em>(in full bundle ZIP)</em> — The <code>candidate002</code> LoRA weights (<code>adapter_model.safetensors</code>, <code>262.6 MiB</code>, <code>r=16</code>, <code>alpha=32</code>) configured for <code>Qwen/Qwen2.5-14B-Instruct</code> (rev <code>cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8</code>).</li>
+    <li><code>test_aerofea.py</code> — CPU test suite covering schema admission, conflicting material rejection, missing modulus escalation, secondary-fixture blocking, and publication sanitation.</li>
+  </ul>
+
+  <h2>Quick start on your desktop GPU</h2>
+  <pre><code>pip install -r requirements.txt
+
+# Run locally on GPU (pulls Qwen/Qwen2.5-14B-Instruct once unless --base-model is local)
+python aerofea_prefill.py --text "Material designation: \"Al-7075-T6\". Young's modulus is 71700 MPa and Poisson's ratio is 0.33. Model a cantilever 500 mm long along +x, 30 mm wide along y, and 20 mm deep along z. Clamp x=0 rigidly; apply a total 600 N force over the free end face in the -z direction."
+
+# Run CPU unit tests and guard checks
+pytest -v test_aerofea.py</code></pre>
+  <p>Every response stamps <code>prefill_action</code> as either <code>"local_admit"</code> or <code>"escalate_to_cloud"</code> alongside machine-readable <code>guard_reasons</code> (such as <code>missing_modulus</code> or <code>unresolved_conflicting_materials_null_ok</code>) so a downstream verifier only inspects flagged edge cases.</p>
+
+  <h2>Measured comparison vs. base Qwen2.5-14B-Instruct</h2>
+  <p>Matched offline evaluation across 864 outputs using identical prompt and decoding settings:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dataset (N)</th><th>Metric</th><th>Base Qwen2.5-14B</th><th>candidate002 LoRA</th></tr></thead>
+      <tbody>
+        <tr><td><code>named</code> (240)</td><td>Full 17-field JSON exact</td><td>69 / 240 (28.8%)</td><td><strong>240 / 240 (100%)</strong></td></tr>
+        <tr><td><code>named</code> (240)</td><td>Hallucinated missing modulus</td><td>23</td><td><strong>0</strong></td></tr>
+        <tr><td><code>heldout</code> (48, r0 &amp; r1)</td><td>Full 17-field JSON exact</td><td>20 / 48 (41.7%)</td><td><strong>45 / 48 (93.8%)</strong></td></tr>
+        <tr><td><code>heldout</code> (48, r0 &amp; r1)</td><td>Exact material match</td><td>40 / 48</td><td><strong>47 / 48</strong></td></tr>
+        <tr><td><code>historical</code> (48, r0 &amp; r1)</td><td>Full 17-field JSON exact</td><td>24 / 48 (50.0%)</td><td><strong>43 / 48 (89.6%)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Across an 864-output replay of conflicting and unsupported raw materials, adding <code>material_identity_guard.py</code> caught <strong>18 / 18</strong> unsupported/conflicting material extractions (<code>0</code> missed, <code>0</code> regressions on correctly admitted cases). Standalone package verification passed <code>5 / 5</code> CPU unit tests and <code>3 / 3</code> live RTX 3090 smoke prompts (clean cantilever admitted locally; missing modulus and conflicting copper/brass thermal bar escalated cleanly).</p>
+
+  <h2>Scope &amp; honest limits</h2>
+  <ul>
+    <li>Built specifically for AeroFEA's 17-field JSON schema across 8 linear-elastic static structural templates (<code>cantilever</code>, <code>simply_supported</code>, <code>fixed_fixed</code>, <code>axial_bar</code>, <code>restrained_thermal_bar</code>, <code>thick_cylinder</code>, <code>plate_with_hole</code>, <code>bracket</code>).</li>
+    <li>Materials represented in training (<code>3,432</code> rows): <code>steel</code>, <code>aluminium</code>, <code>stainless steel</code>, <code>copper</code>, <code>titanium</code>, <code>brass</code>, unnamed/negated/unresolved cases, plus <code>15</code> steel/grade/unlisted labels.</li>
+    <li>Not an autonomous FEA solver or certified engineering tool; use as a bounded local first-cut extractor paired with verification.</li>
+  </ul>
+
+  <h2>Checksums, data &amp; licensing</h2>
+  <ul>
+    <li><a href={`${demoBase}SHA256SUMS.txt`}>SHA-256 checksums</a></li>
+    <li><a href={`${demoBase}BENCHMARK_SUMMARY.json`}>Machine-readable benchmark summary (JSON)</a></li>
+    <li><a href="https://github.com/alexthegreat714/alex-blythe-site/releases/tag/aerofea-specialist-v0.2.0">GitHub Release tag (<code>aerofea-specialist-v0.2.0</code>)</a></li>
+    <li><a href="/software/aero/progress/">Legacy candidate002 collection record →</a></li>
+  </ul>
+  <p>Code, deterministic guard, schema, tests, and <code>candidate002</code> LoRA weights are licensed under the <strong>MIT License</strong>. Base model weights (<code>Qwen/Qwen2.5-14B-Instruct</code>) are distributed under the <strong>Apache License 2.0</strong>.</p>
+</ArticleLayout>
+<style>.download-panel{padding:30px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.badge{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:2px;color:#83ebc7}.download-panel h2{margin-top:15px}.buttons{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:25px 0}.buttons a.download{background:#83ebc7;color:#102c2b;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:750}.download span{margin-left:25px}.details{font-size:12px;color:var(--muted)}.table-wrap{overflow-x:auto;margin:20px 0}pre{overflow-x:auto;padding:16px;border-radius:12px;border:1px solid var(--border);background:var(--surface)}@media(max-width:500px){.download-panel{padding:20px}}</style>
