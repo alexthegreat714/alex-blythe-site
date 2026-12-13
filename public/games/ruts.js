@@ -16,7 +16,7 @@ function deformableBed(c){
  // Called from gridMesh while building the one-meter tiles.
  function keep(x,z){
   const k=4*(x+c.m+c.n*(z+c.m)),a=c.soil.map;
-  if(!(a[k]||a[k+1]||a[k+4]||a[k+5]||a[k+4*c.n]||a[k+4*c.n+1]||a[k+4*c.n+4]||a[k+4*c.n+5]))return true;
+  if(!c.climb?.fine(x+.5,z+.5)&&!(a[k]||a[k+1]||a[k+4]||a[k+5]||a[k+4*c.n]||a[k+4*c.n+1]||a[k+4*c.n+4]||a[k+4*c.n+5]))return true;
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){
    const u=x*N+i,w=z*N+j;
    const a=vertex(u,w),b=vertex(u,w+1),d=vertex(u+1,w+1),e=vertex(u+1,w);
@@ -26,7 +26,7 @@ function deformableBed(c){
  }
  function build(){
   const geo=mesh(v,f,rockShader).geometry,pos=geo.attributes.position,norm=geo.attributes.normal;
-  terrainNormals(geo,c);
+  terrainNormals(geo,c,c.climb?.1:1);
   pos.setUsage(T.DynamicDrawUsage);norm.setUsage(T.DynamicDrawUsage);
   const base=pos.array.slice(),originalNormals=norm.array.slice(),offsets=new Float32Array(mask.length);
   v.length=f.length=0;

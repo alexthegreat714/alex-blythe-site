@@ -1,6 +1,7 @@
 'use strict';
 // Exact triangle intersection for the diagonal in gridMesh, including a collapsing shelf.
 function trailFloor(c,x,z){
+ if(c.climb?.fine(x,z))return c.height(x,z);
  const u=Math.floor(x),v=Math.floor(z),a=x-u,b=z-v;
  return (c.soil.ruts?.depth(x,z)||0)+(1-Math.max(a,b))*c.height(u,v)+Math.min(a,b)*c.height(u+1,v+1)+Math.abs(a-b)*c.height(u+(a>b?1:0),v+(b>a?1:0))
 }

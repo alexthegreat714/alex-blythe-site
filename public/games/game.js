@@ -5,6 +5,7 @@ try{Object.assign(save,JSON.parse(localStorage.getItem(saveId)))}catch{persisten
 // Preserve speed bonuses earned in saves created before the crawl scoring update.
 save.oldBonus??=save.times.map((t,i)=>!!t&&t<=tracks[i][3]);
 initShop();
+save.climbs??=[];
 function persist(){try{localStorage.setItem(saveId,JSON.stringify(save));persistent=true;return true}catch{persistent=false;return false}}
 const cleared=()=>save.times.filter(Boolean).length,level=()=>cleared()+1;
 function xp(){return save.times.reduce((sum,t,i)=>sum+(t?100+(save.badges[i]?10:0)+(save.clean[i]||save.oldBonus[i]?10:0):0),0)}
@@ -18,16 +19,16 @@ function menu(){
  wildlife.clear();state='menu';$('shop').hidden=true;resetInput();$('drive').hidden=$('sheet').hidden=true;$('home').hidden=false;
  const newStage=!c||c.data.trip||c.i!==idx;
  $('fullTrail').textContent=usingPad?'Y  /  Full trail':'Full trail';
- if(newStage){c=course(idx);terrain(c)}
+ if(newStage){c=course(idx,stages[idx],true);terrain(c)}
  let s=rigSpec(car),[name,clear,angle,goal,,hint]=tracks[idx];
  r=new Run(c,s);syncBed(c);makeRig(s);pose(r);if(newStage)sampleDesert(r);camera(r,'menu',performance.now()/1000,0,true);
  $('openShop').innerHTML=(usingPad?'B  /  ':'')+'Upgrades <span>'+save.credits+' CR</span>';
  $('rank').textContent=level()>6?'Master':'Level '+two(level());$('xp').textContent=xp()+' XP';
- $('eyebrow').textContent='Moab, Utah    /    Stage '+two(idx+1);
+ $('eyebrow').textContent='Moab, Utah    /    Climb '+two(idx+1);
  $('title').textContent=name;$('trail').textContent=trailName(idx);
- $('mileage').textContent=(c.end/1609.34).toFixed(2)+' mi   ·   ↑ '+stages[idx].gain+' ft';
+ $('mileage').textContent=Math.round(c.end*3.281)+' ft   ·   ↑ '+Math.round(c.rise*3.281)+' ft';
  $('brief').textContent=hint;
- $('record').textContent=save.times[idx]?'Best '+clock(save.times[idx])+'  •  '+(save.badges[idx]?'Bonus ✓':'Bonus open')+'  •  '+(save.clean[idx]?'Clean ✓':'Avoid recovery'):'Clean finish +10 XP    /    Bonus +10 XP';
+ $('record').textContent=save.climbs[idx]!=null?'Best control   '+save.climbs[idx]+' / 100':'Clean finish +10 XP    /    Bonus +10 XP';
  $('stages').innerHTML=tracks.map((t,i)=>'<button aria-label="'+t[0]+'" data-do="stage'+i+'" class="'+(i===idx?'sel ':'')+(i>cleared()?'locked':save.times[i]?'beaten':'')+'">'+two(i+1)+'</button>').join('');
  $('rigtype').textContent=['Trail 4×4','Pickup','Expedition','Crawler'][car];$('rig').textContent=rigs[car][0];
  $('specs').innerHTML=[['Clearance',s.clear+'″',clear+'″',s.clear<clear],['Climb',s.grade+'°',angle+'°',s.grade<angle],['Max speed',s.mph,'',false]].map(([l,v,w,b])=>'<div><div class="micro">'+l+'</div><strong class="'+(b?'short':'')+'">'+v+' <span>'+(w?'/ '+w:'mph')+'</span></strong></div>').join('');
@@ -43,10 +44,14 @@ function start(){
  if(!touring&&(!fits(rigSpec(car),idx)||rigs[car][1]>level())){car=chooseCar(idx);menu();return}
  initAudio();resetInput();trailFX.clear();r=new Run(c,rigSpec(car));syncBed(c);state='driving';trailSound.startRun(idx);wildlife.begin(r);
  $('sheet').hidden=$('home').hidden=true;$('drive').hidden=false;
- $('nav').hidden=!!save.noMap;
+ $('nav').hidden=!c.climb&&!!save.noMap;
  $('runname').textContent=touring?c.data.name:tracks[idx][0];
- if(touring)r.low=true;
+ r.low=true;
  r.notice=usingPad?'RT drive   •   LT reverse   •   X low range':'Hold GAS   •   Slide down to ease off';
+ if(c.climb){
+  r.notice=usingPad?'Ease onto RT   •   Follow the worn rock':'Slide down on GAS to crawl';
+  $('map').ariaLabel='Toggle overhead spotter camera';
+ }
  r.hold=3;camera(r,state,0,0,true);hud()
 }
 function modal(mode,kicker,subject,desc,actions){
@@ -61,8 +66,8 @@ function pause(){
  if(touring)return modal('pause','Fins & Things   /   '+c.data.name,'Drive paused',
  '<p>Follow the tire wear. Slow down before crests. Low range uses axle locks when unlocked at level 4. R3 changes the view.</p><p>'+r.rating()+'/100   ·   '+r.strikes+' body contacts   ·   '+r.skidTime.toFixed(1)+' s wheelspin</p>',
  [['Resume','resume'],['Inspect rig','inspect'],['Restart section','play'],[save.noMap?'Show map':'Hide map','nav'],['Garage','menu']]);
- if(state==='driving'||state==='pause')modal('pause','Stage '+two(idx+1)+'   /   '+trailName(idx),'Run paused',
- '<p>Follow the worn tracks through each pair of flags. Center gates for +10 CR each. Ease off on wet ground. Aim for clean rock and steer straight for more pull. Loose shoulders can collapse. An amber skid light means ease off. Use 4L on steep slopes. Recovery returns you to the last gate and adds 5 seconds.</p><p>Control +50 CR at 75/100  ·  Bonus  /  '+trials[idx][0]+'.</p>',
+ if(state==='driving'||state==='pause')modal('pause','Climb '+two(idx+1)+'   /   '+trailName(idx),'Run paused',
+ '<p>'+tracks[idx][5]+'</p><p>Tap the wheel diagram for a view from above. Amber means wheelspin. A dim tire has little load. Back off and change the approach if the bumper or skid plate catches.</p><p>Get the rig between the finish flags. Keep the tires planted and avoid strikes, wheelspin and recoveries for a high control score. Speed earns no points.</p>',
  [['Resume','resume'],['Inspect rig','inspect'],['Restart','play'],['Controls','help'],['Garage','menu']])
 }
 let returnTo='menu';
@@ -70,9 +75,9 @@ function help(){
  if(state!=='help')returnTo=state;
  modal('help','Moab   /   Field guide','Trail controls',
  (usingPad?'<p>Steer with the left stick. Squeeze RT to accelerate. LT brakes then reverses. X shifts range, Y recovers, B holds the brake. Use the right stick to look around. R3 changes view. L3 toggles the map. Start pauses.</p><p>Y opens Full trail. B opens Upgrades. D-pad selects stages. LB / RB changes rigs. A confirms.</p>':
- '<p>Hold GAS with your right thumb and steer with ‹ or › on the left. Slide down on GAS to ease off. Hold REV / BRK to brake, then reverse.</p><p>Tap 4H for low range on steep climbs. Tap 4L to shift back. Driver and Chase switch views. Drag the scenery to look around. ↶ returns you to the last gate and adds 5 seconds. Tap Ⅱ to pause.</p>')+
+ '<p>Hold GAS with your right thumb and steer with ‹ or › on the left. Slide down on GAS to ease off. Hold REV / BRK to brake, then reverse.</p><p>Tap 4H for low range on steep climbs. Tap 4L to shift back. Driver and Chase switch views. Drag the scenery to look around. ↶ resets the climb. Tap Ⅱ to pause.</p>')+
  '<p>Clear each course to level up. Rig stats show current / required. Earn 100 XP per first clear and 10 each for a recovery-free finish and the stage bonus.</p><small>Six adapted sections · © OpenStreetMap contributors, ODbL 1.0 · openstreetmap.org/copyright · USGS 3DEP · Grand County trail notes. Game terrain and ratings only. No navigation.</small>',
- [['Back','back'],['Sound '+(save.audio?'on':'off'),'sound'],['Assist '+(save.assist?'on':'off'),'assist'],['Display / audio','display']])
+ [['Back','back'],['Sound '+(save.audio?'on':'off'),'sound'],['Tour assist '+(save.assist?'on':'off'),'assist'],['Display / audio','display']])
 }
 function displaySettings(selected=0){
  modal('display','Graphics   /   On this device','Display & audio',
@@ -101,17 +106,18 @@ function stats(ms,elapsed){
 function finish(){
  if(state!=='driving'||!r.done)return;
  if(touring){clearLeg();return}
- const first=!save.times[idx],before=xp(),best=first||r.elapsed<save.times[idx];
- if(best)save.times[idx]=r.elapsed;
+ const first=!save.times[idx],before=xp(),score=r.rating(),best=score>(save.climbs[idx]??-1);
+ if(best)save.climbs[idx]=score;
+ if(first)save.times[idx]=r.elapsed;
  if(!r.resets)save.clean[idx]=true;
  const badge=trials[idx][1](r);if(badge)save.badges[idx]=true;
  trailSound.play('clear',.36);
- const prize=earnings(first,r.rating()>=75,badge)+r.centers*10;
+ const prize=earnings(first,score>=75,badge);
  save.credits+=prize;
  save.index=Math.min(5,idx+1);save.car=chooseCar(save.index);persist();
  $('drive').hidden=true;
- modal('end',tracks[idx][0]+'    /    '+trailName(idx),idx===5?'Moab mastered':'Stage clear',
- '<p class="accent">+'+prize+' CR   ·   '+save.credits+' CR balance   ·   '+r.centers+' centered</p><p>'+clock(r.elapsed)+'  ·  '+(best?'Personal best':'Best '+clock(save.times[idx]))+'  ·  '+(r.resets?r.resets+' recoveries':'Clean run')+'</p><p>+'+(xp()-before)+' XP    /    '+('Control '+r.rating()+'/100')+'</p><p>'+(badge?'★ Bonus earned':'Bonus missed')+'  /  '+trials[idx][0]+'</p><p>'+(first?'Unlocked   •   '+unlocks[level()]:'Level '+level()+'   /   '+xp()+' XP')+'</p>'+(!persistent?'Progress could not be saved on this device.':''),
+ modal('end',tracks[idx][0]+'    /    '+trailName(idx),idx===5?'Moab mastered':'Climb clear',
+ '<p class="accent">Control   '+score+' / 100   ·   '+(best?'Personal best':'Best '+save.climbs[idx])+'</p><p>'+r.strikes+' body strikes   ·   '+r.skidTime.toFixed(1)+' s wheelspin   ·   '+r.resets+' recoveries</p><p>+'+prize+' CR   ·   '+save.credits+' CR balance   ·   +'+(xp()-before)+' XP</p><p>'+(badge?'★ Bonus earned':'Bonus missed')+'  /  '+trials[idx][0]+'</p><p>'+(first?'Unlocked   •   '+unlocks[level()]:'Level '+level()+'   /   '+xp()+' XP')+'</p>'+(!persistent?'Progress could not be saved on this device.':''),
  idx<5?[['Next stage','advance'],['Inspect rig','inspect'],['Retry','play'],['Garage','menu']]:[['Garage','menu'],['Inspect rig','inspect'],['Retry','play']])
 }
 // Compare finishes on the same frozen frame without re-running finish(),
@@ -157,8 +163,9 @@ function leaveInspection(){
 function act(cmd){
  if(cmd==='trip'&&typeof itinerary==='undefined'&&window.loadMesaTrail){window.loadMesaTrail();return}
  if(tripAction(cmd))return;
- if(cmd==='nav'){save.noMap=!save.noMap;persist();$('nav').hidden=!!save.noMap;if(state==='pause')pause();return}
- if(cmd==='view'){save.driver=!save.driver;persist();camera(r,state,0,0,true);hud();return}
+ if(cmd==='nav'&&c.climb){toggleSpotter();return}
+ if(cmd==='nav'){save.noMap=!save.noMap;persist();$('nav').hidden=!c.climb&&!!save.noMap;if(state==='pause')pause();return}
+ if(cmd==='view'){r.overhead=false;save.driver=!save.driver;persist();camera(r,state,0,0,true);hud();return}
  if(cmd.startsWith('part')){shop(Number(cmd.slice(4)));return}
  if(cmd.startsWith('stage')){idx=Number(cmd.slice(5));menu();return}
  switch(cmd){
@@ -187,7 +194,7 @@ function act(cmd){
   case 'back':if(returnTo==='pause'){state='pause';pause()}else menu();break;
   case 'sound':case 'assist':save[cmd]=!save[cmd];persist();help();choice=cmd==='sound'?1:2;drawOptions();break;
   case 'advance':idx++;car=chooseCar(idx);menu();break;
-  case 'gear':r.low=!r.low;r.hold=1;r.notice=r.low?'Low range  /  more grip':'High range';break;
+  case 'gear':r.low=!r.low;r.hold=1;r.notice=r.low?'Low range  /  crawl':'High range';break;
   case 'recover':resetTractionFeedback();r.recover();camera(r,state,0,0,true);break;
  }
 }
@@ -336,6 +343,28 @@ function soundtrack(){
  echoSend.gain.setTargetAtTime(.03+.18*bank,t,.2);
  echoDelay.delayTime.setTargetAtTime(.148-.065*bank,t,.45)
 }
+function toggleSpotter(){
+ if(state!=='driving'||!c.climb)return;
+ r.overhead=!r.overhead;
+ if(r.overhead)save.driver=false;
+ camera(r,state,0,0,true);hud()
+}
+$('map').addEventListener('click',toggleSpotter);
+function drawSpotter(){
+ const ctx=$('map').getContext('2d');
+ ctx.clearRect(0,0,260,260);
+ ctx.lineWidth=9;ctx.strokeStyle='#fff8';
+ ctx.beginPath();ctx.moveTo(65,81);ctx.lineTo(195,81);ctx.moveTo(130,81);ctx.lineTo(130,175);ctx.moveTo(65,175);ctx.lineTo(195,175);ctx.stroke();
+ r.tires.forEach((t,j)=>{
+  ctx.save();ctx.translate(j%2?196:64,j<2?81:175);
+  if(j<2)ctx.rotate(.62*r.steer);
+  ctx.fillStyle='#161719';ctx.fillRect(-22,-33,44,66);
+  ctx.strokeStyle=j===r.blockedTire?'#ff602a':'#fff9';ctx.lineWidth=j===r.blockedTire?7:3;ctx.strokeRect(-22,-33,44,66);
+  const h=clamp(t.load/1.35,0,1)*56;
+  ctx.fillStyle=j===r.blockedTire?'#ff602a':t.slip>.25?'#ff9b37':'#ffeed0';ctx.fillRect(-17,28-h,34,h);ctx.restore()
+ });
+ $('time').textContent=r.overhead?'Chase':'Spotter'
+}
 function hud(){
  let k=c.gates[r.next],gap=k-r.at;
  $('progress').textContent='Gate '+(r.next+1)+' / '+c.gates.length+'   ·   '+Math.max(0,Math.round(gap*3.281))+' ft';
@@ -349,8 +378,11 @@ function hud(){
  $('skid').classList.toggle('active',r.spinning);
  $('skid').setAttribute('aria-hidden',String(!r.spinning));
  $('speed').textContent=(r.v<-.08?'R ':'')+two(Math.round(Math.abs(r.v)*2.237));
- $('objective').textContent=(idx===2||idx===5)?'Low climb   '+Math.floor(r.crawl)+' / '+(idx===2?40:60)+' m':idx===4?'Wheelspin   '+r.skidTime.toFixed(1)+' / 2.0 s':trials[idx][0];
- $('objective').className=idx!==2&&idx!==5&&!trials[idx][1](r)?'miss':'';
+ if(c.climb){
+  $('progress').textContent='Summit   ·   '+Math.max(0,Math.round((c.end-c.climb.station(r.x,r.z))*3.281))+' ft';
+  $('objective').textContent=trials[idx][0];
+  $('objective').className=trials[idx][1](r)?'':'miss';
+ }
  if(touring){
   $('objective').className='';
   $('objective').textContent=r.rating()+' / 100   ·   '+(r.low&&r.s.locker?'Locked':'Open diffs');
@@ -359,9 +391,16 @@ function hud(){
  $('seat').textContent=save.driver?'Chase':'Driver';
  $('gear').textContent=(usingPad?'X  /  ':'')+(r.low?'4L':'4H');
  $('gear').className=r.low?'low':'';
- $('reset').textContent=usingPad?'Y  /  +5s':'↶  +5s';
+ $('reset').textContent=c.climb?(usingPad?'Y  /  Reset':'↶  Reset'):usingPad?'Y  /  +5s':'↶  +5s';
  $('time').textContent=clock(r.elapsed);
  $('toast').textContent=r.out?'Off trail  /  Turn back':r.edge>.42?'Loose edge  /  Move in':r.slip>.18&&!r.low&&r.grade>r.s.grade*rad*.5?'Steep climb  /  Shift to 4L':r.scrape>.05?r.strike+'  /  Ease off':r.hold>0?r.notice:r.descent?'4L descent':'';
+ if(c.climb){
+  const issue=r.obstruction;
+  $('toast').textContent=r.out?'Outside the climb':r.stalled>.25?
+   (issue==='Tires spinning'?'Wheelspin  /  Ease off':issue==='Low torque'?'Losing momentum':issue+'  /  Back up'):
+   r.scrape>.045?r.strike+' contact':r.hold>0?r.notice:'';
+  drawSpotter();return
+ }
  flags.forEach((o,i)=>o.visible=i>=r.next);
  let ctx=$('map').getContext('2d');ctx.clearRect(0,0,260,260);
  ctx.save();ctx.translate(130,154);ctx.rotate(r.yaw);

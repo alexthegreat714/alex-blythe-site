@@ -125,11 +125,11 @@ function sedimentField(c){
 // A vertex on a tile boundary can have two or four owners.
 // Use the same slope at fine, coarse and dynamic mesh borders. A vertex
 // shared across tiles must not change lighting at the seam.
-function terrainNormals(g,c){
+function terrainNormals(g,c,h=1){
  const {normal,position}=g.attributes,H=c.height;
  for(let i=0;i<position.count;i++){
   const x=position.getX(i),z=position.getZ(i);
-  const nx=(H(x-1,z)-H(x+1,z))*.5,nz=(H(x,z-1)-H(x,z+1))*.5;
+  const nx=(H(x-h,z)-H(x+h,z))/(2*h),nz=(H(x,z-h)-H(x,z+h))/(2*h);
   const inv=1/Math.sqrt(1+nx*nx+nz*nz);
   normal.setXYZ(i,nx*inv,inv,nz*inv)
  }

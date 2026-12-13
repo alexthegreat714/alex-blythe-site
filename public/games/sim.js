@@ -10,20 +10,20 @@ const rigs=[
 ];
 const tracks=[
  // obstacle clearance, grade rating, clean run goal in seconds, gate half-width
- ['First Light',8,18,90,5.8,'Climb the first sandstone shelves. Follow the worn tracks between the flags.'],
- ['Ravine Run',9,20,125,5.2,'Use low range for the drop into the wash.'],
- ['Fox Ledges',11,25,121,4.8,'Line up straight for the stepped climb.'],
- ['Fin Country',11,28,138,4.5,'Stay on the crest through the tight bends.'],
- ['Dome Patrol',14,32,117,4.1,'Slow at blind crests and follow the worn rock.'],
- ['The Abyss',17,39,117,3.9,'Crawl down the bowl and hold low for the final wall.']
+ ['First Light',8,18,90,5.8,'Find the sloping break on the right. Get both front tires on it before the rear axle climbs.'],
+ ['Ravine Run',9,20,125,5.2,'Climb the left shoulder. Straddle the washout so the rear tire stays loaded.'],
+ ['Fox Ledges',11,25,121,4.8,'Square up to the diagonal steps. Leave room for the long wheelbase at the top.'],
+ ['Fin Country',11,28,138,4.5,'Climb left, then cross the narrow spine. Keep the downhill tires off the lip.'],
+ ['Dome Patrol',14,32,117,4.1,'Place the tires on either side of the seam. Turn left between the shelves.'],
+ ['The Abyss',17,39,117,3.9,'Thread three offset ledges. Wait for the rear axle before changing your line.']
 ];
 const trials=[
  ['No recoveries',r=>!r.resets],
- ['Descend steep grades under 8 mph',r=>!r.fastDescent],
- ['Climb 40 m in low range',r=>r.crawl>=40],
- ['Stay within 10 ft of the line',r=>r.maxOffset<=3.048&&!r.resets],
- ['No more than 2 s of wheelspin',r=>r.skidTime<=2],
- ['Clean run with 60 m of low climbs',r=>!r.resets&&r.crawl>=60]
+ ['Under 2 s of wheelspin',r=>r.skidTime<2],
+ ['No body strikes',r=>!r.strikes],
+ ['Keep four tires loaded',r=>!r.unloaded&&!r.resets],
+ ['Under 1 s of wheelspin',r=>r.skidTime<1],
+ ['Clean climb',r=>!r.resets&&!r.strikes&&r.skidTime<2]
 ];
 const trailName=i=>i<4?'Fins & Things':"Hell’s Revenge";
 function spec(id,level){
@@ -37,7 +37,7 @@ function decode(str){
  for(let i=0;i<arr.length;i++)arr[i]=(raw.charCodeAt(2*i)+256*raw.charCodeAt(2*i+1))*.025+1000;
  return arr
 }
-function course(i,t=stages[i]){
+function course(i,t=stages[i],technical=false){
  let a=decode(t.height),n=t.n,m=n>>1,p=t.line,end=p.length-1;
  const point=k=>p[clamp(Math.round(k),0,end)];
  const heading=(k,h=3)=>{let [x,z]=point(k-h),[X,Z]=point(k+h);return Math.atan2(x-X,z-Z)};
@@ -50,7 +50,7 @@ function course(i,t=stages[i]){
  for(let j=1;j<count;j++)gates.push(span*j);
  gates.push(end);
  // Raised rock lips are authored game obstacles, separate from the elevation source.
- if(!t.trip)for(let f of (i===0?[.58]:[.21,.52,.81])){
+ if(!t.trip&&!technical)for(let f of (i===0?[.58]:[.21,.52,.81])){
   let k=Math.floor(end*f),[x,z]=p[k],yaw=heading(k)+.15;
   for(let u=Math.floor(x)-9;u<x+9;u++)for(let v=Math.floor(z)-9;v<z+9;v++){
    let d=-(u-x)*Math.sin(yaw)-(v-z)*Math.cos(yaw),s=(u-x)*Math.cos(yaw)-(v-z)*Math.sin(yaw);
@@ -59,15 +59,80 @@ function course(i,t=stages[i]){
  }
  const c={i,a,m,n,p,end,height,heading,point,gates,data:t,width:t.trip?4.7:tracks[i][4]};
  if(typeof relief==='function')relief(c);
+ if(technical)carveClimb(c);
  c.soil=new TrailBed(c);
  return c;
+}
+// One compact, authored obstacle per challenge. Long-distance runs keep
+// their surveyed routes. Each lip is [station, notch center, half-width,
+// rock rise, ramp length, diagonal skew], in local metres.
+const climbs=[
+ [[10,1.68,1.35,1.08,6.3,.16]],
+ [[11,-1.58,1.24,1.18,6.6,-.32]],
+ [[10,1.52,1.38,.82,5,.32],[15,1.25,1.32,.85,4.9,-.25]],
+ [[10,-1.55,1.37,1.13,5.6,-.21],[22,1.12,1.35,1.24,5.8,.3]],
+ [[10,1.63,1.23,1.34,5.8,.42],[20,-1.58,1.21,1.37,5.7,-.51]],
+ [[10,-1.66,1.31,1.44,5.6,-.46],[22,1.54,1.32,1.56,5.9,.56],[34,-1.31,1.31,1.48,5.8,-.38]]
+];
+function carveClimb(c){
+ const {i,n,m,a}=c,steps=climbs[i],end=steps.at(-1)[0]+10;
+ const start=24,[ox,oz]=c.point(start),angle=c.heading(start+8,8);
+ const sn=Math.sin(angle),cs=Math.cos(angle),base=c.height(ox,oz),background=c.height;
+ const world=(s,u=0)=>[ox-s*sn+u*cs,oz-s*cs-u*sn];
+ const station=(x,z)=>-(x-ox)*sn-(z-oz)*cs,side=(x,z)=>(x-ox)*cs-(z-oz)*sn;
+ function ease(x){x=clamp(x,0,1);return x*x*(3-2*x)}
+ function worn(s){
+  let u=0,k=0;
+  for(const [at,center] of steps){
+   u=lerp(u,center,ease((s-k)/(at-k)));k=at
+  }
+  return u*(1-ease((s-k)/(end-k)))
+ }
+ function rock(s,u){
+  let h=base+.025*s+(.043+i*.009)*clamp(s-4,0,end-9);
+  // The eroded saddle is long enough to climb. Beyond it the same layer
+  // breaks in a short, steep face, split into irregular sandstone beds.
+  for(const [at,center,width,rise,len,skew] of steps){
+   const x=u-center,d=s-at-x*skew-.12*Math.sin(3*u+at);
+   const lip=ease((Math.abs(x)-width+.045*Math.sin(s*2+u))/.55);
+   const step=.74*ease(d/.68+.56)+.26*ease((d-.35)/1.25+.5);
+   const ramp=ease(d/len+.5);
+   h+=rise*lerp(ramp,step,lip);
+   const band=1-ease((Math.abs(d)-1.75)/1.7);
+   if(i===1)h-=.39*band*ease(1-Math.abs(x+.15*Math.sin(s))/.68);
+   if(i===3)h+=band*(.13*x-.32*ease((Math.abs(x)-1.06)/.45));
+   if(i>=4)h-=band*(.32+.03*i)*ease(1-Math.abs(x-.18*Math.sin(s))/.6);
+   h+=band*(.035+.009*i)*Math.sin(u*3.7+s*1.4)*Math.cos(s*1.8-u);
+  }
+  // Raised shoulders and a rough trough at the foot of each wall.
+  h+=ease((Math.abs(u)-3.05)/1.55)*(1.1+.32*Math.sin(.86*s+u));
+  return h+.021*Math.sin(s*2.6+u)*Math.cos(u*4.2-s*.83)
+ }
+ const reach=(s,u)=>Math.min(6.2-Math.abs(u),s+4,end+4-s);
+ for(let z=Math.floor(oz)-end-21;z<=oz+end+21;z++)
+ for(let x=Math.floor(ox)-end-21;x<=ox+end+21;x++){
+  const s=station(x,z),u=side(x,z),weight=ease(1+reach(s,u)/12);
+  if(!weight||Math.abs(x)>=m||Math.abs(z)>=m)continue;
+  const j=x+m+n*(z+m);a[j]=lerp(a[j],rock(s,u),weight)
+ }
+ const fine=(x,z)=>reach(station(x,z),side(x,z))>-1.5;
+ c.height=(x,z)=>{
+  const s=station(x,z),u=side(x,z),r=reach(s,u);
+  return r<0?background(x,z):r>1?rock(s,u):lerp(background(x,z),rock(s,u),ease(r))
+ };
+ c.climb={world,station,side,fine,worn};
+ c.end=end;c.width=2.45;c.gates=[end];
+ c.p=Array.from({length:end+1},(_,s)=>world(s));
+ c.point=k=>c.p[clamp(Math.round(k),0,end)];c.heading=()=>angle;
+ c.line=c.p.map((_,s)=>world(s,worn(s)));
+ c.rise=c.height(...c.point(end))-base
 }
 // One metre grid shared with the rock material. RGB = wash, scree, weak shelf.
 class TrailBed{
  constructor(c){
   const {n,m,end}=c;
   this.c=c;this.map=new Uint8Array(n*n*4);this.original=new Map();this.dirty=new Set();this.zones=[];
-  const zones=!c.data?.trip?9:({road:0,sand:11,wash:10,rim:3,kenny:1,frenchie:2,fin:3}[c.data.zone]??5);
+  const zones=c.climb?0:!c.data?.trip?9:({road:0,sand:11,wash:10,rim:3,kenny:1,frenchie:2,fin:3}[c.data.zone]??5);
   for(let j=0;j<zones;j++){
    const k=Math.round(end*(zones===9?.095+.1*j:(j+.7)/(zones+.4))), [x,z]=c.point(k),yaw=c.heading(k);
    const side=(j+c.i)%2?1:-1,kind=c.data?.zone==='sand'?1:c.data?.zone==='wash'?j%2:c.data?.zone==='frenchie'?2:j%3,offset=[2.24,2.48,3.48][kind]*side;
@@ -147,11 +212,12 @@ class Run{
   this.tires=Array.from({length:4},()=>({spin:0,slip:0,fallen:0}));
   this.wear=new TrailWear();this.dirt=0;this.placement=0;this.low=false;this.elapsed=this.resets=this.next=this.spin=0;
   this.maxOffset=this.crawl=this.skidTime=this.furthest=0;
-  this.damage=this.rush=this.offLine=this.strikes=this.dragTime=0;this.locked=false;
+  this.damage=this.rush=this.offLine=this.strikes=this.dragTime=this.unloaded=0;this.locked=false;
   this.fastDescent=false;this.centers=0;this.centered=false;
   this.place(0);this.done=false;this.notice='';this.hold=0;
  }
  place(k){
+  this.obstruction='';this.stalled=0;this.blockedTire=-1;
   this.distance=0;this.placement++;this.grip=1;this.pull=1;this.edge=this.mud=this.loose=0;
   for(const t of this.tires){t.shear=t.slip=t.fallen=0;t.load=1}
   this.wasDragging=false;this.rpm=810;this.spinning=false;this.slipHold=0;this.tractionSlip=0;
@@ -162,6 +228,7 @@ class Run{
   this.braking=false;this.descent=false;
  }
  rating(){
+  if(this.c.climb)return Math.round(clamp(100-15*this.resets-4*this.strikes-this.damage-3*this.skidTime-this.rush*2-this.unloaded*4,0,100));
   const control=clamp(35-this.rush*.85-this.skidTime*2.4,0,35);
   const line=clamp(30-90*this.offLine/this.c.end,0,30);
   const care=clamp(35-this.damage-15*this.resets,0,35);
@@ -169,7 +236,7 @@ class Run{
  }
  recover(msg='Recovered'){
   this.resets++;this.place(this.c.gates[this.next-1]||0);
-  this.notice=msg+'  /  +5 s';this.elapsed+=5;this.hold=2;
+  this.notice=msg+(this.c.climb?'  /  Reset': '  /  +5 s');this.elapsed+=this.c.climb?0:5;this.hold=2;
  }
  contact(blend){
   let {s,x,z,yaw,c}=this,sn=Math.sin(yaw),cs=Math.cos(yaw);
@@ -215,11 +282,12 @@ class Run{
   let [tx,tz]=c.point(this.at+clamp(4+this.v*.7,4,10));
   let error=wrap(Math.atan2(this.x-tx,this.z-tz)-this.yaw);
   // A modest correction toward the worn line. Manual input always wins.
-  let correction=assist&&this.v>=0?clamp(error*.65,-.13,.13)*(1-Math.abs(turn)):0;
+  let correction=!c.climb&&assist&&this.v>=0?clamp(error*.65,-.13,.13)*(1-Math.abs(turn)):0;
   this.steer=lerp(this.steer,clamp(turn-correction,-1,1),1-Math.exp(-9*dt));
   let dir=Math.sign(throttle),braking=dir*this.v<-.2;
   let slope=this.grade*(dir||1)/rad,max=s.grade*(this.low?1:.54);
   if(c.data?.trip&&this.low)max=33+.39*(s.grade-19);
+  if(c.climb)max*=this.low?1.16:1.12;
   let limit=(this.low?2.85:s.mph*.447)*(dir<0?.6:1),grip=clamp(1.2-slope/max,.07,1);
   // Tire load moves rearward climbing and sideways on a bank. Excess
   // demand spins the individual contact patch and reduces useful pull.
@@ -234,7 +302,7 @@ class Run{
    t.load=lerp(t.load,load,1-Math.exp(-dt*14));
    const traction=clamp(1-.50*t[0]-.41*t[1]-.52*t[2]-.17*Math.abs(this.steer)+.42*(load-1),.24,1);
    t.capacity=traction*Math.min(1.4,t.load);
-   const bite=1.205-1.04*(1-traction)-.26*gradeCost+(this.low?.105:0);
+   const bite=1.205-1.04*(1-traction)-(c.climb ? .76 : .26)*gradeCost+(this.low?.105:0);
    const spin=demand?clamp(Math.max((demand-Math.min(bite,t.capacity*1.55+.04))*2.85,(gradeCost-1)*6+.10*(gradeCost>=1))*demand,0,1):0;
    t.slip=lerp(t.slip,spin,1-Math.exp(-dt*(spin>t.slip?13:7)));
    this.slip+=t.slip*.25;this.grip+=traction*.25;
@@ -253,6 +321,7 @@ class Run{
    if(this.locked){
     const slip=clamp((demand-cap*1.35)*2,0,1);
     a.slip=b.slip=Math.max(slip,Math.min(a.slip,b.slip))
+    if(c.climb)a.slip=b.slip=Math.max(a.slip,clamp((demand-.76)*4,0,1)*clamp((gradeCost-.36)*2.15,0,1));
    }
   }
   this.slip=this.tires.reduce((m,t)=>m+t.slip,0)*.25;
@@ -271,6 +340,39 @@ class Run{
   this.offLine+=dt*Math.abs(this.v)*clamp((this.distance||0)-1.65,0,3);
   if(this.slip>.40)this.skidTime+=dt;
   let target=hand?0:throttle*limit*(.56+.44*grip)*this.pull;
+  if(c.climb){
+   if(this.tires.some(t=>t.load<.08))this.unloaded+=dt;
+   // Probe the leading arc of each tire, not the route or a prescribed line.
+   // A vertical face taller than the usable tire radius cannot be driven
+   // through. Probe in reverse separately so backing away remains possible.
+   const reach=s.r*1.32,dx=-Math.sin(this.yaw)*reach*dir,dz=-Math.cos(this.yaw)*reach*dir;
+   let step=0,corner=0;
+   for(let i=0;i<4;i++){
+    const t=this.tires[i],rise=c.height(t.x+dx,t.z+dz)-this.contacts[i];
+    if(rise>step){step=rise;corner=i}
+   }
+   const grade=Math.max(0,Math.tan(this.grade)*dir);
+   const ledge=Math.max(0,step/reach-grade);
+   const resistance=.034+grade+.51*ledge;
+   const torque=Math.tan(max*rad)*(this.low?1.98:1.45)*demand;
+   const thrust=Math.min(torque,.94*this.driveCapacity)*(1-.71*this.slip);
+   const wall=step>s.r*.94,grounded=this.scrape>.098&&dir>0;
+   this.obstruction='';this.blockedTire=-1;
+   if(demand>0&&!hand){
+    if(wall||grounded){
+     if(wall)this.blockedTire=corner;
+     this.obstruction=grounded?this.strike+' caught':['Front left','Front right','Rear left','Rear right'][corner]+' against ledge';
+     target=0;
+     if(this.v*dir>0)this.v=0
+    }else if(thrust<resistance){
+     target=0;
+     this.obstruction=this.driveCapacity<.42?'Wheel unloaded':this.slip>.25?'Tires spinning':'Low torque'
+    }else {
+     target*=clamp(.48+3*(thrust-resistance),.48,1)
+    }
+   }
+   this.stalled=this.obstruction?this.stalled+dt:0
+  }
   let acc=hand?13:braking?9:!throttle?5:Math.abs(target)<Math.abs(this.v)?4.9:(3.2+grip*1.7)*this.pull;
   // Low range meters the downhill approach. Releasing the pedal still stops the truck.
   this.descent=this.low&&slope<-8&&dir!==0&&!hand;
@@ -330,10 +432,16 @@ class Run{
   this.furthest=Math.max(this.furthest,this.at);
   this.maxOffset=Math.max(this.maxOffset,best);
   if(this.grade<-10*rad&&Math.abs(this.v)*2.237>8)this.fastDescent=true;
-  this.out=best>c.width+2?this.out+dt:0;
+  this.out=best>(c.climb?3.45:c.width+2)?this.out+dt:0;
   this.tip=Math.abs(this.bank)>.68||Math.abs(this.grade)>.94?this.tip+dt:0;
   if(this.tip>.5||this.out>1.75){this.recover(this.tip?'Tipped over':'Off trail');return}
-  if(this.at>=gate-1&&best<c.width&&hypot(this.x-c.p[gate][0],this.z-c.p[gate][1])<c.width){
+  if(c.climb){
+   const d=c.climb.station(this.x,this.z),side=c.climb.side(this.x,this.z);
+   if(Math.abs(side)>4.1||d< -3||d>c.end+3){this.recover('Outside the climb');return}
+   if(d>=c.end && Math.abs(side)<c.width-.47*s.width){
+    this.done=true;this.next=1
+   }
+  }else if(this.at>=gate-1&&best<c.width&&hypot(this.x-c.p[gate][0],this.z-c.p[gate][1])<c.width){
    const a=c.heading(gate);
    const lateral=(this.x-c.p[gate][0])*Math.cos(a)-(this.z-c.p[gate][1])*Math.sin(a);
    this.centered=Math.abs(lateral)<=1.05;

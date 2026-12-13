@@ -461,6 +461,13 @@ function pose(r){
 const lookAt=new V(),goal=new V();
 function camera(r,mode,t,dt,instant=false){
  const menu=mode==='menu';
+ if(!menu&&r.overhead){
+  const a=r.yaw+spinCam;
+  cam.clearViewOffset();cam.fov=43;cam.updateProjectionMatrix();
+  cam.position.set(r.x+Math.sin(a)*2.7,r.y+10.4+camLift,r.z+Math.cos(a)*2.7);
+  cam.lookAt(r.x-Math.sin(a)*.35,r.y+.4,r.z-Math.cos(a)*.35);
+  selectDetail();atmosphere.position.copy(cam.position);return
+ }
  if(!menu&&save.driver){
   // Seat fixed to the sprung body. No terrain look-ahead across a crest.
   cam.clearViewOffset();cam.fov=66;cam.updateProjectionMatrix();
@@ -475,14 +482,14 @@ function camera(r,mode,t,dt,instant=false){
  const a=r.yaw+(menu?2.39+orbit+(inspecting||orbit?0:.115*Math.sin(t*.24)):spinCam),
  dist=menu?(r.s.id===1?7.86:r.s.id===0?7.34:7.08):6.65;
  let tilt=menu?0:clamp(-r.pitch,-.3,.35);
- goal.set(r.x+dist*Math.sin(a),r.y+(menu?2.06:3.53+camLift+tilt*4),r.z+dist*Math.cos(a));
+ goal.set(r.x+dist*Math.sin(a),r.y+(menu?2.06:(r.c.climb?4.38+tilt:3.53+tilt*4)+camLift),r.z+dist*Math.cos(a));
  // Lift the chase camera over abrupt changes in the grade.
  for(let j=1;j<=6;j++){
   let f=j/6,h=r.c.height(lerp(r.x,goal.x,f),lerp(r.z,goal.z,f));
   goal.y=Math.max(goal.y,r.y+1+(h+.73-r.y-1)/f)
  }
  cam.position.lerp(goal,instant?1:1-Math.exp(-dt*9));
- let u=menu?-.19:-2.35-Math.max(0,r.v)*.21;
+ let u=menu?-.19:r.c.climb?-1.62:-2.35-Math.max(0,r.v)*.21;
  lookAt.set(r.x+Math.sin(a)*u,r.y+(menu?.87:.93-tilt*1.5),r.z+Math.cos(a)*u);
  cam.lookAt(lookAt);
  cam.fov=menu?40:53+.48*Math.abs(r.v);

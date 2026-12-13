@@ -2,7 +2,7 @@
 // One projection per stage, shared by rigid sandstone, eroding ledges and soft
 // ground. Distances are measured in the horizontal plane of the route, in metres.
 function trailWearMap(c){
- const samples=3,radius=5,p=c.p;
+ const samples=c.climb?8:3,radius=5,p=c.line||c.p;
  const x0=Math.floor(Math.min(...p.map(q=>q[0])))-14,z0=Math.floor(Math.min(...p.map(q=>q[1])))-14;
  const width=(Math.ceil(Math.max(...p.map(q=>q[0])))+14-x0)*samples;
  const height=(Math.ceil(Math.max(...p.map(q=>q[1])))+14-z0)*samples;
@@ -10,7 +10,7 @@ function trailWearMap(c){
  // R is signed distance, G is coverage plus traffic intensity. B and A
  // store a fixed-point station so filtering across metre boundaries is continuous.
  const point=k=>{
-  const [x,z]=c.point(k);
+  const [x,z]=p[k];
   const a=c.heading(k);
   const grade=Math.abs(c.height(...c.point(k+2))-c.height(...c.point(k-2)))*.25;
   const bend=wrap(c.heading(k+4)-c.heading(k-4));
