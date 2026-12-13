@@ -1,78 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151312">
 <title>Redline Mesa</title>
-<link rel="stylesheet" href="style.css?v=ad2f7f8ac36f">
-<link rel="stylesheet" href="browser.css?v=bb967404e3b8">
+<style>
+html,body,iframe{width:100%;height:100%;margin:0;border:0;overflow:hidden;background:#151312;color:#fff}
+body{font:16px system-ui,sans-serif;display:grid;place-items:center;text-align:center;overscroll-behavior:none}
+iframe{position:fixed;inset:0;display:block;touch-action:none}
+main{padding:1.5rem}
+h1{font:italic 900 2.4rem/1 system-ui;text-transform:uppercase;letter-spacing:-.05em}
+em{color:#ff8640}
+a{color:#ffad72}
+</style>
 </head>
 <body>
-<div id="mesa-loading" role="status">
- <div><div class="brand">REDLINE <em>MESA</em></div>
- <progress max="100" value="0"></progress>
- <div id="mesa-status">Preparing the garage…</div>
- <button hidden type="button">Try again</button></div>
-</div>
-<div id="rotate-mesa">Turn your phone sideways to drive</div>
-
-<canvas id="view"></canvas>
-<section id="home">
- <header><div class="brand"><svg viewBox="0 0 60 42"><path d="M0 37 19 6H33L14 37ZM20 37 39 6H50L60 37H47L42 21 33 37Z"/></svg>REDLINE <em>MESA</em></div>
- <div class="rank"><strong id="rank"></strong><span id="xp"></span></div><button id="fullTrail" data-do="trip">Full trail</button><button id="openShop" data-do="shop">Upgrades</button><button id="guide" data-do="guide"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M2 17 9 4 14 12 17 8 22 17Z" fill="none" stroke="currentColor" stroke-width="2"/></svg> Trail guide</button><button class="circle" data-do="help" aria-label="Controls and sources">?</button></header>
- <article>
-  <div class="micro accent" id="eyebrow"></div>
-  <h1 id="title"></h1>
-  <div class="route"><span id="trail"></span><small id="mileage"></small></div>
-  <div id="stages"></div>
-  <div id="brief"></div>
-  <div id="record"></div>
- </article>
- <div class="rig-label" id="riglabel"></div>
- <footer>
-  <div class="picker"><button data-do="prev" aria-label="Previous vehicle">‹</button><div><div class="micro" id="rigtype"></div><strong id="rig"></strong></div><button data-do="next" aria-label="Next vehicle">›</button></div>
-  <div id="specs"></div>
-  <button class="cta" data-do="play" id="go"></button>
- </footer>
-</section>
-<section hidden id="drive">
- <div id="hud"><button data-do="pause" aria-label="Pause">Ⅱ</button><div><strong id="runname"></strong><div class="micro" id="progress"></div><div class="bar"><i id="fill"></i></div><div id="objective"></div></div></div>
- <div id="instruments">
-  <div id="velocity"><strong id="speed"></strong><span>MPH</span></div>
-  <div id="revGauge"><div><span id="rpm"></span> RPM</div><div class="scale"><i id="needle"></i></div></div>
-  <div id="tilt"><div><svg viewBox="0 0 32 18" aria-label="Pitch"><g id="pitchMark"><path d="M3 12V7h5l4-4h10l3 4h4v5H3Z"/><circle cx="9" cy="13" r="2.4"/><circle cx="24" cy="13" r="2.4"/></g></svg><span id="grade"></span></div>
-  <div><svg viewBox="0 0 32 18" aria-label="Roll"><g id="rollMark"><path d="M7 12V7h2l2-5h10l2 5h2v5Zm3-4h12M9 13v2h2v-2m10 0v2h2v-2"/></g></svg><span id="bank"></span></div></div>
-  <svg id="skid" viewBox="0 0 32 32" role="img" aria-label="Wheelspin"><path d="M6 14V9h2l2-6h12l2 6h2v5H6ZM9 8h14M8 15v1m16-1v1M10 19c-10 4 9 5-3 10m15-10c-10 4 9 5-3 10"/></svg>
- </div>
- <div id="nav"><canvas id="map" width="260" height="260"></canvas><div id="time"></div></div>
- <div id="toast"></div>
- <div id="pedals">
-  <div class="side left"><button data-key="left" aria-label="Steer left">‹</button><button data-key="right" aria-label="Steer right">›</button></div>
-  <div class="side right"><button data-key="lt">REV<br>BRK</button><button data-key="rt">GAS</button></div>
- </div>
- <div class="bottom"><button data-do="recover" id="reset">↶ &nbsp;+5s</button><button data-do="gear" id="gear"></button><button data-do="view" id="seat">View</button></div>
-</section>
-<section hidden id="shop">
- <aside>
-  <div class="micro accent">Trail workshop</div>
-  <h2 id="shopRig"></h2>
-  <div id="partList"></div>
- </aside>
- <button id="shopBack" data-do="menu">‹ Back</button>
- <strong id="funds"></strong>
- <div id="shopHint"></div>
- <div id="shopFoot">
-  <div><div class="micro accent" id="previewTitle"></div><div id="partInfo"></div></div>
-  <button id="fit" data-do="fit"></button>
- </div>
-</section>
-<div id="meter" hidden></div>
-<section hidden id="inspect">
- <div class="rigHead"><div><div id="wearInfo" class="micro accent"></div><strong id="wearTitle"></strong></div>
- <button data-do="leaveInspect" id="leaveInspect">Back</button></div>
- <div class="rigFoot"><div id="inspectHint"></div><button data-do="compare" id="compare"></button></div>
-</section>
-<section hidden id="sheet"><div class="card"><div class="micro accent" id="kicker"></div><h2 id="subject"></h2><div id="desc"></div><div id="choices"></div></div></section>
-<script type="application/json" id="mesa-files">{"scripts": {"three.js?v=170c6789f432": 669884, "stages.js?v=77be2721603f": 8655237, "basin.js?v=b7dc60b48452": 1896001, "light.js?v=17d78bcdcfad": 1896002, "landforms.js?v=dcbf53e003a8": 3654, "trip.js?v=371580e6b312": 4327, "sim.js?v=2c61611640fc": 23128, "groundmap.js?v=001ccc2d784a": 10055027, "sandstone.js?v=09fb36854890": 4314, "trailwear.js?v=c899672d0815": 2813, "render.js?v=7c9ec9b85936": 34366, "scree.js?v=0dd3ceb15548": 8098, "ruts.js?v=79d50c38e120": 3810, "scout.js?v=58c54539b4ec": 1098225, "scoutPro.js?v=4fe485ff5eb9": 3036722, "scoutFar.js?v=bf6eb2c39cc0": 973924, "wear.js?v=58832e176534": 4947, "coachMap.js?v=2af8893a02eb": 835658, "finishes.js?v=7b5f8e9bdd4c": 10519, "rig.js?v=2c991aa11b54": 26486, "guide.js?v=694e2adbff75": 1732, "shop.js?v=aa9b674c23f2": 4298, "clips.js?v=fc80ac49e0c5": 2554422, "sound.js?v=981cfed175fa": 2501, "botanicals.js?v=645213d38681": 13409148, "botany.js?v=d21937eae0d3": 1063, "planting.js?v=37fcd234fab7": 7379, "flora.js?v=89c905cce4de": 8012, "desert.js?v=895b351c7506": 1906, "wildlife.js?v=eadbd9e37732": 6542, "terrainfx.js?v=8f22fded9d5f": 4639, "game.js?v=bc40f87948d8": 28785, "drive.js?v=24e6c6afb98d": 3696}, "trail": "trail.bin?v=b5a0a3a50e4b", "compressed": true}</script>
-<script src="load.js?v=36b2543b3cdd"></script>
-</body></html>
+<main><h1>Redline <em>Mesa</em></h1>
+<p id="status">Connecting to the garage…</p>
+<a href="https://mesa.alex-blythe.com/">Open the game directly</a>
+</main>
+<script>
+const frame=document.createElement('iframe');
+frame.title='Redline Mesa';
+frame.allow='fullscreen; gamepad; autoplay';
+frame.allowFullscreen=true;
+frame.src='https://mesa.alex-blythe.com/';
+frame.style.visibility='hidden';
+const timeout=setTimeout(()=>{
+  document.getElementById('status').innerHTML='The game server isn’t responding. <a href="">Retry</a>';
+},20000);
+window.addEventListener('message',event=>{
+  if(event.origin!==new URL(frame.src).origin || event.source!==frame.contentWindow || event.data!=='mesa:connected')return;
+  clearTimeout(timeout);
+  document.querySelector('main').hidden=true;
+  frame.style.visibility='visible';
+  frame.focus();
+});
+document.body.append(frame);
+</script>
+</body>
+</html>
