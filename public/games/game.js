@@ -47,7 +47,6 @@ function start(){
  $('runname').textContent=touring?c.data.name:tracks[idx][0];
  if(touring)r.low=true;
  r.notice=usingPad?'RT drive   •   LT reverse   •   X low range':'Hold GAS   •   Slide down to ease off';
- if(document.body.dataset.input==='keyboard')r.notice='WASD or arrows   •   Shift for less throttle';
  r.hold=3;camera(r,state,0,0,true);hud()
 }
 function modal(mode,kicker,subject,desc,actions){
@@ -70,7 +69,9 @@ let returnTo='menu';
 function help(){
  if(state!=='help')returnTo=state;
  modal('help','Moab   /   Field guide','Trail controls',
- '<p>Steer with ‹ › or the left stick. Squeeze RT or slide down on GAS for partial throttle. Shift + W holds 68%. LT brakes then reverses. X shifts range, Y recovers, B holds the brake. Drag or use the right stick to look around. R3 or C changes view. L3 or M toggles the map. Start pauses.</p><p>Drag the rig or use the right stick to rotate it in the garage. Y opens Full trail. B opens Upgrades. D-pad selects stages. LB / RB changes rigs. A confirms. Keyboard uses WASD, Space, X, R, Q / E and Enter.</p><p>Clear each course to level up. Rig stats show current / required. Earn 100 XP per first clear and 10 each for a recovery-free finish and the stage bonus.</p><small>Six adapted sections · © OpenStreetMap contributors, ODbL 1.0 · openstreetmap.org/copyright · USGS 3DEP · Grand County trail notes. Game terrain and ratings only. No navigation.</small>',
+ (usingPad?'<p>Steer with the left stick. Squeeze RT to accelerate. LT brakes then reverses. X shifts range, Y recovers, B holds the brake. Use the right stick to look around. R3 changes view. L3 toggles the map. Start pauses.</p><p>Y opens Full trail. B opens Upgrades. D-pad selects stages. LB / RB changes rigs. A confirms.</p>':
+ '<p>Hold GAS with your right thumb and steer with ‹ or › on the left. Slide down on GAS to ease off. Hold REV / BRK to brake, then reverse.</p><p>Tap 4H for low range on steep climbs. Tap 4L to shift back. Driver and Chase switch views. Drag the scenery to look around. ↶ returns you to the last gate and adds 5 seconds. Tap Ⅱ to pause.</p>')+
+ '<p>Clear each course to level up. Rig stats show current / required. Earn 100 XP per first clear and 10 each for a recovery-free finish and the stage bonus.</p><small>Six adapted sections · © OpenStreetMap contributors, ODbL 1.0 · openstreetmap.org/copyright · USGS 3DEP · Grand County trail notes. Game terrain and ratings only. No navigation.</small>',
  [['Back','back'],['Sound '+(save.audio?'on':'off'),'sound'],['Assist '+(save.assist?'on':'off'),'assist'],['Display / audio','display']])
 }
 function displaySettings(selected=0){

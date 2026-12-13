@@ -2,12 +2,11 @@
 (() => {
  const page=document.body;
  window.loadMesaTrail=mesaLoader.loadTrail;
- page.dataset.input=matchMedia('(pointer:coarse)').matches?'touch':'keyboard';
- $('drive').insertAdjacentHTML('beforeend',
-  '<div id="mesa-keys"><kbd>Space</kbd> Brake &nbsp; <kbd>X</kbd> Range &nbsp; <kbd>R</kbd> Recover<br>'+
-  '<kbd>C</kbd> View &nbsp; <kbd>M</kbd> Map &nbsp; <kbd>Esc</kbd> Pause</div>');
+ // Touch laptops, desktop-mode phones and some in-app browsers report a fine pointer.
+ // Keep the Android controls until a controller actually takes over.
+ page.dataset.input='touch';
  const full=document.createElement('button');
- full.id='mesa-fs';full.className='circle';full.title='Toggle fullscreen (F)';
+ full.id='mesa-fs';full.className='circle';full.title='Toggle fullscreen';
  full.setAttribute('aria-label','Toggle fullscreen');
  full.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>';
  async function toggle(){
@@ -23,18 +22,17 @@
  codes.KeyP='start';
  const cmdKeys=new Set(['KeyP','KeyF',...Object.keys(codes)]);
  let active=null,previous=[],lastAxes=[],asleep=false;
- function switchTo(source){
-   if(source===page.dataset.input)return;
+ function showControls(){
    if(usingPad){resetInput();hat='';usePad(false)}
-   page.dataset.input=source;
+   page.dataset.input='touch';
  }
  window.addEventListener('keydown',e=>{
    if(e.altKey||e.metaKey||e.ctrlKey||!cmdKeys.has(e.code))return;
-   switchTo('keyboard');
+   showControls();
    if(!e.repeat&&e.code==='KeyF')toggle();
    if(audio?.state==='suspended')audio.resume();
  },true);
- window.addEventListener('pointerdown',e=>switchTo(e.pointerType==='mouse'?'keyboard':'touch'),true);
+ window.addEventListener('pointerdown',showControls,true);
  function suspend(){
    asleep=true;previous=[];lastAxes=[];
    resetInput();hat='';sleepGame();
@@ -50,7 +48,7 @@
    if(asleep||document.hidden||mesaLoader.busy())return;
    const all=pads();
    if(active!==null&&!all.some(p=>p.index===active)){
-     if(usingPad){padEvent('disconnect');page.dataset.input=matchMedia('(pointer:coarse)').matches?'touch':'keyboard'}
+     if(usingPad){padEvent('disconnect');page.dataset.input='touch'}
      active=controller=null;previous=[];lastAxes=[];
    }
    const pad=all.find(p=>p.index===active)||all.find(p=>p.buttons.some(b=>b.pressed)||p.axes.some(a=>Math.abs(a)>.2));
@@ -71,13 +69,13 @@
    const motor=controller?.vibrationActuator;
    try{
      if(onPad&&motor?.playEffect)motor.playEffect('dual-rumble',{duration,strongMagnitude:strength,weakMagnitude:.6*strength}).catch(()=>{});
-     else if(page.dataset.input!=='keyboard')navigator.vibrate?.(duration);
+     else navigator.vibrate?.(duration);
    }catch{}
  }
  window.MesaPad={
    slip:(n,p)=>vibrate(n,p,22+Math.round(n*.32)),
    impact:(n,p)=>vibrate(n,p,25+Math.round(n*.72)),
-   stop:()=>{try{controller?.vibrationActuator?.reset?.().catch(()=>{});if(page.dataset.input!=='keyboard')navigator.vibrate?.(0)}catch{}}
+   stop:()=>{try{controller?.vibrationActuator?.reset?.().catch(()=>{});navigator.vibrate?.(0)}catch{}}
  };
  window.mesaReady=true;
  requestAnimationFrame(poll);
