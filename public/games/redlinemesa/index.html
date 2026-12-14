@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151312">
+<title>Redline Mesa</title>
+<link rel="canonical" href="https://alex-blythe.com/games/redlinemesa/">
+<style>
+html,body,iframe{width:100%;height:100%;margin:0;border:0;overflow:hidden;background:#151312;color:#fff}
+body{font:16px system-ui,sans-serif;display:grid;place-items:center;text-align:center;overscroll-behavior:none}
+iframe{position:fixed;inset:0;display:block;touch-action:none}
+main{padding:1.5rem}
+h1{font:italic 900 2.4rem/1 system-ui;text-transform:uppercase;letter-spacing:-.05em}
+em{color:#ff8640}
+a{color:#ffad72}
+</style>
+</head>
+<body>
+<main><h1>Redline <em>Mesa</em></h1>
+<p id="status">Connecting to the garage…</p>
+<a href="https://mesa.alex-blythe.com/">Open the game directly</a>
+</main>
+<script>
+const frame=document.createElement('iframe');
+frame.title='Redline Mesa';
+frame.allow='fullscreen; gamepad; autoplay';
+frame.allowFullscreen=true;
+frame.src='https://mesa.alex-blythe.com/';
+frame.style.visibility='hidden';
+const timeout=setTimeout(()=>{
+  document.getElementById('status').innerHTML='The game server isn’t responding. <a href="">Retry</a>';
+},20000);
+window.addEventListener('message',event=>{
+  if(event.origin!==new URL(frame.src).origin || event.source!==frame.contentWindow || event.data!=='mesa:connected')return;
+  clearTimeout(timeout);
+  document.querySelector('main').hidden=true;
+  frame.style.visibility='visible';
+  frame.focus();
+});
+document.body.append(frame);
+</script>
+</body>
+</html>
