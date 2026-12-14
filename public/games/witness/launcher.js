@@ -31,7 +31,7 @@ alpha.onclick = event => {
   document.body.append(frame);
   timer = setTimeout(() => {
     document.querySelector('#connect-title').textContent = 'Open Sky to continue';
-    document.querySelector('#status').textContent = 'If your browser needs a Sky sign-in, open Sky directly and choose Play the alpha. The demo works here without signing in.';
+    document.querySelector('#status').textContent = 'Open Sky directly, sign in and choose Play the alpha.';
   }, 4500);
 };
 window.addEventListener('message', event => {
