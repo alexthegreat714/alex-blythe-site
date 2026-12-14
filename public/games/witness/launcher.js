@@ -20,8 +20,8 @@ alpha.onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (frame) return;
-  document.querySelector('#connect-title').textContent = 'Connecting to Sky…';
-  document.querySelector('#status').textContent = 'Checking your Sky session. Keep your PC on while you play.';
+  document.querySelector('#connect-title').textContent = 'Connecting to the game…';
+  document.querySelector('#status').textContent = 'Waiting for the player to open.';
   connect.showModal();
   frame = document.createElement('iframe');
   frame.title = 'The Witness · Live alpha';
@@ -30,8 +30,8 @@ alpha.onclick = event => {
   frame.src = sky.href + '#witness-embed';
   document.body.append(frame);
   timer = setTimeout(() => {
-    document.querySelector('#connect-title').textContent = 'Open Sky to continue';
-    document.querySelector('#status').textContent = 'Open Sky directly, sign in and choose Play the alpha.';
+    document.querySelector('#connect-title').textContent = 'Open the player directly';
+    document.querySelector('#status').textContent = 'If the player hasn’t opened, try the direct link.';
   }, 4500);
 };
 window.addEventListener('message', event => {
