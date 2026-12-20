@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{margin:0;background:#0b1314;color:#f9f0dd;font:16px/1.5 system-ui;color-scheme:dark;--gold:#ffdb91}
+header{background:linear-gradient(90deg,#081414f5,#0c181989),linear-gradient(transparent,#0b1314),url(../galilee.png) center 52%/cover}
+header div,main{width:min(1080px,92%);margin:auto;padding:26px 0}
+a,summary,.tag,header p{color:var(--gold)}a{text-underline-offset:4px}
+h1,h2{font:normal clamp(42px,6vw,78px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:42px 0 14px}
+header p,.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+main{padding:0 0 70px}p{max-width:78ch;margin:0 0 12px;color:#c4d0cc}summary,button,select{cursor:pointer}
+section{display:flex;flex-wrap:wrap;gap:8px;background:#0b1314fa;position:sticky;top:0;z-index:2;padding:15px 0}
+button,input,select,textarea{border:1px solid #5c706a;border-radius:6px;background:#112223;padding:10px 14px;color:inherit;font:inherit;min-height:44px}
+input{min-width:0;flex:1 1 200px}textarea{width:100%;height:150px}
+#msg,select,.meta{font-size:14px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,318px),1fr));gap:16px;margin:20px 0 36px}
+article{display:flex;flex-direction:column;min-width:0;border:1px solid #304344;background:#112021;border-radius:10px;padding:20px;scroll-margin-top:170px}
+article:has([aria-pressed=true]){border-color:var(--gold)}
+h2{font-size:32px;margin:6px 0}select{width:100%;margin-top:10px}
+blockquote{margin:14px 0;flex:1;font:19px/1.35 Georgia,serif}
+audio{width:100%;margin-bottom:14px;height:48px}button:hover,select:hover{border-color:var(--gold)}
+[aria-pressed=true],#copy{color:#101819;background:var(--gold);border-color:var(--gold)}
+#copy:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:540px){input{flex-basis:100%}section button{flex:1;font-size:14px}section{padding:8px 0}header div{padding-bottom:15px}header p{font-size:11px}h1{margin-top:28px}}
+@media(max-height:500px){section{position:static}}
+[hidden]{display:none!important}
