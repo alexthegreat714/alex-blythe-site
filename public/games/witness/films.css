@@ -1,0 +1,23 @@
+main{background:inherit}body:has(#footage){background:#0b1112}
+main{background:linear-gradient(90deg,#081012ef,transparent 78%),linear-gradient(transparent 60%,#06101080),url(galilee.png) 64% center/cover no-repeat}
+@media(max-aspect-ratio:4/5){main{background:linear-gradient(transparent 9%,#08101266 31%,#081012ed 67%),url(galilee.png) 84% top/auto 63svh no-repeat,#091313}}
+#home[hidden]+#footage{display:none}
+#footage{max-width:1500px;padding:6vh 6vw 9vh;margin:auto}
+#footage h2{font-size:clamp(32px,4vw,56px)}
+#footage a{color:var(--gold);text-underline-offset:4px}
+.theater{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.screen{position:sticky;top:12px;background:#102022;z-index:1}
+.screen video{display:block;width:100%;aspect-ratio:16/9;max-height:72svh;background:black}
+.screen.tall video{aspect-ratio:1/1}
+.caption,.clip{display:flex;align-items:center;gap:14px;padding:10px}
+.caption{justify-content:space-between;font-size:15px;padding:14px}
+.caption a{white-space:nowrap}
+#footage .clip{color:var(--paper);text-decoration:none;border-bottom:1px solid #ffffff24}
+.clip img{width:92px;height:56px;object-fit:cover;background:#182527}
+.clip:first-child img{object-position:center 22%}
+.clip:hover,.clip[aria-current]{background:#233636;box-shadow:inset 3px 0 var(--gold)}
+.clip[aria-current] span{color:var(--gold)}
+.list{overflow:auto;max-height: min(73vh,46vw)}
+#footage p{color:#b9c6c2}
+@media(max-width:900px){.theater{display:block}.screen{top:0}.list{max-height:none}.screen video{max-height:52svh}.screen.tall video{aspect-ratio:3/4}.caption{font-size:14px}#footage{padding:32px 4vw 80px}}
+@media(max-height:500px){.screen{position:static}.screen video{max-height:76svh}}
