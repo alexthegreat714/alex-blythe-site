@@ -1,7 +1,7 @@
 main{background:inherit}body:has(#footage){background:#0b1112}
 main{background:linear-gradient(90deg,#081012ef,transparent 78%),linear-gradient(transparent 60%,#06101080),url(galilee.png) 64% center/cover no-repeat}
 @media(max-aspect-ratio:4/5){main{background:linear-gradient(transparent 9%,#08101266 31%,#081012ed 67%),url(galilee.png) 84% top/auto 63svh no-repeat,#091313}}
-#home[hidden]+#footage{display:none}
+#home[hidden]~section{display:none}
 #footage{max-width:1500px;padding:6vh 6vw 9vh;margin:auto}
 #footage h2{font-size:clamp(32px,4vw,56px)}
 #footage a{color:var(--gold);text-underline-offset:4px}

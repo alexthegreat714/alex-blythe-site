@@ -1,0 +1,187 @@
+/* Game launcher */
+#home nav {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#home nav > :not(.archive) {
+  grid-column: 1 / -1;
+}
+#home nav > * {
+  font: 600 clamp(15px, 3vw, 18px)/1.25 system-ui;
+}
+#home nav .archive {
+  font-size: clamp(14px, 3.7vw, 16px);
+}
+.latest {
+  border-color: #debb7c;
+  background: linear-gradient(100deg, #384233f5, #142222f7);
+}
+.latest strong, .latest b {
+  color: var(--gold);
+}
+.latest strong {
+  display: inline-block;
+  font-size: .75em;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  border-right: 1px solid #ffdb9180;
+  padding-right: .65em;
+  margin-right: .4em;
+}
+@media(max-width: 365px), (max-height: 550px) and (orientation: landscape) {
+  #home nav > * {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+  #home nav em {
+    font-size: 12px;
+  }
+}
+@media(max-height: 670px) and (orientation: portrait) {
+  #home {
+    padding-top: 18svh;
+  }
+}
+
+/* Numbered gameplay update */
+#rev-01 {
+  width: min(1360px, 88%);
+  margin: auto;
+  padding-block: clamp(32px, 5vh, 72px);
+  border-bottom: 1px solid #efdeb440;
+}
+#rev-01 small {
+  text-transform: uppercase;
+}
+#rev-01 h2, #rev-01 h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: -.025em;
+  line-height: 1.1;
+}
+#rev-01 h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  margin: .25em 0 .2em;
+}
+#rev-01 h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.1vw, 32px);
+}
+#rev-01 a {
+  color: var(--gold);
+  text-underline-offset: 4px;
+  padding-block: 10px;
+  display: inline-block;
+}
+#rev-01 p, #rev-01 ul {
+  margin: 0;
+  color: #c8d4cf;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+#rev-01 header p {
+  font: clamp(16px, 1.35vw, 19px)/1.5 system-ui;
+  max-width: 72ch;
+  margin-bottom: 1.4em;
+}
+.takes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(22px, 2vw, 40px);
+}
+.takes figure {
+  margin: 0;
+  min-width: 0;
+}
+.takes video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 5px;
+}
+.preview {
+  position: relative;
+}
+.preview button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-left: 20px;
+  border: 0;
+  background: radial-gradient(circle, #0a1113d9 30px, var(--gold) 31px, transparent 32px);
+  color: var(--gold);
+  font-size: 22px;
+}
+.preview button:hover {
+  background: radial-gradient(circle, var(--gold) 32px, transparent 33px);
+  color: #0a1113;
+}
+#rev-01 .capture-note {
+  font-size: 14px;
+  margin-top: 1.5em;
+  color: #9cafa9;
+}
+.takes figcaption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-top: 8px;
+}
+.takes figcaption p {
+  grid-column: 1 / -1;
+  max-width: 65ch;
+}
+.takes figcaption a {
+  font-size: 14px;
+}
+.changes {
+  display: grid;
+  grid-template-columns: 1fr 2.25fr;
+  gap: 24px;
+  padding-block: clamp(26px, 3vw, 40px);
+  margin-top: 22px;
+  border-block: 1px solid #efdeb440;
+}
+.changes p {
+  font-size: 14px;
+}
+.changes ul {
+  padding-left: 1.25em;
+  max-width: 76ch;
+}
+.changes li + li {
+  margin-top: 14px;
+}
+.changes strong {
+  color: var(--paper);
+}
+.changes li::marker {
+  color: var(--gold);
+}
+.changes kbd {
+  font-size: .95em;
+  border: 1px solid #bba67b9c;
+  border-radius: 4px;
+  padding: .05em .4em;
+  color: var(--gold);
+}
+#rev-01 footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  justify-content: space-between;
+  padding-top: 14px;
+  font-size: 15px;
+}
+@media(max-width: 780px), (max-height: 500px) {
+  #rev-01 {
+    width: 92%;
+  }
+  .takes, .changes {
+    grid-template-columns: 1fr;
+  }
+  .takes video {
+    max-height: 86svh;
+  }
+}

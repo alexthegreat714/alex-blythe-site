@@ -23,7 +23,34 @@
   }
   player.addEventListener('error', () => error.hidden = false);
   player.addEventListener('playing', () => error.hidden = true);
-  document.querySelector('#alpha').addEventListener('click', () => player.pause());
+  // Only one soundtrack should play, including when starting a live session.
+  const recordings = document.querySelectorAll('video');
+  for (const preview of document.querySelectorAll('.preview')) {
+    const video = preview.querySelector('video');
+    const play = preview.querySelector('button');
+    // Start from anywhere on the poster. Native controls work without JS.
+    function revealPlayer() {
+      play.hidden = true;
+      video.controls = true;
+    }
+    play.addEventListener('click', () => {
+      revealPlayer();
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* Native play and the direct MP4 remain available. */ });
+    });
+    video.addEventListener('play', revealPlayer, { once: true });
+    video.controls = false;
+    play.hidden = false;
+  }
+  function pauseOthers(active) {
+    for (const recording of recordings) {
+      if (recording !== active && !recording.paused) recording.pause();
+    }
+  }
+  for (const recording of recordings) {
+    recording.addEventListener('play', () => pauseOthers(recording));
+  }
+  document.querySelector('#alpha').addEventListener('click', () => pauseOthers());
   for (const clip of clips) clip.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();

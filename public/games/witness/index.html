@@ -9,7 +9,10 @@
 <link rel="canonical" href="https://alex-blythe.com/games/witness/">
 <link rel="stylesheet" href="launcher.css">
 <script src="launcher.js?v=3" defer></script>
-<link rel="stylesheet" href="films.css"><script src="films.js" defer></script></head>
+<link rel="stylesheet" href="films.css?v=2">
+<link rel="stylesheet" href="revision.css">
+<script src="films.js?v=2" defer></script>
+</head>
 <body>
 <main id="home">
 <a class="back" href="/">‹ &nbsp; Alex Blythe</a>
@@ -17,12 +20,69 @@
 <small>GALILEE &nbsp; / &nbsp; AD 27</small>
 <h1><i>The</i> Witness</h1>
 <p class="line">Three roads lead to the Jordan.<br>Where will you begin?</p>
-<nav aria-label="Choose how to play">
+<nav aria-label="Play and explore The Witness">
 <a id="alpha" class="gold" href="https://sky.alex-blythe.com/games/witness/"><span>Play the alpha<em>Live stream · Possible input delay</em></span><b aria-hidden="true">▶</b></a>
-<button id="download"><span>Download for Windows<em>1.22 GB · Play locally without streaming</em></span><b aria-hidden="true">↓</b></button>
-<a href="#footage"><span>Watch gameplay<em>10 Unreal Engine videos</em></span><b aria-hidden="true">&#9655;</b></a><a href="voices/"><span>Listen to the voices<em>19 roles &middot; 91 dialogue samples</em></span><b aria-hidden="true">&rarr;</b></a></nav>
+<button id="download"><span>Download for Windows<em>1.22 GB · Earlier alpha build</em></span><b aria-hidden="true">↓</b></button>
+<a href="#rev-01" class="latest"><span><strong>Rev 01</strong> Life in Capernaum<em>Watch two new clips and see what changed</em></span><b aria-hidden="true">▷</b></a>
+<a href="#footage" class="archive"><span>Earlier gameplay<em>10 videos</em></span></a>
+<a href="voices/" class="archive"><span>Voice samples<em>19 roles · 91 lines</em></span></a>
+</nav>
 </section>
 </main>
+<section id="rev-01" aria-labelledby="revision-title">
+  <header>
+    <small>The Witness &nbsp; / &nbsp; Rev 01</small>
+    <h2 id="revision-title">Life in Capernaum</h2>
+    <p>A torn net cost Hanan and his partner half the night’s catch. Watch what happens when you leave them to it, then see how the conversation changes when you help.</p>
+  </header>
+  <div class="takes">
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="observe" controls playsinline preload="none" poster="footage/rev-01-observe.jpg" src="footage/rev-01-observe.mp4">
+          <track kind="captions" src="footage/rev-01-observe.vtt" srclang="en" label="English">
+        </video>
+        <button hidden aria-label="Play Walk past">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="observe">Walk past</h3>
+        <a href="footage/rev-01-observe.mp4" aria-label="Open Walk past as an MP4">Open MP4 ↗</a>
+        <p>Listen as Hanan shows his partner how to tie the knot. They work through the repair on their own.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="join" controls playsinline preload="none" poster="footage/rev-01-join.jpg" src="footage/rev-01-join.mp4">
+          <track kind="captions" src="footage/rev-01-join.vtt" srclang="en" label="English">
+        </video>
+        <button hidden aria-label="Play Lend a hand">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="join">Lend a hand</h3>
+        <a href="footage/rev-01-join.mp4" aria-label="Open Lend a hand as an MP4">Open MP4 ↗</a>
+        <p>Join the pair and offer to help. This time the other fisherman asks you to test the splice.</p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="capture-note">Recorded in Unreal Engine with scripted player input. The game’s voices and shoreline sounds were mixed to the recorded timing. Both clips have English captions.</p>
+  <div class="changes">
+    <div>
+      <h3>What changed</h3>
+      <a href="https://github.com/alexthegreat714/the-witness/tree/f6bd033102620f5466fc6d4a6b206a14f7774941">Rev 01 source on GitHub ↗</a>
+      <p>The Windows download predates Rev 01.</p>
+    </div>
+    <ul>
+      <li><strong>15 encounters.</strong> Twelve in Capernaum and one each in Magdala, Tiberias and Cana. They play out even if you keep walking. Press <kbd>J</kbd> then <kbd>6</kbd> to review the ones you’ve noticed.</li>
+      <li><strong>Free camera.</strong> Walk and look around while you talk. At the market, use <kbd>Q</kbd> or <kbd>F</kbd> to bargain with the widow and the salter. Leave before agreeing and your coins stay in your purse.</li>
+      <li><strong>Optional help.</strong> At the net, press <kbd>Q</kbd> to join. Choose <kbd>1</kbd> to help and earn Craft XP or <kbd>2</kbd> to ask and earn Insight XP. Walking past carries no penalty.</li>
+      <li><strong>75 new lines.</strong> Voices come from the speaker’s direction and fade as you walk away. Nearby villagers can glance over. The speakers finish their exchange before heading back to work.</li>
+      <li><strong>Lasting choices.</strong> People can bring up an unanswered offer again later. Once you help or ask, the journal saves your choice and that encounter retires. Some favors also change your standing with family or local factions.</li>
+    </ul>
+  </div>
+  <footer>
+    <a href="#home">Back to the game ↑</a>
+    <a href="#footage">Earlier gameplay ↓</a>
+  </footer>
+</section>
 <section id="footage" aria-labelledby="watch">
 <small>THE WITNESS &nbsp; / &nbsp; UNREAL ENGINE</small>
 <h2 id="watch">Scenes from Galilee</h2>
@@ -31,7 +91,7 @@
 <div class="caption"><strong id="now">At the market</strong><a id="direct" href="footage/mouth-and-sunlight.mp4">Open MP4 &#8599;</a></div>
 <p id="failure" hidden>Playback stalled. Try opening the MP4 directly.</p></div>
 <div class="list"><a class="clip" id="mouth-and-sunlight-phone" href="footage/mouth-and-sunlight-phone.mp4"><img loading="lazy" alt="" src="footage/mouth-and-sunlight-phone.jpg"><span>Faces up close<em>Phone comparison &middot; 0:22</em></span></a>
-<a class="clip" id="mouth-and-sunlight" href="footage/mouth-and-sunlight.mp4"><img loading="lazy" alt="" src="footage/mouth-and-sunlight.jpg"><span>At the market<em>Latest gameplay &middot; 0:30</em></span></a>
+<a class="clip" id="mouth-and-sunlight" href="footage/mouth-and-sunlight.mp4"><img loading="lazy" alt="" src="footage/mouth-and-sunlight.jpg"><span>At the market<em>Facial animation &middot; 0:30</em></span></a>
 <a class="clip" id="mouth-and-sunlight-comparison" href="footage/mouth-and-sunlight-comparison.mp4"><img loading="lazy" alt="" src="footage/mouth-and-sunlight-comparison.jpg"><span>Speech and sunlight<em>Side by side &middot; 0:31</em></span></a>
 <a class="clip" id="skin-and-expression" href="footage/skin-and-expression.mp4"><img loading="lazy" alt="" src="footage/skin-and-expression.jpg"><span>Conversations in Capernaum<em>Skin detail &middot; 0:30</em></span></a>
 <a class="clip" id="skin-and-expression-comparison" href="footage/skin-and-expression-comparison.mp4"><img loading="lazy" alt="" src="footage/skin-and-expression-comparison.jpg"><span>Light on the lakeshore<em>Skin comparison &middot; 0:31</em></span></a>
@@ -42,13 +102,14 @@
 <a class="clip" id="seven-passes" href="footage/seven-passes.mp4"><img loading="lazy" alt="" src="footage/seven-passes.jpg"><span>Around Galilee<em>World and scenery &middot; 0:30</em></span></a>
 </div></div>
 <p>Scripted gameplay with in-game dialogue and sound mixed for these recordings. The newest clips appear first.</p>
-<a href="#home">Back to the game &uarr;</a>
+<a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
 </section>
 <dialog id="copies" aria-labelledby="download-title">
 <button class="close" aria-label="Close">×</button>
 <small>OFFLINE PLAY</small><h2 id="download-title">Take it with you</h2>
 <nav aria-label="Downloads">
-<a href="https://sky.alex-blythe.com/games/witness/download/windows"><span>Windows alpha<em>1.22 GB · Windows 64-bit</em></span><b>↓</b></a>
+<a href="https://sky.alex-blythe.com/games/witness/download/windows"><span>Windows alpha<em>Earlier build · 1.22 GB · Windows 64-bit</em></span><b>↓</b></a>
+<a href="https://github.com/alexthegreat714/the-witness/blob/main/SETUP.md"><span>Build Rev 01 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
 </nav>
 <p>On a Windows PC with DirectX 12, extract the ZIP and open Witness.exe. On your phone, choose Play the alpha to stream the 3D game.</p>
 <p>Start as the fisherman’s son (1), Pharisee’s student (2) or Roman auxiliary recruit (3). Open the journal with J and press 5 to see the skills you’ve earned.</p>
