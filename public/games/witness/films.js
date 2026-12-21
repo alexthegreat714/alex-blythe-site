@@ -24,7 +24,7 @@
   player.addEventListener('error', () => error.hidden = false);
   player.addEventListener('playing', () => error.hidden = true);
   // Only one soundtrack should play, including when starting a live session.
-  const recordings = document.querySelectorAll('video');
+  const recordings = document.querySelectorAll('video, audio');
   for (const preview of document.querySelectorAll('.preview')) {
     const video = preview.querySelector('video');
     const play = preview.querySelector('button');

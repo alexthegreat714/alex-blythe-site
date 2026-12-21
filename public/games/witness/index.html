@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="launcher.css">
 <script src="launcher.js?v=3" defer></script>
 <link rel="stylesheet" href="films.css?v=2">
-<link rel="stylesheet" href="revision.css">
-<script src="films.js?v=2" defer></script>
+<link rel="stylesheet" href="revision.css?v=2">
+<script src="films.js?v=3" defer></script>
 </head>
 <body>
 <main id="home">
@@ -22,13 +22,181 @@
 <p class="line">Three roads lead to the Jordan.<br>Where will you begin?</p>
 <nav aria-label="Play and explore The Witness">
 <a id="alpha" class="gold" href="https://sky.alex-blythe.com/games/witness/"><span>Play the alpha<em>Live stream · Possible input delay</em></span><b aria-hidden="true">▶</b></a>
-<button id="download"><span>Download for Windows<em>1.22 GB · Earlier alpha build</em></span><b aria-hidden="true">↓</b></button>
-<a href="#rev-01" class="latest"><span><strong>Rev 01</strong> Life in Capernaum<em>Watch two new clips and see what changed</em></span><b aria-hidden="true">▷</b></a>
+<button id="download"><span>Download for Windows<em>Rev 02 · 1.28 GB · 64-bit</em></span><b aria-hidden="true">↓</b></button>
+<a href="#rev-02" class="latest"><span><strong>Rev 02</strong> The Road Home<em>Six recordings and revision notes</em></span><b aria-hidden="true">▷</b></a>
 <a href="#footage" class="archive"><span>Earlier gameplay<em>10 videos</em></span></a>
 <a href="voices/" class="archive"><span>Voice samples<em>19 roles · 91 lines</em></span></a>
 </nav>
 </section>
 </main>
+<section id="rev-02" aria-labelledby="rev2-title">
+  <header>
+    <small>The Witness &nbsp; / &nbsp; Rev 02</small>
+    <h2 id="rev2-title">The Road Home</h2>
+    <p>Listen from a corner of the market. Read the hour from the sun. When the stalls close, take the donkey home and choose when to wake.</p>
+    <div class="index-links">
+      <a href="#rev2-notes">What changed ↓</a>
+      <a href="#rev2-room">Compare lighting ↓</a>
+      <a href="https://github.com/alexthegreat714/the-witness/blob/rev-02/Design/REV-02.md">Full notes on GitHub ↗</a>
+      <a href="#rev-01">Rev 01 ↓</a>
+    </div>
+  </header>
+  <div class="takes">
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-home" controls playsinline preload="none" poster="footage/rev-02-home.jpg" src="footage/rev-02-home.mp4">
+        </video>
+        <button hidden aria-label="Play The ride home">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-home">The ride home</h3>
+        <a href="footage/rev-02-home.mp4" aria-label="Open The ride home as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:25 · Silent</p>
+        <p>Ride up the lane, step inside Hanan’s house and choose a watch at the bedside. Stay for the view as you wake.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-cover" controls playsinline preload="none" poster="footage/rev-02-cover.jpg" src="footage/rev-02-cover.mp4">
+          <track kind="captions" src="footage/rev-02-cover.vtt" srclang="en" label="English">
+        </video>
+        <button hidden aria-label="Play Behind the wall">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-cover">Behind the wall</h3>
+        <a href="footage/rev-02-cover.mp4" aria-label="Open Behind the wall as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:27 · CC</p>
+        <p>Crouch around the corner and listen to Hanan and his partner mend a net. Walk away while they finish talking.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-sun" controls playsinline preload="none" poster="footage/rev-02-sun.jpg" src="footage/rev-02-sun.mp4">
+        </video>
+        <button hidden aria-label="Play Reading the sun">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-sun">Reading the sun</h3>
+        <a href="footage/rev-02-sun.mp4" aria-label="Open Reading the sun as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:11 · Silent</p>
+        <p>Look up to read the sixth hour, then open the journal. The hour holds while you read.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-road" controls playsinline preload="none" poster="footage/rev-02-road.jpg" src="footage/rev-02-road.mp4">
+        </video>
+        <button hidden aria-label="Play The market road">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-road">The market road</h3>
+        <a href="footage/rev-02-road.mp4" aria-label="Open The market road as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:16 · Comparison</p>
+        <p>Compare the rides side by side. Follow the worn tracks between the stalls and the planting along the edges.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-residents" controls playsinline preload="none" poster="footage/rev-02-residents.jpg" src="footage/rev-02-residents.mp4">
+        </video>
+        <button hidden aria-label="Play People along the shore">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-residents">People along the shore</h3>
+        <a href="footage/rev-02-residents.mp4" aria-label="Open People along the shore as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:15 · Ambience</p>
+        <p>Six close views of villagers at work. Watch the changes in stance, cloth and hand movement.</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="preview">
+        <video aria-labelledby="r2-market" controls playsinline preload="none" poster="footage/rev-02-market.jpg" src="footage/rev-02-market.mp4">
+          <track kind="captions" src="footage/rev-02-market.vtt" srclang="en" label="English">
+        </video>
+        <button hidden aria-label="Play Miriam’s customers">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r2-market">Miriam’s customers</h3>
+        <a href="footage/rev-02-market.mp4" aria-label="Open Miriam’s customers as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:30 · CC</p>
+        <p>Set down the basket. Listen to the widow, the salter, the cook and the clerk each make their case.</p>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="capture-note">Six scripted Unreal Engine recordings at 24 fps. Speech and ambience were mixed after capture. Both conversations have English captions. These clips show several stages of development.</p>
+  <div class="listen">
+    <div><h3 id="shore-title">From the shore to Miriam’s stall</h3>
+    <p>Listen with headphones as the water recedes and the sounds of the market take its place.</p></div>
+    <audio aria-labelledby="shore-title" controls preload="none" src="footage/rev-02-shore.mp3"></audio>
+  </div>
+  <div id="rev2-room">
+    <small>Hanan’s house &nbsp; / &nbsp; First hour</small>
+    <h3>One room, two lighting settings</h3>
+    <p>Look at the shutter, the wall beside the bed and the pool of light from the lamp. Open either frame for a closer look.</p>
+    <div class="stills">
+      <a href="footage/rev-02-standard.jpg"><img loading="lazy" src="footage/rev-02-standard.jpg" alt="Hanan’s room with even light across the stone wall">Standard ↗</a>
+      <a href="footage/rev-02-realistic.jpg"><img loading="lazy" src="footage/rev-02-realistic.jpg" alt="Light falls in narrow strips beside the bed in the same room">Realistic ↗</a>
+    </div>
+  </div>
+  <div id="rev2-notes" class="changes">
+    <div>
+      <small>Rev 02 &nbsp; / &nbsp; Field guide</small>
+      <h3>What changed</h3>
+      <a href="https://github.com/alexthegreat714/the-witness/blob/rev-02/Design/REV-02.md">Full revision notes ↗</a>
+      <p>Open a topic for controls, images and examples.</p>
+    </div>
+    <div class="topics">
+    <details open>
+      <summary>The sun, the Sabbath and a bed for the night</summary>
+      <p>Look toward the sun for an hour and a short verse reference. At night, the journal names the watch. Sunset turns the day, and the Sabbath returns once a week. Markets and conversations follow their own hours.</p>
+      <p>Press <kbd>T</kbd> for your lodging. Approach the donkey with <kbd>Y</kbd>, ride with <kbd>W</kbd>, steer with <kbd>A</kbd> and <kbd>D</kbd> and brake with <kbd>S</kbd>. Dismount and enter on foot. Try the shutter, the lamp, the chest and the table.</p>
+      <p>At the bed press <kbd>E</kbd>, choose a time with <kbd>1–7</kbd> and confirm with <kbd>E</kbd>. If the errand is closed, <kbd>8</kbd> finds its next opening. Backspace cancels. Time stands still while you read the journal or browse the map.</p>
+      <p>The choice at Jericho leads into the final week. Finish long journeys before that decision. The story carries on to Pentecost.</p>
+    </details>
+    <details>
+      <summary>Handwritten atlas and three traits</summary>
+      <p>Press <kbd>J</kbd> then <kbd>4</kbd>. Walking or rowing reveals the map. Speak to someone or try a task to earn its mark. The rose M is the main story. Blue, violet and green distinguish family, street encounters and trades. Look for a house to rest or a bowl to eat.</p>
+      <p>Filter with <kbd>F</kbd>, magnify with <kbd>V</kbd> and toggle guidance with <kbd>E</kbd>. A reload clears the temporary arrow. The marks stay in your save.</p>
+      <p>Open <kbd>J</kbd> then <kbd>5</kbd> for Health, Strength and Intelligence. Each can grow five points every 24 game hours. After three idle days, physical capacity eases back toward 55. Lessons stay learned.</p>
+    <div class="stills">
+      <a href="footage/rev-02-atlas.jpg"><img loading="lazy" src="footage/rev-02-atlas.jpg" alt="Ink map with Capernaum discoveries and mission colors">Field atlas ↗</a>
+      <a href="footage/rev-02-traits.jpg"><img loading="lazy" src="footage/rev-02-traits.jpg" alt="Health, Strength and Intelligence in the handwritten journal">Body and mind ↗</a>
+    </div>
+    </details>
+    <details>
+      <summary>Meals, paid work and Temple lessons</summary>
+      <p>Press <kbd>G</kbd> for food. Eat free at home or pay for bread and fish at the stalls. Meals last eight hours. Eat before training or sleep at least six hours while fed to improve Health. Deliver a basket with <kbd>N</kbd> then <kbd>E</kbd>, mend nets or haul a catch to build Strength.</p>
+      <p>With travel available, close the journal, open <kbd>M</kbd> on foot, then choose <kbd>9</kbd> and <kbd>E</kbd> for Jerusalem. Study by daylight. Weigh a trader’s stones, hear a dispute over a cloak and examine testimony at the gate. Return for a fourth practice case about wages.</p>
+    <div class="stills">
+      <a href="footage/rev-02-temple.jpg"><img loading="lazy" src="footage/rev-02-temple.jpg" alt="Jerusalem study court with the reading desk marked">Temple court ↗</a>
+      <a href="footage/rev-02-case.jpg"><img loading="lazy" src="footage/rev-02-case.jpg" alt="A teacher at the desk with the first case open">Two stones ↗</a>
+    </div>
+    </details>
+    <details>
+      <summary>Camera, cover and overheard conversations</summary>
+      <p>Use <kbd>V</kbd> to cycle between follow, shoulder and first person. Swap shoulders with <kbd>R</kbd>. Crouch with <kbd>U</kbd> and take cover with <kbd>X</kbd> near a wall. Use it again to leave.</p>
+      <p>How much you hear depends on distance, direction and obstacles. Keep listening, go about your day or step close and press <kbd>Q</kbd> to join. Check <kbd>J</kbd> then <kbd>6</kbd> for street notes. Overhearing alone awards no experience and leaves the mission unmarked.</p>
+    </details>
+    <details>
+      <summary>Market movement, roads and lighting</summary>
+      <p>Fourteen motion-capture clips supply turns, gestures and shifts of weight. A two-bone solver guides reaches and a small cloth simulation moves part of the tunic hem. Watch the fisherman’s wrist in the shore clip. The grip still needs work when the net moves.</p>
+      <p>Look along the road for broken tracks, uneven patches and grouped planting. The rider sits closer to the saddle and the donkey’s tail attachment has changed. These landscape changes focus on the market lane.</p>
+      <p>Press <kbd>P</kbd> or <kbd>F7</kbd> for lighting settings and use <kbd>E</kbd> to switch between Standard and Realistic. Check the house at the same hour to see what the shutter and lamp contribute.</p>
+    </details>
+    <details>
+      <summary>In development · Five market faces</summary>
+      <p>These are studio previews of Miriam, the widow, the salter, the cook and the clerk. The playable build and recordings still use the existing faces. The new heads need final rigging, textures and a fit check in motion.</p>
+      <a href="footage/rev-02-cast.jpg"><img loading="lazy" src="footage/rev-02-cast.jpg" alt="Five proposed market residents shown in the Unreal character studio">Open the studio portraits ↗</a>
+    </details>
+    </div>
+  </div>
+  <footer>
+    <a href="#home">Back to the game ↑</a>
+    <a href="https://github.com/alexthegreat714/the-witness/tree/rev-02">Rev 02 source on GitHub ↗</a>
+    <a href="voices/">Voice samples →</a>
+    <a href="#rev-01">Rev 01 · Life in Capernaum ↓</a>
+  </footer>
+</section>
 <section id="rev-01" aria-labelledby="revision-title">
   <header>
     <small>The Witness &nbsp; / &nbsp; Rev 01</small>
@@ -68,7 +236,7 @@
     <div>
       <h3>What changed</h3>
       <a href="https://github.com/alexthegreat714/the-witness/tree/f6bd033102620f5466fc6d4a6b206a14f7774941">Rev 01 source on GitHub ↗</a>
-      <p>The Windows download predates Rev 01.</p>
+      <p>Included in the Rev 02 Windows build.</p>
     </div>
     <ul>
       <li><strong>15 encounters.</strong> Twelve in Capernaum and one each in Magdala, Tiberias and Cana. They play out even if you keep walking. Press <kbd>J</kbd> then <kbd>6</kbd> to review the ones you’ve noticed.</li>
@@ -102,17 +270,17 @@
 <a class="clip" id="seven-passes" href="footage/seven-passes.mp4"><img loading="lazy" alt="" src="footage/seven-passes.jpg"><span>Around Galilee<em>World and scenery &middot; 0:30</em></span></a>
 </div></div>
 <p>Scripted gameplay with in-game dialogue and sound mixed for these recordings. The newest clips appear first.</p>
-<a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
+<a href="#rev-02">Rev 02 · The Road Home &uarr;</a> &nbsp; <a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
 </section>
 <dialog id="copies" aria-labelledby="download-title">
 <button class="close" aria-label="Close">×</button>
 <small>OFFLINE PLAY</small><h2 id="download-title">Take it with you</h2>
 <nav aria-label="Downloads">
-<a href="https://sky.alex-blythe.com/games/witness/download/windows"><span>Windows alpha<em>Earlier build · 1.22 GB · Windows 64-bit</em></span><b>↓</b></a>
-<a href="https://github.com/alexthegreat714/the-witness/blob/main/SETUP.md"><span>Build Rev 01 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
+<a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=02"><span>Windows alpha<em>Rev 02 · 1.28 GB · Windows 64-bit</em></span><b>↓</b></a>
+<a href="https://github.com/alexthegreat714/the-witness/blob/rev-02/SETUP.md"><span>Build Rev 02 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
 </nav>
 <p>On a Windows PC with DirectX 12, extract the ZIP and open Witness.exe. On your phone, choose Play the alpha to stream the 3D game.</p>
-<p>Start as the fisherman’s son (1), Pharisee’s student (2) or Roman auxiliary recruit (3). Open the journal with J and press 5 to see the skills you’ve earned.</p>
+<p>Start as the fisherman’s son (1), Pharisee’s student (2) or Roman auxiliary recruit (3). Open the journal with J and press 5 to check Health, Strength and Intelligence.</p>
 </dialog>
 <dialog id="connect" aria-labelledby="connect-title">
 <button class="close" aria-label="Close">×</button>

@@ -43,42 +43,42 @@
 }
 
 /* Numbered gameplay update */
-#rev-01 {
+:is(#rev-01, #rev-02) {
   width: min(1360px, 88%);
   margin: auto;
   padding-block: clamp(32px, 5vh, 72px);
   border-bottom: 1px solid #efdeb440;
 }
-#rev-01 small {
+:is(#rev-01, #rev-02) small {
   text-transform: uppercase;
 }
-#rev-01 h2, #rev-01 h3 {
+:is(#rev-01, #rev-02) h2, :is(#rev-01, #rev-02) h3 {
   font-family: Georgia, serif;
   font-weight: normal;
   letter-spacing: -.025em;
   line-height: 1.1;
 }
-#rev-01 h2 {
+:is(#rev-01, #rev-02) h2 {
   font-size: clamp(36px, 5vw, 72px);
   margin: .25em 0 .2em;
 }
-#rev-01 h3 {
+:is(#rev-01, #rev-02) h3 {
   margin: 0;
   font-size: clamp(23px, 2.1vw, 32px);
 }
-#rev-01 a {
+:is(#rev-01, #rev-02) a {
   color: var(--gold);
   text-underline-offset: 4px;
   padding-block: 10px;
   display: inline-block;
 }
-#rev-01 p, #rev-01 ul {
+:is(#rev-01, #rev-02) p, :is(#rev-01, #rev-02) ul {
   margin: 0;
   color: #c8d4cf;
   line-height: 1.55;
   text-wrap: pretty;
 }
-#rev-01 header p {
+:is(#rev-01, #rev-02) header p {
   font: clamp(16px, 1.35vw, 19px)/1.5 system-ui;
   max-width: 72ch;
   margin-bottom: 1.4em;
@@ -117,7 +117,7 @@
   background: radial-gradient(circle, var(--gold) 32px, transparent 33px);
   color: #0a1113;
 }
-#rev-01 .capture-note {
+:is(#rev-01, #rev-02) .capture-note {
   font-size: 14px;
   margin-top: 1.5em;
   color: #9cafa9;
@@ -166,7 +166,7 @@
   padding: .05em .4em;
   color: var(--gold);
 }
-#rev-01 footer {
+:is(#rev-01, #rev-02) footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
@@ -175,7 +175,7 @@
   font-size: 15px;
 }
 @media(max-width: 780px), (max-height: 500px) {
-  #rev-01 {
+  :is(#rev-01, #rev-02) {
     width: 92%;
   }
   .takes, .changes {
@@ -184,4 +184,32 @@
   .takes video {
     max-height: 86svh;
   }
+}
+
+/* The Road Home */
+#rev-02 header p { margin-bottom: .5em; max-width: 65ch; }
+.index-links, .listen { display:flex; gap:0 24px; flex-wrap:wrap; align-items:center; }
+.index-links { margin-bottom: 20px; font-size:15px; }
+#rev-02 .meta { color:var(--gold); font-size:14px; margin: 0 0 .35em; }
+#rev-02 .takes figcaption { column-gap: 10px; }
+.listen { justify-content:space-between; border-block:1px solid #efdeb440; padding:24px 0; margin:28px 0; row-gap:14px; }
+.listen p { max-width:58ch; }
+.listen audio { width:min(100%,420px); }
+#rev-02 .listen h3, #rev2-room h3, #rev2-notes h3 { margin:.32em 0; }
+.stills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 18px; margin-top: .6em; }
+#rev-02 img { display:block; width:100%; height:auto; border-radius: 4px; margin-bottom: 10px; }
+#rev-02 a:has(img) { font-size:15px; }
+#rev-02 a:hover { color:var(--paper); }
+#rev-02 a:hover img { outline:1px solid var(--gold); }
+.topics { min-width:0; }
+.topics summary { cursor:pointer; line-height:1.4; font-size:clamp(17px,1.4vw,20px); font-weight:550; padding:1em 0; }
+.topics summary::marker { color:var(--gold); }
+.topics details + details { border-top:1px solid #efdeb42b; }
+#rev-02 .topics p { max-width:72ch; margin-bottom:1em; font-size:16px; }
+.topics details[open] { padding-bottom:.6rem; }
+#rev2-notes, #rev2-room { scroll-margin-top:20px; }
+@media(max-width:610px) {
+  .stills { grid-template-columns:1fr; gap:4px; }
+  #rev-02 .takes figcaption a { font-size:13px; }
+  .index-links { gap:0 16px; }
 }
