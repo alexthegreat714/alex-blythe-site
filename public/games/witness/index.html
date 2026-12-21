@@ -10,8 +10,9 @@
 <link rel="stylesheet" href="launcher.css">
 <script src="launcher.js?v=3" defer></script>
 <link rel="stylesheet" href="films.css?v=2">
-<link rel="stylesheet" href="revision.css?v=2">
+<link rel="stylesheet" href="revision.css?v=3">
 <script src="films.js?v=3" defer></script>
+<script src="compare.js?v=3" defer></script>
 </head>
 <body>
 <main id="home">
@@ -22,13 +23,128 @@
 <p class="line">Three roads lead to the Jordan.<br>Where will you begin?</p>
 <nav aria-label="Play and explore The Witness">
 <a id="alpha" class="gold" href="https://sky.alex-blythe.com/games/witness/"><span>Play the alpha<em>Live stream · Possible input delay</em></span><b aria-hidden="true">▶</b></a>
-<button id="download"><span>Download for Windows<em>Rev 02 · 1.28 GB · 64-bit</em></span><b aria-hidden="true">↓</b></button>
-<a href="#rev-02" class="latest"><span><strong>Rev 02</strong> The Road Home<em>Six recordings and revision notes</em></span><b aria-hidden="true">▷</b></a>
+<button id="download"><span>Download for Windows<em>Rev 03 · 1.34 GB · 64-bit</em></span><b aria-hidden="true">↓</b></button>
+<a href="#rev-03" class="latest"><span><strong>Rev 03</strong> At the Water’s Edge<em>Three films, four comparisons and notes</em></span><b aria-hidden="true">▷</b></a>
 <a href="#footage" class="archive"><span>Earlier gameplay<em>10 videos</em></span></a>
 <a href="voices/" class="archive"><span>Voice samples<em>19 roles · 91 lines</em></span></a>
 </nav>
 </section>
 </main>
+<section id="rev-03" aria-labelledby="rev3-title">
+  <header>
+    <small>The Witness &nbsp; / &nbsp; Rev 03</small>
+    <h2 id="rev3-title">At the Water’s Edge</h2>
+    <p>Watch the fisherman pinch a strand between his thumb and forefinger. Then follow two neighbors as they finish talking, shift their weight and head down separate paths.</p>
+    <div class="index-links">
+      <a href="#rev3-compare">Compare the scenes ↓</a>
+      <a href="#rev3-notes">What changed ↓</a>
+      <a href="https://github.com/alexthegreat714/the-witness/blob/rev-03/Design/REV-03.md">Full notes on GitHub ↗</a>
+      <a href="#rev-02">Rev 02 ↓</a>
+    </div>
+  </header>
+  <div class="takes r3-films">
+    <figure>
+        <div class="preview">
+          <video controls playsinline preload="none" aria-labelledby="r3-landing" poster="footage/rev-03-landing.jpg" src="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-landing.mp4"></video>
+          <button hidden aria-label="Play From the market to the lake">▶</button>
+        </div>
+        <figcaption>
+          <h3 id="r3-landing">From the market to the lake</h3><a href="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-landing.mp4" aria-label="Open From the market to the lake as an MP4">Open MP4 ↗</a>
+          <p class="meta">0:18 · Silent</p>
+          <p>Six views of the lane, the stall and the fishing boats. Skip to 0:15 for the net in the fisherman’s hands.</p>
+        </figcaption>
+      </figure>
+    <figure>
+        <div class="preview">
+          <video controls playsinline preload="none" aria-labelledby="r3-turns" poster="footage/rev-03-turns.jpg" src="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-turns.mp4"></video>
+          <button hidden aria-label="Play How a turn begins">▶</button>
+        </div>
+        <figcaption>
+          <h3 id="r3-turns">How a turn begins</h3><a href="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-turns.mp4" aria-label="Open How a turn begins as an MP4">Open MP4 ↗</a>
+          <p class="meta">0:12.5 · Silent</p>
+          <p>Same conversation, same camera. Watch the gray-haired man’s feet. The turn plays a second time at half speed.</p>
+        </figcaption>
+      </figure>
+    <figure>
+        <div class="preview">
+          <video controls playsinline preload="none" aria-labelledby="r3-rack" poster="footage/rev-03-rack.jpg" src="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-rack.mp4"></video>
+          <button hidden aria-label="Play Back to work">▶</button>
+        </div>
+        <figcaption>
+          <h3 id="r3-rack">Back to work</h3><a href="https://media.githubusercontent.com/media/alexthegreat714/the-witness/rev-03/Captures/Rev03/rev-03-rack.mp4" aria-label="Open Back to work as an MP4">Open MP4 ↗</a>
+          <p class="meta">0:06.5 · Silent</p>
+          <p>See the updated scene at full width. The two residents leave the rack at different moments.</p>
+        </figcaption>
+      </figure>
+  </div>
+  <p class="capture-note">Recorded in Unreal Engine at 1080p. The market film shows the reconstruction before the final shadow and turning passes. The two net-rack clips show the later movement update.</p>
+  <div class="r3-bench" id="rev3-compare">
+    <div>
+      <small>Then and now</small>
+      <h3>Look closer</h3>
+      <label for="r3-scene">Choose a view</label>
+      <select id="r3-scene">
+        <option value="fisherman">The fisherman</option>
+        <option value="market">Market stall</option>
+        <option value="merchant">The merchant</option>
+        <option value="shore">The shoreline</option>
+      </select>
+      <p id="r3-caption" aria-live="polite">Follow the top cord. The wrist stays closer to the forearm as the fingers close on the twine.</p>
+      <p class="r3-originals"><a id="r3-before" href="footage/rev-03-fisherman-before.jpg">Open earlier ↗</a> &nbsp; <a id="r3-after" href="footage/rev-03-fisherman-after.jpg">Open updated ↗</a></p>
+    </div>
+    <div>
+      <div class="r3-split">
+        <img id="r3-new" loading="lazy" width="1920" height="1080" src="footage/rev-03-fisherman-after.jpg" alt="Updated view of the fisherman gripping the net">
+        <img id="r3-old" loading="lazy" width="1920" height="1080" src="footage/rev-03-fisherman-before.jpg" alt="Earlier view of the fisherman’s hands">
+        <span aria-hidden="true">Earlier</span><span aria-hidden="true">Updated</span>
+        <i aria-hidden="true"></i>
+        <input type="range" id="r3-divider" min="0" max="100" value="50" aria-label="Reveal earlier image" aria-valuetext="50 percent earlier">
+      </div>
+      <p class="capture-note">Drag across the picture or use the arrow keys. Move left to see more of the update.</p>
+    </div>
+  </div>
+  <div class="changes" id="rev3-notes">
+    <div>
+      <small>Rev 03 &nbsp; / &nbsp; Field guide</small>
+      <h3>What changed</h3>
+      <a href="https://github.com/alexthegreat714/the-witness/blob/rev-03/Design/REV-03.md">Read the development notes ↗</a>
+      <p>This update concentrates on Capernaum. The three beginnings, story decisions and calendar carry forward.</p>
+    </div>
+    <div class="topics">
+      <details open><summary>A glance, a step, a change of direction</summary>
+        <p>The old turn rotated a resident at a steady rate. For a small change of direction, residents can glance over without moving their feet. For a larger turn, the eyes and head lead, the shoulders follow and the character loads one leg before moving the other. A half-turn takes several steps. Residents vary the timing and settle at their destination.</p>
+        <p>At the stalls, a buyer starts from the pose you last saw during the sale. At the net rack, each worker keeps a separate departure time. Residents with compatible rigs use captured left and right turns. Workers holding equipment keep their working poses. Foot placement uses the existing sandal and garment controls, so some sliding remains possible.</p>
+      </details>
+      <details><summary>Two hands on a moving net</summary>
+        <p>The two shore workers now draw the mesh toward them with fixed arm lengths. The upper hand pinches the cord while the lower fingers adjust their grip. The twine and both hands share the same motion, including partial pulls and pauses.</p>
+        <p>Across 1,536 sampled hand poses, the largest measured bend was 7.4 degrees. The test checks where the cord meets the thumb and index finger. It cannot catch every finger passing through a strand.</p>
+      </details>
+      <details><summary>Faces, hair and linen</summary>
+        <p>Fourteen skin materials share a light-scattering profile. The mask leaves the eyelids and mouth sharper. Hair highlights follow the strands, and the linen catches light differently along the folds.</p>
+        <p>High and Ultra add motion to a pinned cloth panel on selected residents. Look at the hem as someone stops walking. The existing character models remain in play.</p>
+      </details>
+      <details><summary>Stone walls, worn ground and plants</summary>
+        <p>Eleven house fronts have irregular stone courses, chipped caps and beveled edges. A scanned rock surface supplies detail on the modeled stones. Low sun picks out the changes along the wall.</p>
+        <p>The lane has up to 1.05 cm of modeled relief. Gravel, wheel ruts and soil vary along its length. Thirty-four decals add damp patches and streaks. Eleven plant types fill the margins, including sage, poppy, sedge and wild oat. Switching quality keeps the common plants in place.</p>
+      </details>
+      <details><summary>Sunlight on the lake</summary>
+        <p>Six wave components move bands of light across the shallows. The sun shifts the pattern as the day passes. Light fades in deeper water and disappears at night. Reflections follow the graphics preset.</p>
+        <p>The <a href="footage/rev-03-path-tracing-study.jpg">path-traced market study ↗</a> is an offline reference image. The playable game uses Lumen.</p>
+      </details>
+      <details><summary>Choosing graphics settings</summary>
+        <p>On foot, press <kbd>P</kbd> or <kbd>F7</kbd>. Choose <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>, or cycle with <kbd>A</kbd> and <kbd>D</kbd>. Press <kbd>E</kbd> to switch Realistic lighting independently. <kbd>Backspace</kbd> returns to the game. Graphics preferences save separately from the story.</p>
+        <p><strong>Balanced</strong> starts the stream with 1,875 market plants and software Lumen. <strong>High</strong> starts local play with 3,322 plants, half-resolution skin scattering and four cloth constraint passes. <strong>Ultra</strong> uses 4,963 plants, full-resolution skin scattering and seven passes. It switches to hardware Lumen on supported machines and keeps software lighting elsewhere.</p>
+        <p><a href="footage/rev-03-ultra-settings.jpg">View the settings screen ↗</a></p>
+      </details>
+      <details><summary>Shadows and measured performance</summary>
+        <p>Large groups of masts, walls and other rigid objects could flood the virtual shadow queue. Moving another 18 groups to Nanite brought the total to 45 of the 420 directly referenced meshes. Eighteen other meshes use three levels of detail. The moving boats, nets and sails keep their own animation paths.</p>
+        <p>On the same route, the queue overflowed on 106 of 329 frames with the earlier geometry and zero of 329 after the fix. That result covers the tested camera positions. It does not establish a speed increase.</p>
+        <p>We tested four views at 1080p on an RTX 3090 before the final turn update. Average frame rates across those views ranged from 38.8 to 42.3 FPS on Balanced, 38.3 to 51.2 on High and 42.1 to 44.7 on Ultra. The 60 FPS target remains open. <a href="footage/rev-03-frame-times.csv">Download frame times ↓</a> &nbsp; <a href="footage/rev-03-shadow-frames.csv">Download shadow results ↓</a></p>
+      </details>
+    </div>
+  </div>
+  <footer><a href="#home">Back to the game ↑</a><a href="https://github.com/alexthegreat714/the-witness/tree/rev-03">Rev 03 source on GitHub ↗</a><a href="#rev-02">Rev 02 · The Road Home ↓</a></footer>
+</section>
 <section id="rev-02" aria-labelledby="rev2-title">
   <header>
     <small>The Witness &nbsp; / &nbsp; Rev 02</small>
@@ -270,14 +386,14 @@
 <a class="clip" id="seven-passes" href="footage/seven-passes.mp4"><img loading="lazy" alt="" src="footage/seven-passes.jpg"><span>Around Galilee<em>World and scenery &middot; 0:30</em></span></a>
 </div></div>
 <p>Scripted gameplay with in-game dialogue and sound mixed for these recordings. The newest clips appear first.</p>
-<a href="#rev-02">Rev 02 · The Road Home &uarr;</a> &nbsp; <a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
+<a href="#rev-03">Rev 03 · At the Water’s Edge &uarr;</a> &nbsp; <a href="#rev-02">Rev 02 · The Road Home &uarr;</a> &nbsp; <a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
 </section>
 <dialog id="copies" aria-labelledby="download-title">
 <button class="close" aria-label="Close">×</button>
 <small>OFFLINE PLAY</small><h2 id="download-title">Take it with you</h2>
 <nav aria-label="Downloads">
-<a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=02"><span>Windows alpha<em>Rev 02 · 1.28 GB · Windows 64-bit</em></span><b>↓</b></a>
-<a href="https://github.com/alexthegreat714/the-witness/blob/rev-02/SETUP.md"><span>Build Rev 02 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
+<a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=03"><span>Windows alpha<em>Rev 03 · 1.34 GB · Windows 64-bit</em></span><b>↓</b></a>
+<a href="https://github.com/alexthegreat714/the-witness/blob/rev-03/SETUP.md"><span>Build Rev 03 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
 </nav>
 <p>On a Windows PC with DirectX 12, extract the ZIP and open Witness.exe. On your phone, choose Play the alpha to stream the 3D game.</p>
 <p>Start as the fisherman’s son (1), Pharisee’s student (2) or Roman auxiliary recruit (3). Open the journal with J and press 5 to check Health, Strength and Intelligence.</p>
