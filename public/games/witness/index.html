@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f191a">
 <title>The Witness · Alex Blythe</title>
-<meta name="description" content="Begin as a fisherman’s son, a Pharisee’s student or a Roman auxiliary recruit. Follow their roads to the Jordan in The Witness, an Unreal Engine adventure.">
+<meta name="description" content="Play the fisherman’s son in Galilee. Watch Rev 04 of The Witness, explore the Lake campaign and download the Windows alpha.">
 <link rel="canonical" href="https://alex-blythe.com/games/witness/">
 <link rel="stylesheet" href="launcher.css">
 <script src="launcher.js?v=3" defer></script>
 <link rel="stylesheet" href="films.css?v=2">
-<link rel="stylesheet" href="revision.css?v=3">
+<link rel="stylesheet" href="revision.css?v=4">
 <script src="films.js?v=3" defer></script>
+<script src="lake.js?v=4" defer></script>
 <script src="compare.js?v=3" defer></script>
 </head>
 <body>
@@ -20,16 +21,106 @@
 <section>
 <small>GALILEE &nbsp; / &nbsp; AD 27</small>
 <h1><i>The</i> Witness</h1>
-<p class="line">Three roads lead to the Jordan.<br>Where will you begin?</p>
+<p class="line">A night on the lake.<br>A debt your family can’t pay.</p>
 <nav aria-label="Play and explore The Witness">
 <a id="alpha" class="gold" href="https://sky.alex-blythe.com/games/witness/"><span>Play the alpha<em>Live stream · Possible input delay</em></span><b aria-hidden="true">▶</b></a>
-<button id="download"><span>Download for Windows<em>Rev 03 · 1.34 GB · 64-bit</em></span><b aria-hidden="true">↓</b></button>
-<a href="#rev-03" class="latest"><span><strong>Rev 03</strong> At the Water’s Edge<em>Three films, four comparisons and notes</em></span><b aria-hidden="true">▷</b></a>
-<a href="#footage" class="archive"><span>Earlier gameplay<em>10 videos</em></span></a>
-<a href="voices/" class="archive"><span>Voice samples<em>19 roles · 91 lines</em></span></a>
+<button id="download"><span>Download for Windows<em>Rev 04 · 3.09 GB · 64-bit</em></span><b aria-hidden="true">↓</b></button>
+<a href="#rev-04" class="latest"><span><strong>Rev 04</strong> The Lake<em>Watch 42 seconds of gameplay · Release notes</em></span><b aria-hidden="true">▷</b></a>
+<a href="#rev-03" class="archive"><span>Past updates<em>Rev 01–03 · Films</em></span></a>
+<a href="voices/" class="archive"><span>Voice samples<em>Kinneret · 19 roles</em></span></a>
 </nav>
 </section>
 </main>
+<section id="rev-04" aria-labelledby="rev4-title">
+  <header>
+    <small>The Witness &nbsp; / &nbsp; Rev 04</small>
+    <h2 id="rev4-title">The Lake</h2>
+    <p>Hanan needs the boat loaded before dark. Eleazar wants to know how another night’s fishing will pay off the debt. You’re their son and brother, and the lamp is still on the shore.</p>
+  </header>
+  <div class="takes r4-player">
+    <figure>
+      <div class="preview">
+        <video id="lake-film" controls playsinline preload="none" aria-labelledby="r4-film" poster="footage/rev-04-lake.jpg" src="footage/rev-04-lake.mp4"></video>
+        <button hidden aria-label="Play The Lake gameplay film">▶</button>
+      </div>
+      <figcaption>
+        <h3 id="r4-film">A night’s work</h3>
+        <a href="footage/rev-04-lake.mp4" aria-label="Open The Lake gameplay as an MP4">Open MP4 ↗</a>
+        <p class="meta">0:42 &nbsp; · &nbsp; Unreal Engine 5.9 &nbsp; · &nbsp; In-game ambience</p>
+      </figcaption>
+    </figure>
+    <aside aria-label="Scenes in the recording">
+      <small>Inside the film</small>
+      <div class="r4-chapters">
+        <a href="footage/rev-04-lake.mp4#t=0" data-start="0"><span>0:00</span>The new title screen</a>
+        <a href="footage/rev-04-lake.mp4#t=3.5" data-start="3.5"><span>0:04</span>Meet Hanan and Eleazar</a>
+        <a href="footage/rev-04-lake.mp4#t=10.5" data-start="10.5"><span>0:11</span>Bring the gear aboard</a>
+        <a href="footage/rev-04-lake.mp4#t=21.5" data-start="21.5"><span>0:22</span>Walk down to the market</a>
+        <a href="footage/rev-04-lake.mp4#t=28" data-start="28"><span>0:28</span>Open the journal</a>
+        <a href="footage/rev-04-lake.mp4#t=30.3" data-start="30.3"><span>0:30</span>Read the map</a>
+        <a href="footage/rev-04-lake.mp4#t=32.4" data-start="32.4"><span>0:32</span>See through his eyes</a>
+        <a href="footage/rev-04-lake.mp4#t=35.5" data-start="35.5"><span>0:36</span>Ride past the stalls</a>
+      </div>
+      <p class="capture-note">Recorded from the Windows game at 1600 × 900 with scripted controls. Dialogue appears as subtitles. The market sequence includes a quiet pause for the notebook.</p>
+    </aside>
+  </div>
+  <div class="r4-links index-links">
+    <a href="#rev4-notes">Read the release notes ↓</a>
+    <a href="https://github.com/alexthegreat714/the-witness/blob/rev-04/Design/REV-04.md">Full notes on GitHub ↗</a>
+    <a href="#rev-03">Previous update ↓</a>
+  </div>
+  <header id="rev4-notes"><small>Rev 04 &nbsp; / &nbsp; Release notes</small>
+    <h3>From the first catch to the harvest</h3>
+    <p>The Lake is now the main campaign. The earlier three beginnings remain playable through Kinneret. Here’s what to expect when you choose Begin.</p>
+  </header>
+  <section class="r4-story" aria-labelledby="r4-h01">
+    <header><small>01 &nbsp; / &nbsp; What changes at the title screen</small><h3 id="r4-h01">The fisherman’s son</h3></header>
+    <div><p><strong>Begin on the shore.</strong> In <i>A Good Night’s Catch</i>, Hanan wants the net, the oars and the lamp brought down to his boat. His older son Eleazar is already thinking about the debt. You play the younger son, caught between them. The first job starts on foot before you put out on the lake.</p>
+      <p><strong>Choose a campaign.</strong> <b>Begin</b> opens the Lake. <b>Continue</b> appears once you have a Lake checkpoint. Choose <b>Rev 03 – Kinneret</b> for the earlier game, including the Pharisee’s student and Roman auxiliary recruit. Their stories and original voice recordings stay there.</p>
+      <p><strong>Keep both saves.</strong> The Lake keeps its own progress. It does not import a Kinneret save. <b>Begin again</b> can replace the current Lake checkpoint. Keep your previous installation until you have checked your saves.</p></div>
+  </section>
+  <section class="r4-story" aria-labelledby="r4-h02">
+    <header><small>02 &nbsp; / &nbsp; Six towns, two acts</small><h3 id="r4-h02">Life around the lake</h3></header>
+    <div><p><strong>Follow the shore.</strong> Capernaum, Bethsaida, Chorazin, Magdala, Tiberias and Hippos each have their own residents and daily routes. The six towns have 558 resident records. Many share a body or outfit, and they appear at different times.</p>
+      <p><strong>Find a way to earn.</strong> Look for work with fishing crews, mending nets or moving cargo. There are ten story missions in Act I and fourteen in Act II. Some depend on earlier choices. The current Lake story reaches <i>The Harvest Is Past</i>.</p>
+      <p><strong>Take the long way.</strong> The campaign also contains 31 side quests and 16 chance encounters. Escort Elisheba in <i>The Long Way Round</i>, lend a hand to a stranded cart in <i>Stuck in the Mud</i> or hear a dispute over a merchant’s scales in <i>Short Weight</i>.</p></div>
+  </section>
+  <section class="r4-story" aria-labelledby="r4-h03">
+    <header><small>03 &nbsp; / &nbsp; Time, rest and the journal</small><h3 id="r4-h03">A week in Capernaum</h3></header>
+    <div><p><strong>Read the daylight.</strong> Look toward the sun during the day or open the notebook with <kbd>J</kbd>. The biblical hour or night watch appears with a short Scripture reference. Sunrise, shadows and the light over the water change as time passes. The Sabbath comes around each week.</p>
+      <p><strong>Remember the way.</strong> Open the map with <kbd>M</kbd> and press <kbd>Z</kbd> to switch between the local view and the lake. Unexplored ground stays covered. Follow red for the main story, blue for other work, brown for home, green for food and purple for study. New mission markers depend on what you’ve discovered.</p>
+      <p><strong>Rest at home.</strong> The journal and map pause the clock. To sleep, return to the mat at home, press <kbd>E</kbd> and choose when to wake. There is no time skip in the notebook.</p>
+      <p><strong>Build three traits.</strong> Meals, rest, work and study affect Health, Strength and Intelligence. Daily limits keep a single activity from becoming a shortcut. During the day, visit the reading spot. On the Sabbath, listen to the public reading while the market rests.</p></div>
+  </section>
+  <section class="r4-story" aria-labelledby="r4-h04">
+    <header><small>04 &nbsp; / &nbsp; Light story spoilers</small><h3 id="r4-h04">Choices that carry forward</h3></header>
+    <div><p><strong>The convoy.</strong> In <i>Death and Taxes</i>, where you go matters. Take the ridge, warn the gate or stay at the harbor. A fourth approach at Yair’s shutter opens through <i>Between the Lines</i>. The game remembers which decision you made when the story resumes.</p>
+      <p><strong>The ford.</strong> In <i>Halfway There</i>, time and the current decide who you can reach. If Avi’s father gets there first, the journal can now distinguish his rescue from yours. Missing both children still lets the story continue.</p>
+      <p><strong>A closing window.</strong> Earlier jobs can open different ways into <i>One Night Only</i>. Pursue any remaining leads you care about before committing. Several become unavailable after this mission, including jobs tied to the family boat.</p></div>
+  </section>
+  <section class="r4-story" aria-labelledby="r4-h05">
+    <header><small>05 &nbsp; / &nbsp; From the market to the boat</small><h3 id="r4-h05">Movement and sound</h3></header>
+    <div><p><strong>Walk away.</strong> You can overhear a conversation, stop to answer or continue walking. Leaving an ordinary exchange ends it without holding the camera on a speaker. A story decision can still require an answer.</p>
+      <p><strong>Change your view.</strong> Press <kbd>V</kbd> to switch between the shoulder camera and first person. The camera moves inward near walls. Hold <kbd>Ctrl</kbd> or <kbd>U</kbd> to crouch. During free travel, press <kbd>R</kbd> by the donkey near home to mount or dismount. Allow space to step down.</p>
+      <p><strong>Watch the people.</strong> Principal characters use the existing character rigs, motion clips, paired gaze, blinking and mouth movement timed to the text. The timing of turns varies. Lake dialogue is subtitled. The voice sample library covers Kinneret.</p>
+      <p><strong>Listen for the shore.</strong> Water and hull sounds fall away with distance and soften under cover. TreeGen foliage, clustered ground cover, market props, cloud layers and lighter haze change the approach to the landing. Press <kbd>7</kbd> in the journal to compare lighting settings.</p></div>
+  </section>
+  <section class="r4-story" aria-labelledby="r4-h06">
+    <header><small>06 &nbsp; / &nbsp; Windows development alpha</small><h3 id="r4-h06">What we tested</h3></header>
+    <div><p><strong>One path through two acts.</strong> An automated run completed 15 missions across 13 launches. Each new launch loaded the preceding checkpoint. The test checked the family’s outcome, the convoy decision, the informer and earlier journal entries. It placed the player near the next offer, so the entire route was not walked by hand.</p>
+      <p><strong>Other outcomes.</strong> Separate checks covered all four convoy outcomes, a failed hiding attempt, rescue credit, Sabbath trading and the communal reading. Another test woke at home, studied, bought a meal and walked away from a conversation. Continue restored all 117 tracked story variables in the checkpoint test.</p>
+      <p><strong>Where it still shows.</strong> Crowd models repeat. Clothes can intersect during movement, and the rider still needs work around the hips and saddle. The Lake’s new dialogue still needs voice recordings. The recording uses scripted inputs at 24 frames per second and does not measure performance on your PC.</p></div>
+  </section>
+  <section class="r4-story" id="rev4-windows" aria-labelledby="r4-win">
+    <header><small>Windows &nbsp; / &nbsp; Rev 04</small><h3 id="r4-win">Play on your PC</h3></header>
+    <div>
+      <p>Allow 7 GB free for the ZIP and extracted game. Use 64-bit Windows with DirectX 12 and the Microsoft Visual C++ x64 runtime. Extract to a fresh folder, keep the Engine and Witness folders together, then open <strong>The Witness / Witness.exe</strong>.</p>
+      <a class="r4-download" href="https://sky.alex-blythe.com/games/witness/download/windows?rev=04">Download Rev 04 for Windows &nbsp; · &nbsp; 3.09 GB ↓</a>
+      <details class="r4-check"><summary>Verify the Windows file</summary><p>3,093,647,975 bytes &nbsp; · &nbsp; SHA-256</p><code>d59b30d1f45d64af74d24dfade21d9899fcb311216093a510c33f7fa108f543e</code></details>
+    </div>
+  </section>
+  <footer><a href="#home">Back to the game ↑</a><a href="https://github.com/alexthegreat714/the-witness/tree/rev-04">Rev 04 source on GitHub ↗</a><a href="#rev-03">Rev 03 · At the Water’s Edge ↓</a></footer>
+</section>
 <section id="rev-03" aria-labelledby="rev3-title">
   <header>
     <small>The Witness &nbsp; / &nbsp; Rev 03</small>
@@ -386,17 +477,17 @@
 <a class="clip" id="seven-passes" href="footage/seven-passes.mp4"><img loading="lazy" alt="" src="footage/seven-passes.jpg"><span>Around Galilee<em>World and scenery &middot; 0:30</em></span></a>
 </div></div>
 <p>Scripted gameplay with in-game dialogue and sound mixed for these recordings. The newest clips appear first.</p>
-<a href="#rev-03">Rev 03 · At the Water’s Edge &uarr;</a> &nbsp; <a href="#rev-02">Rev 02 · The Road Home &uarr;</a> &nbsp; <a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
+<a href="#rev-04">Rev 04 · The Lake &uarr;</a> &nbsp; <a href="#rev-03">Rev 03 · At the Water’s Edge &uarr;</a> &nbsp; <a href="#rev-02">Rev 02 · The Road Home &uarr;</a> &nbsp; <a href="#rev-01">Rev 01 · Life in Capernaum &uarr;</a> &nbsp; <a href="#home">Back to the game &uarr;</a>
 </section>
 <dialog id="copies" aria-labelledby="download-title">
 <button class="close" aria-label="Close">×</button>
-<small>OFFLINE PLAY</small><h2 id="download-title">Take it with you</h2>
+<small>OFFLINE PLAY</small><h2 id="download-title">The Lake</h2>
 <nav aria-label="Downloads">
-<a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=03"><span>Windows alpha<em>Rev 03 · 1.34 GB · Windows 64-bit</em></span><b>↓</b></a>
-<a href="https://github.com/alexthegreat714/the-witness/blob/rev-03/SETUP.md"><span>Build Rev 03 from source<em>Unreal Engine · GitHub instructions</em></span><b aria-hidden="true">↗</b></a>
+<a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=04"><span>Windows alpha<em>Rev 04 · 3.09 GB · Windows 64-bit</em></span><b>↓</b></a>
+<a href="https://github.com/alexthegreat714/the-witness/blob/rev-04/SETUP.md"><span>Explore Rev 04 on GitHub<em>Source files and build requirements</em></span><b aria-hidden="true">↗</b></a>
 </nav>
-<p>On a Windows PC with DirectX 12, extract the ZIP and open Witness.exe. On your phone, choose Play the alpha to stream the 3D game.</p>
-<p>Start as the fisherman’s son (1), Pharisee’s student (2) or Roman auxiliary recruit (3). Open the journal with J and press 5 to check Health, Strength and Intelligence.</p>
+<p>Allow 7 GB free. Extract the entire ZIP into a new folder and open <strong>The Witness / Witness.exe</strong>. Requires DirectX 12 and the Microsoft Visual C++ x64 runtime.</p>
+<p>Choose <strong>Begin</strong> for The Lake or <strong>Continue</strong> for a saved Lake checkpoint. The earlier three beginnings and their saves are under <strong>Rev 03 – Kinneret</strong>.</p>
 </dialog>
 <dialog id="connect" aria-labelledby="connect-title">
 <button class="close" aria-label="Close">×</button>
