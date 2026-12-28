@@ -1,0 +1,11 @@
+{
+  "package": "com.alexblythe.duskline",
+  "version": "1.32.1",
+  "code": 34,
+  "certificate": "0bf0f0275bf5ab997f9ec20487b602f7b47021c03e09feb7f538b741a9c0cd62",
+  "sha256": "bba43b244b1348dd343f82e725694b14f1cda575694e2eeb5a9d85b816751b04",
+  "bytes": 7234494,
+  "apk_path": "/games/duskline/Duskline-1.32.1.apk",
+  "notes": "Pull down in Settings or Controls, or use your controller to check for updates. Update status stays visible. Interrupted downloads can recover when a release moves, and canceling an installation keeps your download available.",
+  "published": 1798420391.649
+}
