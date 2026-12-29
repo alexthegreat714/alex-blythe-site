@@ -1,11 +1,11 @@
 {
   "package": "com.alexblythe.duskline",
-  "version": "1.38.0",
-  "code": 40,
+  "version": "1.45.0",
+  "code": 48,
   "certificate": "0bf0f0275bf5ab997f9ec20487b602f7b47021c03e09feb7f538b741a9c0cd62",
-  "sha256": "8d762dfb5f8ae34f1f8dba9ba613dca2d26539696fce0d7409f22fd6e7e55ca8",
-  "bytes": 7283773,
-  "apk_path": "/games/duskline/Duskline-1.38.0.apk",
-  "notes": "GTA 6-style L1 radial Weapons & Items wheel (live slow-mo, Right Stick select, R1 tab switch), richer ambient soundscape, 4-station FM radio everywhere, GTA 6 controls, and bold store & mission icons on map and mini-map.",
-  "published": 1798516524.983
+  "sha256": "6ca994e60337e0156111b26b0184a7e3c239d881e9ea4d6c343bbac15c9ef4aa",
+  "bytes": 9337044,
+  "apk_path": "/games/duskline/Duskline-1.45.0.apk",
+  "notes": "Afterglow adds a playable harbor fireworks show. This update improves third-person walking, crouching and punching, adds detail to Port Azure and the Wildlands, and refines wet-weather driving.",
+  "published": 1798554145.877
 }
