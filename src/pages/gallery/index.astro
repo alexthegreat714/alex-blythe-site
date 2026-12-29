@@ -1,0 +1,291 @@
+---
+import SoftwareLayout from '../../layouts/SoftwareLayout.astro';
+
+const groups = [
+  {
+    "id": "corn-toy",
+    "title": "Corn toy",
+    "description": "Development renders of a segmented corn toy, from separate parts to articulated designs.",
+    "style": "standard",
+    "images": [
+      {
+        "src": "/images/gallery/corn-toy-01-early-parts.png",
+        "caption": "Early corn toy parts: stacked-disc segments beside a central rod.",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "src": "/images/gallery/corn-toy-02-first-assembly.png",
+        "caption": "First assembled corn toy, with orange segments at the base and tip.",
+        "width": 1920,
+        "height": 1440
+      },
+      {
+        "src": "/images/gallery/corn-toy-03-rounded-kernels.png",
+        "caption": "Assembled corn toy with rounded yellow kernels and green husk leaves.",
+        "width": 2000,
+        "height": 1600
+      },
+      {
+        "src": "/images/gallery/corn-toy-04-revised-parts.png",
+        "caption": "Separate parts of the revised corn toy, including kernel discs, husk, tip, and central rod.",
+        "width": 2000,
+        "height": 1600
+      },
+      {
+        "src": "/images/gallery/corn-toy-05-hidden-joint-front.png",
+        "caption": "Straight corn model with a rounded top and green husk base.",
+        "width": 659,
+        "height": 1787
+      },
+      {
+        "src": "/images/gallery/corn-toy-06-hidden-joint-bent.png",
+        "caption": "Bent corn model exposing a joint near the top.",
+        "width": 797,
+        "height": 1163
+      },
+      {
+        "src": "/images/gallery/corn-toy-07-hidden-joint-cutaway.png",
+        "caption": "Cutaway of the corn model showing its internal ball-and-socket joints.",
+        "width": 471,
+        "height": 1832
+      },
+      {
+        "src": "/images/gallery/corn-toy-08-articulated-kernels.png",
+        "caption": "Redesigned corn toy with larger, more pronounced kernels and a green husk base.",
+        "width": 752,
+        "height": 1870
+      },
+      {
+        "src": "/images/gallery/corn-toy-09-articulated-segment.png",
+        "caption": "Close cutaway of a single articulated corn segment.",
+        "width": 877,
+        "height": 515
+      },
+      {
+        "src": "/images/gallery/corn-toy-10-articulated-cutaway.png",
+        "caption": "Full cutaway of the redesigned corn toy and its internal articulated structure.",
+        "width": 740,
+        "height": 1789
+      }
+    ]
+  },
+  {
+    "id": "play-food",
+    "title": "Pretend-play food sets",
+    "description": "Renders of toy foods, cookware, baking sets, and potion sets.",
+    "style": "standard",
+    "images": [
+      {
+        "src": "/images/gallery/play-food-01-pasta-and-egg.png",
+        "caption": "Pasta box with a sliding lid, a piece of fusilli, and a fried egg.",
+        "width": 1400,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-02-tomatoes-oil-and-eggs.png",
+        "caption": "Whole and sliced tomatoes, an oil bottle, eggs, and an egg carton.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-03-crackable-eggs-and-desserts.png",
+        "caption": "Crackable egg pieces, a cupcake, and pastel macarons.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-04-pans-egg-and-steak.png",
+        "caption": "Round frying pan with an egg and a square grill pan with a steak.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-05-crackers-and-cheeses.png",
+        "caption": "Divided blue tray with crackers and assorted cheese and round food pieces.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-06-halloween-cookies.png",
+        "caption": "Halloween cookies on a baking tray, cooling rack, and turquoise spatula.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-07-pie-baking-set.png",
+        "caption": "Pie baking set with a lattice-top pie, mixing bowl, ingredient tray, tongs, and spoon.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-08-potion-brewing-set.png",
+        "caption": "Cauldron with a stirring spoon beside a tray of potion bottles and goblets.",
+        "width": 1500,
+        "height": 1000
+      },
+      {
+        "src": "/images/gallery/play-food-09-pastel-potion-set.png",
+        "caption": "Pastel potion set with a scalloped bowl, spoon, bottles, and cups.",
+        "width": 1500,
+        "height": 1000
+      }
+    ]
+  },
+  {
+    "id": "charts",
+    "title": "Engineering chart",
+    "description": "A computational fluid dynamics comparison for flow over a cone.",
+    "style": "chart",
+    "images": [
+      {
+        "src": "/images/gallery/chart-mach-2-cone-surface-pressure.png",
+        "caption": "Surface pressure and shock location for a Mach 2, 10° cone, comparing computed results with exact theory.",
+        "width": 1540,
+        "height": 588
+      }
+    ]
+  },
+  {
+    "id": "sky-avatar",
+    "title": "Sky avatar",
+    "description": "Face comparisons across the development of the Sky avatar.",
+    "style": "wide",
+    "images": [
+      {
+        "src": "/images/gallery/sky-avatar-01-reference-and-astra-39.jpg",
+        "caption": "Reference portrait beside the Astra 39 avatar render.",
+        "width": 1578,
+        "height": 916
+      },
+      {
+        "src": "/images/gallery/sky-avatar-02-headshot-and-first-fit.png",
+        "caption": "Reference photo, a Headshot 3 trial, and the first slider-fitted head before adding skin.",
+        "width": 1451,
+        "height": 572
+      },
+      {
+        "src": "/images/gallery/sky-avatar-03-alternative-face-methods.jpg",
+        "caption": "Comparison of Headshot 3, MICA, HRN, and Astra 40 using the same reference photo.",
+        "width": 2160,
+        "height": 1100
+      },
+      {
+        "src": "/images/gallery/sky-avatar-04-cc5-wrap-and-photo-bake.jpg",
+        "caption": "Character Creator 5 head wrapped onto the HRN shape with a photo-baked texture.",
+        "width": 2520,
+        "height": 600
+      },
+      {
+        "src": "/images/gallery/sky-avatar-05-pass-2-skin-and-profile.jpg",
+        "caption": "Pass 2: adjusted skin color, lips, and brows, with a side view based on the profile photo.",
+        "width": 2800,
+        "height": 584
+      },
+      {
+        "src": "/images/gallery/sky-avatar-06-pass-3-jaw-and-forehead.jpg",
+        "caption": "Pass 3: revisions to the jaw, neck, forehead profile, cheek texture, and lip color.",
+        "width": 2800,
+        "height": 584
+      },
+      {
+        "src": "/images/gallery/sky-avatar-07-pass-4-cheeks-and-nose.jpg",
+        "caption": "Pass 4: revised cheeks and jaw width, with fixes near the nose and lips.",
+        "width": 2400,
+        "height": 584
+      },
+      {
+        "src": "/images/gallery/sky-avatar-08-eye-close-up.jpg",
+        "caption": "Eye close-ups comparing the reference photo with passes 4 and 5.",
+        "width": 900,
+        "height": 1060
+      },
+      {
+        "src": "/images/gallery/sky-avatar-09-pass-4-and-pass-5.jpg",
+        "caption": "Front and three-quarter views comparing passes 4 and 5.",
+        "width": 2000,
+        "height": 584
+      },
+      {
+        "src": "/images/gallery/sky-avatar-10-final-pass-5-comparison.jpg",
+        "caption": "Reference photo, Headshot 3 trial, and the pass 5 avatar side by side.",
+        "width": 1397,
+        "height": 572
+      }
+    ]
+  }
+];
+---
+
+<SoftwareLayout
+  title="Gallery"
+  description="A collection of 3D toy designs, pretend-play sets, engineering charts, and avatar studies."
+  canonicalPath="/gallery/"
+  eyebrow="Personal projects / Images"
+  compactHeader
+>
+  <div class="gallery">
+    <nav class="gallery-nav" aria-label="Gallery sections">
+      {groups.map((group) => <a href={'#' + group.id}>{group.title}</a>)}
+    </nav>
+    <p class="gallery-hint">Select an image to open it at full size.</p>
+    {groups.map((group, index) => (
+      <section class="gallery-section" id={group.id} aria-labelledby={group.id + '-heading'}>
+        <div class="gallery-heading">
+          <p class="gallery-index">{String(index + 1).padStart(2, '0')} / {group.images.length} {group.images.length === 1 ? 'image' : 'images'}</p>
+          <h2 id={group.id + '-heading'}>{group.title}</h2>
+          <p class="gallery-description">{group.description}</p>
+        </div>
+        <div class:list={['gallery-grid', 'gallery-grid-' + group.style]}>
+          {group.images.map((image) => (
+            <figure class:list={['gallery-item', { 'gallery-item-wide': group.style === 'wide' && image.width / image.height > 3 }]}>
+              <a class="gallery-image" href={image.src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size image: ' + image.caption}>
+                <img src={image.src} alt={image.caption} width={image.width} height={image.height} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>{image.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="gallery-back"><a href="/">← Back to home</a></p>
+  </div>
+</SoftwareLayout>
+
+<style>
+  .gallery { width: min(1180px, calc(100% - 48px)); margin: auto; padding-bottom: 72px; }
+  .gallery-nav { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 28px; }
+  .gallery-nav a { padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: .82rem; }
+  .gallery-nav a:hover, .gallery-back a:hover { color: var(--accent); }
+  .gallery-hint { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
+  .gallery-section { padding: 48px 0; scroll-margin-top: 140px; }
+  .gallery-section + .gallery-section { border-top: 1px solid var(--subtle); }
+  .gallery-heading { margin-bottom: 28px; }
+  .gallery-index { margin: 0 0 10px; color: var(--accent); font-family: "SFMono-Regular", Consolas, monospace; font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
+  .gallery-description { margin: 12px 0 0; color: var(--muted); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .gallery-grid-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-grid-chart { grid-template-columns: minmax(0, 1fr); }
+  .gallery-item { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--subtle); border-radius: 8px; background: var(--surface); }
+  .gallery-item-wide { grid-column: 1 / -1; }
+  .gallery-image { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; overflow: hidden; background: #f2f0eb; cursor: zoom-in; }
+  .gallery-image:focus-visible { outline-offset: -4px; }
+  #corn-toy .gallery-image { aspect-ratio: 4 / 3; background: #fdfde5; }
+  .gallery-grid-wide .gallery-image, .gallery-grid-chart .gallery-image { aspect-ratio: auto; }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .gallery-grid-wide { align-items: start; }
+  .gallery-grid-wide img, .gallery-grid-chart img { height: auto; }
+  figcaption { padding: 13px 15px 15px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+  .gallery-back { margin: 0; padding-top: 24px; border-top: 1px solid var(--border); color: var(--accent); font-weight: 700; }
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-grid-chart { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 650px) {
+    .gallery { width: calc(100% - 32px); padding-bottom: 44px; }
+    .gallery-grid, .gallery-grid-wide, .gallery-grid-chart { grid-template-columns: minmax(0, 1fr); }
+    .gallery-section { padding: 34px 0; scroll-margin-top: 160px; }
+    .gallery-nav a { padding: 7px 11px; font-size: .78rem; }
+  }
+</style>

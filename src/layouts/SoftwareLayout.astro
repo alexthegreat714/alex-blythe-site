@@ -55,7 +55,7 @@ const canonical = new URL(canonicalPath, Astro.site);
         <nav aria-label="Primary navigation">
           <a href="/#engineering">Engineering</a>
           <a href="/#experience">Experience</a>
-          <a href="/software/" aria-current="page">Software &amp; Tools</a>
+          <a href="/software/" aria-current={canonicalPath.startsWith('/gallery/') ? undefined : 'page'}>Software &amp; Tools</a>
           <a href="/#research">Research</a>
           <a href="/#road-to-type-2">Personal writing</a>
         </nav>
@@ -83,7 +83,7 @@ const canonical = new URL(canonicalPath, Astro.site);
       )}
       <slot />
     </main>
-    <footer class="site-footer"><span>Alex Blythe / Aerospace engineering &amp; research</span><span>Personal work · Not employer-endorsed · No controlled data</span></footer>
+    <footer class="site-footer"><span>Alex Blythe / Aerospace engineering &amp; research</span><span>Personal work · Not employer-endorsed · No controlled data</span><a href="/gallery/">Gallery</a></footer>
     <script is:inline>
       (() => {
         const key = 'alex-theme';
