@@ -1,11 +1,11 @@
 {
   "package": "com.alexblythe.duskline",
-  "version": "1.36.0",
-  "code": 38,
+  "version": "1.38.0",
+  "code": 40,
   "certificate": "0bf0f0275bf5ab997f9ec20487b602f7b47021c03e09feb7f538b741a9c0cd62",
-  "sha256": "78891aa70e996d999bb85516885b46768379645810d30ca3ca6a1077a9d697de",
-  "bytes": 7267389,
-  "apk_path": "/games/duskline/Duskline-1.36.0.apk",
-  "notes": "Third-person quality pass: weighted walking with natural arm swing, heel-to-toe roll, hip/pelvis counter-rotation and sub-millimetre foot planting across 30/60/120 FPS; smoother nearby pedestrians with distance animation LOD; upgraded Square 3-hit punching, L2 pistol & carbine aiming, wall and parked-car R1 cover with back-to-wall alignment and clean L2 peeking, and pillar/wall-aware Backbone third-person camera.",
-  "published": 1798508562.966
+  "sha256": "8d762dfb5f8ae34f1f8dba9ba613dca2d26539696fce0d7409f22fd6e7e55ca8",
+  "bytes": 7283773,
+  "apk_path": "/games/duskline/Duskline-1.38.0.apk",
+  "notes": "GTA 6-style L1 radial Weapons & Items wheel (live slow-mo, Right Stick select, R1 tab switch), richer ambient soundscape, 4-station FM radio everywhere, GTA 6 controls, and bold store & mission icons on map and mini-map.",
+  "published": 1798516524.983
 }
