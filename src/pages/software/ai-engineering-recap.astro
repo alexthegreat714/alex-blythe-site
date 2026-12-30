@@ -24,32 +24,85 @@ Week 6 kicks off next week in January. Which classic aerospace, CFD, thermal, or
 
 <SoftwareLayout
   title="Weeks 1–5 Recap — AI Engineering Analysis Against Test Data"
-  description="Public review page for the LinkedIn Weeks 1–5 Recap post and single-page static CFD, streamlines, thermal CHT, and token-cost visual."
+  description="Public benchmark hub for Weeks 1–5 of AI Engineering Analysis Against Test Data: OpenFOAM CFD, CHT thermal, and CalculiX FEA reports, downloadable scoring archives, and token-cost comparison."
   canonicalPath="/software/ai-engineering-recap/"
-  eyebrow="LinkedIn Review / Weeks 1–5 Recap"
+  eyebrow="Public Benchmarks / Weeks 1–5"
 >
   <section class="content-section" aria-labelledby="recap-overview-heading">
     <div class="section-heading">
-      <span class="section-index">01 / Ready-to-Post Package</span>
+      <span class="section-index">01 / Series Hub &amp; Visual Summary</span>
       <div>
         <h2 id="recap-overview-heading">Frontier AI models agree on CFD. Which one is most efficient?</h2>
         <p>
-          Single-page 4:5 portrait video (<code>1080×1350</code> MP4, 15s @ 24 fps) playing live OpenFOAM cylinder wake and NACA 4412 stall streamlines inside the static layout alongside the token-cost comparison and ready-to-paste LinkedIn copy.
+          Across five weekly blinded OpenFOAM CFD, conjugate heat transfer, and CalculiX FEA benchmarks scored against peer-reviewed wind-tunnel and laboratory data, frontier models repeatedly converged on nearly identical physics—even where both missed the experiment. Each week below includes a full report and downloadable scoring/reproducibility archive.
         </p>
         <div class="page-actions">
-          <a class="button" href="/images/linkedin-weeks-1-5-recap.mp4" download="WEEKS_1_TO_5_RECAP.mp4">Download MP4 <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#recap-table-heading">Inspect Weeks 1–5 Data <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/alexthegreat714/alex-blythe-site/tree/main/public/research" target="_blank" rel="noopener">Browse all archives on GitHub ↗</a>
+          <a class="text-link" href="/images/linkedin-weeks-1-5-recap.mp4" download="WEEKS_1_TO_5_RECAP.mp4">Download 15s MP4 ↓</a>
           <a class="text-link" href="/images/linkedin-weeks-1-5-recap.png" target="_blank" rel="noopener">Static PNG ↗</a>
-          <button
-            type="button"
-            class="button"
-            id="copy-post-btn"
-            style="cursor: pointer;"
-            onclick="navigator.clipboard.writeText(document.getElementById('linkedin-post-copy').textContent).then(() => { this.textContent = 'Copied Post Text ✓'; setTimeout(() => { this.textContent = 'Copy Post Text'; }, 2400); })"
-          >
-            Copy Post Text
-          </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="recap-table-heading">
+    <div class="section-heading">
+      <span class="section-index">02 / Public Reports &amp; Reproducibility Archives</span>
+      <div>
+        <h2 id="recap-table-heading">Weeks 1–5 Benchmark Index</h2>
+        <p>Every study links to its full write-up, methodology, station-level metrics, and downloadable <code>benchmark-data.zip</code> archive.</p>
+      </div>
+    </div>
+    <div style="overflow-x: auto; margin-top: 1rem;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+        <thead>
+          <tr style="border-bottom: 1px solid rgba(148,163,184,0.3); text-align: left;">
+            <th style="padding: 0.65rem;">Benchmark</th>
+            <th style="padding: 0.65rem;">Models</th>
+            <th style="padding: 0.65rem;">Physics Agreement vs. Lab</th>
+            <th style="padding: 0.65rem;">Token Cost / Efficiency</th>
+            <th style="padding: 0.65rem;">Report &amp; Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
+            <td style="padding: 0.65rem;"><strong>Week 1</strong> · Backward-Facing Step (Driver &amp; Seegmiller 1985)</td>
+            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. GPT-6.2 Astra</td>
+            <td style="padding: 0.65rem;">Sol 10/20 vs. Astra 6/20 inside error bars (reattachment 79.3 vs. 79.5 mm)</td>
+            <td style="padding: 0.65rem;"><strong>$6.32 vs. $9.04 (-30%)</strong></td>
+            <td style="padding: 0.65rem; white-space: nowrap;"><a href="/research/week-1-sol-vs-astra/">Report ↗</a> · <a href="/research/week-1-sol-vs-astra/benchmark-data.zip">ZIP</a></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
+            <td style="padding: 0.65rem;"><strong>Week 2</strong> · Large-Deflection Cantilever FEA (Patuelli et al. 2024)</td>
+            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. Astra (plus Opus 5.5 vs. Sol modal follow-up)</td>
+            <td style="padding: 0.65rem;">Refined sag within 0.74 mm (385.4 vs. 386.1 mm vs. 367 mm lab); modal APE 2.75% vs. 2.73%</td>
+            <td style="padding: 0.65rem;"><strong>$0.22 vs. $0.68 (-68%)</strong></td>
+            <td style="padding: 0.65rem; white-space: nowrap;"><a href="/research/week-2-sol-vs-astra-fea/">Report ↗</a> · <a href="/research/week-2-sol-vs-astra-fea/benchmark-data.zip">ZIP</a></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
+            <td style="padding: 0.65rem;"><strong>Week 3</strong> · NASA Wall-Mounted Hump (Naughton et al. 2006)</td>
+            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. Claude Opus 5.5</td>
+            <td style="padding: 0.65rem;">Both 9/135 inside error bars; missed on same side 134/135 times (x<sub>r</sub>/c 1.301 vs. 1.308 vs. 1.10 lab)</td>
+            <td style="padding: 0.65rem;"><strong>$0.059 vs. $0.397 (-85%)</strong></td>
+            <td style="padding: 0.65rem; white-space: nowrap;"><a href="/research/week-3-sol-vs-opus-hump/">Report ↗</a> · <a href="/research/week-3-sol-vs-opus-hump/benchmark-data.zip">ZIP</a></td>
+          </tr>
+          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
+            <td style="padding: 0.65rem;"><strong>Week 4</strong> · Impulsive Cylinder Wake (Coutanceau &amp; Bouard 1977) + CHT</td>
+            <td style="padding: 0.65rem;">GPT-6.3 Astra vs. Gemini 4 Neon (CHT: Sol vs. Neon)</td>
+            <td style="padding: 0.65rem;">0.16% RMS apart across 82 points (both ~10 pp off early wake); CHT 0.018 K apart (+3.1 K vs. lab)</td>
+            <td style="padding: 0.65rem;"><strong>$0.077 vs. ~$0.20 est. (13.5× faster)</strong></td>
+            <td style="padding: 0.65rem; white-space: nowrap;"><a href="/research/week-4-astra-vs-neon-cylinder/">Report ↗</a> · <a href="/research/week-4-astra-vs-neon-cylinder/benchmark-data.zip">ZIP</a></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.65rem;"><strong>Week 5</strong> · NACA 4412 Separation (Coles &amp; Wadcock 1979)</td>
+            <td style="padding: 0.65rem;">Gemini 4 Neon vs. Claude Opus 5.6</td>
+            <td style="padding: 0.65rem;">Closure choice: 2.0 pp error swing (SA 2.0% vs. SST 4.0%) vs. 0.3 pp mesh layout (4.3% base; 4.2% refined)</td>
+            <td style="padding: 0.65rem;">Not cost-tracked</td>
+            <td style="padding: 0.65rem; white-space: nowrap;"><a href="/research/week-5-neon-vs-opus-naca4412/">Report ↗</a> · <a href="/research/week-5-neon-vs-opus-naca4412/benchmark-data.zip">ZIP</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -73,65 +126,12 @@ Week 6 kicks off next week in January. Which classic aerospace, CFD, thermal, or
       </figure>
 
       <div>
-        <h3 id="recap-grid-heading" style="margin-top: 0;">LinkedIn Post Copy (Hook Above the Fold)</h3>
+        <h3 id="recap-grid-heading" style="margin-top: 0;">Published Weeks 1–5 Summary Note</h3>
         <pre
           id="linkedin-post-copy"
           style="white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 0.96rem; line-height: 1.6; padding: 1.25rem; border-radius: 12px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148,163,184,0.25); margin: 0;"
         >{postText}</pre>
       </div>
-    </div>
-  </section>
-
-  <section class="content-section" aria-labelledby="recap-table-heading">
-    <div class="section-heading">
-      <span class="section-index">02 / Verified Source Numbers</span>
-      <div>
-        <h2 id="recap-table-heading">Weeks 1–5 Benchmark Summary</h2>
-      </div>
-    </div>
-    <div style="overflow-x: auto; margin-top: 1rem;">
-      <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
-        <thead>
-          <tr style="border-bottom: 1px solid rgba(148,163,184,0.3); text-align: left;">
-            <th style="padding: 0.65rem;">Benchmark</th>
-            <th style="padding: 0.65rem;">Models</th>
-            <th style="padding: 0.65rem;">Physics Agreement vs. Lab</th>
-            <th style="padding: 0.65rem;">Token Cost / Efficiency</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
-            <td style="padding: 0.65rem;"><strong>Week 1</strong> · Backward-Facing Step (AIAA 1985)</td>
-            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. GPT-6.2 Astra</td>
-            <td style="padding: 0.65rem;">Sol 10/20 vs. Astra 6/20 inside error bars (reattachment 79.3 vs. 79.5 mm)</td>
-            <td style="padding: 0.65rem;"><strong>$6.32 vs. $9.04 (-30%)</strong></td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
-            <td style="padding: 0.65rem;"><strong>Week 2</strong> · Bolted Steel FEA (ETH Zürich)</td>
-            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. Claude Opus 5.5</td>
-            <td style="padding: 0.65rem;">Split verdict: Sol closer on stretch; Opus closer on bolt-centerline strain</td>
-            <td style="padding: 0.65rem;">Not cost-tracked</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
-            <td style="padding: 0.65rem;"><strong>Week 3</strong> · NASA Wall-Mounted Hump (AIAA 2006)</td>
-            <td style="padding: 0.65rem;">GPT-6.2 Sol vs. Claude Opus 5.5</td>
-            <td style="padding: 0.65rem;">Both 9/135 inside error bars; missed on same side 134/135 times</td>
-            <td style="padding: 0.65rem;"><strong>$0.059 vs. $0.397 (-85%)</strong></td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(148,163,184,0.16);">
-            <td style="padding: 0.65rem;"><strong>Week 4</strong> · Impulsive Cylinder Wake (JFM 1977) + CHT</td>
-            <td style="padding: 0.65rem;">GPT-6.3 Astra vs. Gemini 4 Neon (CHT: Sol vs. Neon)</td>
-            <td style="padding: 0.65rem;">0.16% RMS apart (both ~10 pp off early wake); CHT 0.018 K apart (+3.1 K vs. lab)</td>
-            <td style="padding: 0.65rem;"><strong>$0.077 vs. ~$0.15–$0.25 est. (13.5× faster)</strong></td>
-          </tr>
-          <tr>
-            <td style="padding: 0.65rem;"><strong>Week 5</strong> · NACA 4412 Separation (AIAA 1979)</td>
-            <td style="padding: 0.65rem;">Gemini 4 Neon vs. Claude Opus 5.6</td>
-            <td style="padding: 0.65rem;">Closure choice: 2.0 pp error swing (SA 2.0% vs. SST 4.0%) vs. 0.3 pp mesh layout (4.3%)</td>
-            <td style="padding: 0.65rem;">Not cost-tracked</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 </SoftwareLayout>

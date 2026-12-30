@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra vs Neon on OpenFOAM Cylinder Wake | Week 4 research report | Alex Blythe</title>
+<meta name="description" content="GPT-6.3 Astra and Gemini 4 Neon blind O-grid allocations tested in OpenFOAM pimpleFoam against 82 digitized wake velocity points from Coutanceau & Bouard (1977), plus companion CHT microchannel check.">
+<meta property="og:title" content="Week 4 · Astra vs Neon on OpenFOAM (Impulsively Started Cylinder)">
+<meta property="og:image" content="https://alex-blythe.com/research/week-4-astra-vs-neon-cylinder/COVER.png">
+<link rel="canonical" href="https://alex-blythe.com/research/week-4-astra-vs-neon-cylinder/">
+<style>*{box-sizing:border-box}html{background:#edf1ee;color:#172f34}body{margin:0;font:17px/1.57 Georgia,serif}main,nav{max-width:920px;margin:auto}nav,.meta,.kicker,.table,figcaption,.note,.links,footer{font-family:system-ui,sans-serif}nav{padding:18px 24px;font-size:.9rem}.sheet{background:white;padding:32px clamp(20px,5vw,60px);margin:0 auto 12px}h1,h2,h3{line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.2rem,5vw,3.5rem);margin:.25em 0}h2{font-size:1.9rem;margin:.2em 0 .65em}h3{font-size:1.25rem;margin:1.2em 0 .35em}p{margin:.65em 0}a{color:#006457;text-underline-offset:3px}a:focus-visible{outline:3px solid #ed9e37}.kicker{color:#076651;font-size:.78rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}.meta,figcaption,.note{font-size:.86rem;color:#41595c}.links{display:flex;flex-wrap:wrap;gap:.8em 1.5em;font-weight:650}.abstract{border-left:3px solid #00826a;padding-left:16px}figure{margin:1.2em 0}img{width:100%;height:auto;border-radius:4px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em .6em;text-align:left;border-bottom:1px solid #dce3e2}th{background:#e4f0eb;line-height:1.25}.table{overflow:auto;font-size:.84rem}tr{break-inside:avoid}.refs{padding-left:1.3em}.refs li{margin:.35em 0}footer{text-align:center;padding:10px 16px 25px}video{display:block;max-height:620px;width:100%;background:#0d1720;border-radius:4px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#eef3f1;padding:.1em .3em;border-radius:3px}
+@page{size:Letter;margin:0.58in .67in .6in}
+@media print{html,.sheet{background:white}body{font-size:10.5pt;line-height:1.27}main{max-width:none}.sheet{padding:0;margin:0}.sheet+.sheet{break-before:page}h1{font-size:28pt}h2{font-size:20pt}h3{font-size:14pt}.kicker,.meta,.note,figcaption{font-size:9pt}.table{font-size:9.3pt;overflow:visible}td,th{padding:3pt 4pt}.refs{font-size:9.5pt}a{color:inherit}.web-only,nav,footer{display:none}figure{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>
+<nav aria-label="Breadcrumb"><a href="/">Alex Blythe</a> / <a href="/#research">Research</a> / <a href="/software/ai-engineering-recap/">Weeks 1–5</a> / Week 4</nav><main>
+<section class="sheet"><p class="kicker">Week 4 of AI Engineering Analysis Against Test Data</p>
+<h1>Astra vs Neon on OpenFOAM</h1>
+<p style="font-size:1.22em">Transient wake formation behind an impulsively started cylinder (Re = 40) and a companion conjugate heat transfer check</p>
+<p class="meta">Alex Blythe · Independent research report · 15 December 2026 · Version 1.0</p>
+<p class="links web-only"><a href="benchmark-data.zip">Download full CSV &amp; method archive</a><a href="profiles.csv">82-point profiles CSV</a><a href="comparison.csv">Per-time scores CSV</a><a href="METHOD.md">Read METHOD.md</a><a href="https://github.com/alexthegreat714/alex-blythe-site/tree/main/public/research/week-4-astra-vs-neon-cylinder">View on GitHub</a></p>
+<h3>Abstract</h3><p class="abstract">Two retained blind 96 × 96 upper-half mesh allocations from GPT-6.3 Astra High and Gemini 4 Neon High (9,216 cells each) were solved transiently in OpenFOAM 10 (<code>pimpleFoam</code>, laminar incompressible, Re = 40, 7% blockage) and scored against 82 digitized centerline velocity markers across six times (<code>t* = 2.7</code> to <code>10.5</code>) from Figure 4 of Coutanceau &amp; Bouard (1977). Across all 82 points, Astra finished at 2.47% RMS velocity error and Neon at 2.61%—an inter-model RMS separation of just 0.16% U. Both models missed early wake recovery at <code>t* = 2.7, x/D = 2.55</code> by ~10 percentage points (62% and 61% vs. 72% lab), and halving the time step moved both early predictions to ~63%, showing temporal sensitivity outweighed the mesh gap. In a companion conjugate heat transfer (CHT) check on Qu &amp; Mudawar’s (2002) copper microchannel, Sol and Neon agreed within 0.018 K while both ran ~3.1 K hotter than lab.</p>
+<figure><img src="SIX_PROFILES.png" alt="Axial velocity profiles along the cylinder wake centerline at six published times compared against Coutanceau and Bouard (1977)."><figcaption><b>Figure 1.</b> Centerline axial velocity <code>u/U</code> behind the impulsively started cylinder at six published dimensionless times <code>t* = Ut/D</code>. Astra and Neon curves nearly overlap at every station, while both underpredict early downstream recovery at <code>t* = 2.7</code>.</figcaption></figure>
+</section>
+<section class="sheet"><p class="kicker">Experiment, blind meshes &amp; solver</p><h2>Same 9,216-cell topology, different spacing</h2>
+<p>Coutanceau &amp; Bouard (<i>J. Fluid Mech.</i> 79, Part 2, 1977, Fig. 4, p. 260) photographed the developing wake behind a circular cylinder impulsively translated through quiescent liquid at <code>Re = 40</code> with diameter-to-tank ratio <code>D / tank = 0.07</code>. A symmetric 2D planar channel (<code>±15 D</code> long, half-height <code>7.143 D</code>, translating outer wall, stationary no-slip cylinder starting at <code>t* = 0</code>) was used to approximate the circular tank without cylinder end effects.</p>
+<div class="table"><table><thead><tr><th scope="col">Blind mesh or runtime parameter</th><th scope="col">GPT-6.3 Astra High</th><th scope="col">Gemini 4 Neon High</th></tr></thead><tbody>
+<tr><td>Upper-half cells (96 × 96 O-grid)</td><td>9,216</td><td>9,216</td></tr>
+<tr><td>Angular sectors [0–20–60–120–180° from wake]</td><td>16 / 24 / 30 / 26</td><td>18 / 26 / 28 / 24</td></tr>
+<tr><td>Inner radial layers (0.5D → 3D) &amp; growth ratio</td><td>54 layers, ratio 16</td><td>58 layers, ratio 25</td></tr>
+<tr><td>Outer radial growth ratio (3D → boundary)</td><td>13</td><td>13</td></tr>
+<tr><td>Primary transient solve (<code>Δt* = 0.005</code> through <code>t* = 24</code>)</td><td>229 s wall clock (max Co = 0.677)</td><td>241 s wall clock (max Co = 0.950)</td></tr>
+<tr><td>Supplemental time-step check (<code>Δt* = 0.0025</code>)</td><td>max Co = 0.339</td><td>max Co = 0.475</td></tr>
+<tr><td>82-point RMS velocity error (primary / <code>Δt*=0.0025</code>)</td><td>0.02473 U / 0.02216 U</td><td>0.02610 U / 0.02333 U</td></tr>
+<tr><td>Signed mean bias (CFD − experiment)</td><td>−0.01541 U</td><td>−0.01633 U</td></tr>
+</tbody></table></div>
+<p class="note">Solver: OpenFOAM Foundation 10 <code>pimpleFoam</code>, backward time, <code>linearUpwind</code> momentum, 1 outer / 2 pressure / 1 non-orthogonal corrector. Maximum normalized net boundary mass imbalance remained below 4 × 10⁻¹² at all saved times. Readout calibration from the 1512 × 2268 raster is documented verbatim in <a href="METHOD.md">METHOD.md</a> and <a href="profiles.csv">profiles.csv</a> (a ±2 px readout perturbation corresponds to ~0.0062 U RMS sensitivity).</p>
+</section>
+<section class="sheet" id="results"><p class="kicker">Time-by-time scores</p><h2>Six wake times, 82 digitized points</h2>
+<div class="table"><table><thead><tr><th>t* = Ut/D</th><th>n</th><th>Lab L/D (interp.)</th><th>Astra L/D</th><th>Neon L/D</th><th>Astra RMS/U</th><th>Neon RMS/U</th></tr></thead><tbody>
+<tr><td>2.7</td><td>14</td><td>0.99</td><td>1.044</td><td>1.048</td><td>0.0440</td><td>0.0464</td></tr>
+<tr><td>3.7</td><td>14</td><td>1.35</td><td>1.352</td><td>1.356</td><td>0.0220</td><td>0.0237</td></tr>
+<tr><td>5.3</td><td>13</td><td>1.68</td><td>1.717</td><td>1.720</td><td>0.0137</td><td>0.0152</td></tr>
+<tr><td>7.0</td><td>13</td><td>1.89</td><td>1.953</td><td>1.955</td><td>0.0126</td><td>0.0135</td></tr>
+<tr><td>8.7</td><td>14</td><td>1.96</td><td>2.058</td><td>2.059</td><td>0.0206</td><td>0.0213</td></tr>
+<tr><td>10.5</td><td>14</td><td>1.95</td><td>2.089</td><td>2.090</td><td>0.0204</td><td>0.0209</td></tr>
+</tbody></table></div>
+<p><strong>Time-step sensitivity outranked mesh choice:</strong> Peak profile RMS change from <code>Δt* = 0.01 → 0.005</code> was 0.00714 / 0.00698 U, and from <code>0.005 → 0.0025</code> was 0.00604 / 0.00625 U (both exceeding the 0.005 U screen). Meanwhile, Astra and Neon’s two different meshes differed by only <strong>0.00157 U</strong> RMS across all 82 points. Calling an accuracy winner between the two meshes is not justified when startup temporal discretization moves both solutions 4× more than the inter-model gap.</p>
+<h3>Companion Week 4 check: Conjugate Heat Transfer (Qu &amp; Mudawar 2002)</h3>
+<p>In a separate steady conjugate heat transfer benchmark on Qu &amp; Mudawar’s water-cooled copper microchannel (Re = 890, 100 W/cm² planform heat flux, Fig. 7a), GPT-6.2 Sol and Gemini 4 Neon distributed 122,304 refined cells in OpenFOAM. Mesh refinement shifted copper probe temperatures by less than 0.09 K, and the two models finished <strong>0.018 K</strong> apart (MAE 3.08 K for Sol vs. 3.10 K for Neon), while both ran 1.5–4.3 K hotter than the four measured stations (e.g., 54.3 °C predicted vs. ~50.0 °C measured)—pointing to shared modeling assumptions (constant water viscosity and omitted copper air slots) rather than mesh allocation.</p>
+<figure><img src="week4_sol_vs_neon_cht.png" alt="Companion Week 4 CHT benchmark comparing GPT-6.2 Sol and Gemini 4 Neon against Qu and Mudawar (2002) copper microchannel temperatures."><figcaption><b>Figure 2.</b> Companion CHT microchannel check (Sol vs. Neon against Qu &amp; Mudawar 2002, Fig. 7a).</figcaption></figure>
+<h3>References and archives</h3><ol class="refs">
+<li>M. Coutanceau and R. Bouard. “Experimental determination of the main features of the viscous flow in the wake of a circular cylinder in uniform translation. Part 2. Unsteady flow.” <i>Journal of Fluid Mechanics</i> 79(2), 257–272 (1977). <a href="https://doi.org/10.1017/S0022112077000147">doi:10.1017/S0022112077000147</a>.</li>
+<li>W. Qu and I. Mudawar. “Experimental and numerical study of pressure drop and heat transfer in a single-phase micro-channel heat sink.” <i>Int. J. Heat Mass Transfer</i> 45(12), 2549–2565 (2002). <a href="https://doi.org/10.1016/S0017-9310(01)00337-4">doi:10.1016/S0017-9310(01)00337-4</a>.</li>
+</ol>
+<p class="note"><a href="benchmark-data.zip">Download benchmark-data.zip</a> (includes <a href="profiles.csv">profiles.csv</a>, <a href="comparison.csv">comparison.csv</a>, <a href="wake.csv">wake.csv</a>, <a href="METHOD.md">METHOD.md</a>, and CHT notes).</p>
+<p class="note"><strong>Series navigation:</strong>
+<a href="/software/ai-engineering-recap/">Weeks 1–5 Recap</a> ·
+<a href="/research/week-1-sol-vs-astra/">Week 1 (Backstep)</a> ·
+<a href="/research/week-2-sol-vs-astra-fea/">Week 2 (FEA)</a> ·
+<a href="/research/week-3-sol-vs-opus-hump/">Week 3 (NASA Hump)</a> ·
+<a href="/research/week-4-astra-vs-neon-cylinder/">Week 4 (Cylinder + CHT)</a> ·
+<a href="/research/week-5-neon-vs-opus-naca4412/">Week 5 (NACA 4412)</a></p>
+</section>
+<section class="sheet web-only"><h2>Transient wake animation</h2><video controls muted loop playsinline preload="metadata" poster="COVER.png" aria-label="Transient wake comparison of GPT-6.3 Astra and Gemini 4 Neon against Coutanceau and Bouard measurements"><source src="WEEK_4_ASTRA_NEON_IMPULSE.mp4" type="video/mp4"></video></section>
+</main><footer><a href="/#research">Return to Alex Blythe’s research</a></footer></body></html>
