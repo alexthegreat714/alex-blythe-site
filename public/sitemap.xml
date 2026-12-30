@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alex-blythe.com/</loc></url>
   <url><loc>https://alex-blythe.com/writing/</loc></url>
-  <url><loc>https://alex-blythe.com/research/road-to-type-2/</loc></url>
+  <url><loc>https://alex-blythe.com/software/ai-engineering-recap/</loc></url>
+  <url><loc>https://alex-blythe.com/research/week-1-sol-vs-astra/</loc></url>
+  <url><loc>https://alex-blythe.com/research/week-2-sol-vs-astra-fea/</loc></url>
+  <url><loc>https://alex-blythe.com/research/week-3-sol-vs-opus-hump/</loc></url>
+  <url><loc>https://alex-blythe.com/research/week-4-astra-vs-neon-cylinder/</loc></url>
+  <url><loc>https://alex-blythe.com/research/week-5-neon-vs-opus-naca4412/</loc></url>
   <url><loc>https://alex-blythe.com/2023/12/04/ai-overcoming-challenges-achieving-endless-3d-printing-with-octoprint-modifications/</loc></url>
   <url><loc>https://alex-blythe.com/2023/12/18/deciphering-the-thunderous-echoes-of-rocketry-a-study-in-acoustic-dynamics/</loc></url>
   <url><loc>https://alex-blythe.com/2023/12/28/mastering-computational-fluid-dynamics-cfd-for-aerospace-engineering-a-journey-to-proficiency/</loc></url>
@@ -13,5 +18,4 @@
   <url><loc>https://alex-blythe.com/software/forgeclaw/</loc></url>
   <url><loc>https://alex-blythe.com/software/ocr97/</loc></url>
   <url><loc>https://alex-blythe.com/software/notes/separating-intent-execution-verification/</loc></url>
-  <url><loc>https://alex-blythe.com/gallery/</loc></url>
 </urlset>

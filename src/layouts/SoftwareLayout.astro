@@ -6,6 +6,7 @@ interface Props {
   eyebrow?: string;
   compactHeader?: boolean;
   hideHeader?: boolean;
+  noindex?: boolean;
   primaryAction?: {
     title: string;
     label: string;
@@ -14,7 +15,7 @@ interface Props {
   };
 }
 
-const { title, description, canonicalPath, eyebrow = 'Software & Tools', compactHeader = false, hideHeader = false, primaryAction } = Astro.props;
+const { title, description, canonicalPath, eyebrow = 'Software & Tools', compactHeader = false, hideHeader = false, noindex = false, primaryAction } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site);
 ---
 
@@ -36,7 +37,7 @@ const canonical = new URL(canonicalPath, Astro.site);
     <title>{title} — Alex Blythe</title>
     <meta name="description" content={description} />
     <meta name="author" content="Alex Blythe" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/jpeg" href="/alex-blythe-headshot.jpg" />
     <meta property="og:type" content="website" />
@@ -55,9 +56,8 @@ const canonical = new URL(canonicalPath, Astro.site);
         <nav aria-label="Primary navigation">
           <a href="/#engineering">Engineering</a>
           <a href="/#experience">Experience</a>
-          <a href="/software/" aria-current={canonicalPath.startsWith('/gallery/') ? undefined : 'page'}>Software &amp; Tools</a>
+          <a href="/software/" aria-current={canonicalPath.startsWith('/software/') ? 'page' : undefined}>Software &amp; Tools</a>
           <a href="/#research">Research</a>
-          <a href="/#road-to-type-2">Personal writing</a>
         </nav>
         <a class="header-link" href="/#contact">Contact <span aria-hidden="true">↗</span></a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-text">Dark</span></button>
@@ -83,7 +83,7 @@ const canonical = new URL(canonicalPath, Astro.site);
       )}
       <slot />
     </main>
-    <footer class="site-footer"><span>Alex Blythe / Aerospace engineering &amp; research</span><span>Personal work · Not employer-endorsed · No controlled data</span><a href="/gallery/">Gallery</a></footer>
+    <footer class="site-footer"><span>Alex Blythe / Aerospace engineering &amp; research</span><span>Personal work · Not employer-endorsed · No controlled data</span><a href="/fun/">Fun &amp; side projects</a></footer>
     <script is:inline>
       (() => {
         const key = 'alex-theme';
