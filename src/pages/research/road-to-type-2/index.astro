@@ -1,6 +1,6 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
-import archive from '../../../../public/research/road-to-type-2-working-draft-2024-11-23.md?raw';
+import archive from '../../../../public/fun/road-to-type-2-working-draft-2024-11-23.md?raw';
 
 // Parse the same archived text on Windows and Linux without changing its source.
 const normalizedArchive = archive.replace(/\r\n/g, '\n');
@@ -33,7 +33,7 @@ const jumps = [
 >
   <p>This is the work as it stood in November 2024: chapter drafts, outlines, revisions, and editorial exchanges with ChatGPT. It is a working record, not a completed or newly revised book. The original text, including inconsistencies and unfinished sections, is preserved.</p>
   <p>Only export metadata and private account links have been removed. The cover image mentioned in the record was not included in the source export. Some document edits remain in their original JSON form; they have not been silently combined into a new manuscript.</p>
-  <p><a class="download" href="/research/road-to-type-2-working-draft-2024-11-23.md" download>Download the complete working draft (Markdown, 703 KiB) ↓</a></p>
+  <p><a class="download" href="/fun/road-to-type-2-working-draft-2024-11-23.md" download>Download the complete working draft (Markdown, 703 KiB) ↓</a></p>
   <nav class="draft-jumps" id="reading-shortcuts" aria-label="Draft reading shortcuts">
     <h2>Read the draft</h2>
     <ul>{jumps.map(jump => <li><a href={`#entry-${jump.number}`}>{jump.label}</a></li>)}</ul>
@@ -46,7 +46,7 @@ const jumps = [
       <a class="back-to-index" href="#reading-shortcuts">Back to reading shortcuts ↑</a>
     </details>)}
   </div>
-  <p class="related">Related theoretical paper: <a href="/research/bifrost-drive.pdf">Bifrost Drive (Rev. 1 PDF) ↗</a></p>
+  <p class="related">Related theoretical paper: <a href="/fun/bifrost-drive.pdf">Bifrost Drive (Rev. 1 PDF) ↗</a></p>
 </ArticleLayout>
 
 <script>

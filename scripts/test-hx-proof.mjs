@@ -35,7 +35,7 @@ assert.match(html, /sources\.zip/);
 assert.match(html, /Hardware safety: NOT_ESTABLISHED/);
 assert.doesNotMatch(html, /katex-error|http:\/\/127\.0\.0\.1/);
 assert.match(fs.readFileSync(new URL('../dist/software/aero/index.html', import.meta.url),'utf8'), /\/software\/aero\/first-principles\//);
-const archive = fs.readFileSync(new URL('../public/research/road-to-type-2-working-draft-2024-11-23.md', import.meta.url), 'utf8');
+const archive = fs.readFileSync(new URL('../public/fun/road-to-type-2-working-draft-2024-11-23.md', import.meta.url), 'utf8');
 const count = (text) => [...text.replace(/\r\n/g, '\n').matchAll(/^# (\d+)\.  (You|ChatGPT)\n([\s\S]*?)(?=\n---\n# \d+\.  |(?![\s\S]))/gm)].length;
 assert.equal(count(archive), 160);
 assert.equal(count(archive.replace(/\r?\n/g, '\r\n')), 160);
