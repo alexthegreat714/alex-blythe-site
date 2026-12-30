@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sol vs Opus 5.5 on OpenFOAM | Week 3 research report | Alex Blythe</title>
-<meta name="description" content="GPT-6.2 Sol and Claude Opus 5.5 independently design OpenFOAM meshes for the NASA wall-mounted hump and are scored against 135 wind-tunnel wall-shear measurements.">
+<meta name="description" content="GPT-6.2 Sol and Claude Opus 5.5 independently allocate structured OpenFOAM meshes on the NASA wall-mounted hump and are scored against 126 pressure taps and 135 wind-tunnel wall-shear stations, including crossover ablation and 6,000-iteration fine-grid continuation.">
 <meta property="og:title" content="Week 3 · Sol vs Opus 5.5 on OpenFOAM (NASA Wall-Mounted Hump)">
 <meta property="og:image" content="https://alex-blythe.com/research/week-3-sol-vs-opus-hump/week3_wall_shear.png">
 <link rel="canonical" href="https://alex-blythe.com/research/week-3-sol-vs-opus-hump/">
@@ -11,39 +11,53 @@
 <nav aria-label="Breadcrumb"><a href="/">Alex Blythe</a> / <a href="/#research">Research</a> / <a href="/software/ai-engineering-recap/">Weeks 1–5</a> / Week 3</nav><main>
 <section class="sheet"><p class="kicker">Week 3 of AI Engineering Analysis Against Test Data</p>
 <h1>Sol vs Opus 5.5 on OpenFOAM</h1>
-<p style="font-size:1.22em">Mesh allocation, token efficiency, and shared RANS separation bias on the NASA wall-mounted hump</p>
-<p class="meta">Alex Blythe · Independent research report · 9 December 2026 · Version 1.0</p>
-<p class="links web-only"><a href="benchmark-data.zip">Download benchmark archive</a><a href="#results">Jump to results</a><a href="https://github.com/alexthegreat714/alex-blythe-site/tree/main/public/research/week-3-sol-vs-opus-hump">View on GitHub</a></p>
-<h3>Abstract</h3><p class="abstract">GPT-6.2 Sol and Claude Opus 5.5 were given the same OpenFOAM 10 steady solver (<code>simpleFoam</code> with <code>k-ω SST</code>), identical boundary conditions, and a 12,288-cell mesh budget for the NASA wall-mounted hump benchmark. Each model designed an initial mesh, inspected solver diagnostics, and submitted one revision before blind scoring against 135 oil-film interferometry wall-shear measurements from Naughton et al. (2006), plus a uniform 1.5× per-axis refined check (27,648 cells). Both models placed 9 of 135 stations inside published uncertainty bars and missed on the same side 134 times. Both overpredicted reattachment length (1.301 chord for Sol and 1.308 chord for Opus 5.5 vs. 1.10 ± 0.005 chord in tunnel PIV). Sol spent an estimated 85% less on mesh-design tokens ($0.059 vs. $0.397) and reached wall-shear stability sooner (19.3 vs. 26.7 min on 1 CPU).</p>
-<figure><img src="week3_wall_shear.png" alt="Wall-shear comparison of GPT-6.2 Sol and Claude Opus 5.5 against 135 NASA wall-mounted hump wind-tunnel measurements."><figcaption><b>Figure 1.</b> Wall-shear coefficient profiles on the 27,648-cell refined grids compared against Naughton et al.’s 135 wind-tunnel stations. At 1.25 chord lengths, the experiment already shows positive (reattached) wall shear while both steady SST simulations remain reversed.</figcaption></figure>
+<p style="font-size:1.22em">Bounded mesh optimization, wall-spacing crossover, and 6,000-iteration fine-grid continuation on the NASA wall-mounted hump</p>
+<p class="meta">Alex Blythe · Independent research report · 9 December 2026 · Version 1.1</p>
+<p class="links web-only"><a href="benchmark-data.zip">Download full archive (brief, seals, CSVs &amp; scripts)</a><a href="station_deltas_fine.csv">135-station fine CSV</a><a href="seal.json">SHA-256 manifest</a><a href="METHODS.md">METHODS.md</a><a href="https://github.com/alexthegreat714/alex-blythe-site/tree/main/public/research/week-3-sol-vs-opus-hump">View on GitHub</a></p>
+<h3>Abstract</h3><p class="abstract">Fresh GPT-6.2 Sol and Claude Opus 5.5 sessions received the same input-only brief, fixed OpenFOAM 10 steady RANS solver (<code>simpleFoam</code>, <code>k-ω SST</code>, <code>Re = 936,000</code>, smooth low-Re floor, slip roof, no plenum), and a 12,288-cell budget across seven streamwise strips on the NASA Langley wall-mounted hump (Greenblatt et al. 2006; Naughton et al. 2006). Each model proposed a grid, reviewed common-control and own-trial CFD diagnostics, and locked one final grid before blind scoring against 126 surface-pressure taps and 135 oil-film wall-friction stations. At the initial 1,200-iteration blind checkpoint, Sol achieved 9.1% lower pressure MAE (0.06796 vs. 0.07473) and 5.6% lower friction MAE (1.5404 vs. 1.6319 × 10⁻³); a four-way wall-spacing crossover confirmed that streamwise cell distribution drove ~10–11% of the pressure difference while first-cell height moved it by &lt;0.002. Continuing both designs and their 1.5× per-axis refinements (27,648 cells) to 6,000 iterations reduced friction MAE by nearly half, yet both fine grids landed inside experimental uncertainty at only 9/135 stations, missed on the same side 134/135 times, and delayed reattachment to 1.301 chord (Sol) and 1.308 chord (Opus) vs. 1.10 ± 0.005 chord in tunnel PIV. Sol spent 85% less on mesh-design tokens ($0.059 vs. $0.397) and reached fine-grid stability faster (19.9 vs. 26.5 min on 1 CPU).</p>
+<figure><img src="mesh_and_measurements.png" alt="Selected 12,288-cell meshes and sealed predictions for Sol 6.2 and Opus 5.5 compared against experimental surface pressure and wall friction."><figcaption><b>Figure 1.</b> Selected Sol 6.2 and Opus 5.5 meshes and sealed predictions against Greenblatt et al.’s 126 pressure taps and Naughton et al.’s 135 oil-film wall-friction stations.</figcaption></figure>
 </section>
-<section class="sheet"><p class="kicker">Experiment and numerical setup</p><h2>Fixed physics, independent mesh allocation</h2>
-<p>The NASA wall-mounted hump (Greenblatt et al. 2006; Naughton et al. 2006) is a canonical 2D turbulent separation and reattachment benchmark from the NASA Langley Turbulence Modeling Resource. A turbulent boundary layer accelerates over a smooth Glauert–Goldschmied hump, separates cleanly near the aft shoulder, and reattaches downstream at <code>x/c = 1.10 ± 0.005</code> in tunnel PIV.</p>
-<p>To isolate mesh-allocation judgment from solver selection, both operators received the same OpenFOAM 10 <code>simpleFoam</code> setup with <code>k-ω SST</code> turbulence closure, identical boundary conditions, and a strict 12,288-cell base budget. Each model proposed a mesh layout, reviewed its solver convergence and wall diagnostics, and revised its allocation once before scoring. Both final designs were then uniformly refined by 1.5× per axis to 27,648 cells and run to 6,000 iterations.</p>
-<div class="table"><table><thead><tr><th scope="col">Design or workflow element</th><th scope="col">GPT-6.2 Sol</th><th scope="col">Claude Opus 5.5</th></tr></thead><tbody>
-<tr><td>Solver &amp; turbulence model</td><td>OpenFOAM 10 <code>simpleFoam</code>, <code>k-ω SST</code></td><td>OpenFOAM 10 <code>simpleFoam</code>, <code>k-ω SST</code></td></tr>
-<tr><td>Base / refined cell count</td><td>12,288 / 27,648</td><td>12,288 / 27,648</td></tr>
-<tr><td>Revision strategy</td><td>Shifted cells downstream into separation/recovery region; slightly taller first wall cell</td><td>Retained thinner first wall layer; redistributed cells to smooth spacing transitions</td></tr>
-<tr><td>Active model time (2 design turns)</td><td>1 min 45 s</td><td>2 min 38 s</td></tr>
-<tr><td>Estimated mesh-design token cost</td><td><strong>$0.059</strong> (~3.4¢ / min)</td><td><strong>$0.397</strong> (~15.1¢ / min)</td></tr>
-<tr><td>Single-CPU stability time</td><td>19.3 min</td><td>26.7 min</td></tr>
+<section class="sheet"><p class="kicker">Experiment, blind protocol &amp; mesh allocations</p><h2>Fixed physics, seven streamwise strips, and first-cell height</h2>
+<p>The reference datasets were downloaded independently from both the NASA Turbulence Modeling Resource validation archive and the original CFDVAL2004 workshop tables; the scorer verified exact row-by-row agreement across all 126 pressure rows and 135 friction rows. Fixed chord was 0.42 m, reference speed 34.6 m/s, and workshop Reynolds number 936,000 (journal reports 929,000). The inlet at <code>x/c = −2.14</code> used the measured velocity profile with assumed inlet turbulence <code>k = 0.05 m²/s²</code> and <code>ω = 100 s⁻¹</code>. Full boundary details, commissioning amendments, and SHA-256 verification of all 100 study files and 27 solver logs are preserved in <a href="METHODS.md">METHODS.md</a> and <a href="seal.json">seal.json</a>.</p>
+<p>Strip boundaries in chord lengths were fixed at <code>−2.14, 0, 0.4, 0.65, 0.8, 1.2, 1.6, 4.0</code>. Both models independently chose <code>192 × 64 = 12,288</code> cells. After inspecting trial diagnostics, Sol raised its first-cell height from <code>0.000035 c</code> (max y⁺ = 0.73) to <code>0.000048 c</code> and shifted cells downstream past <code>x/c = 1.6</code>; Opus kept <code>0.000040 c</code> (max y⁺ = 0.83) and smoothed spacing jumps across 0.8 and 1.6 chord.</p>
+<div class="table"><table><thead><tr><th>Grid</th><th>Cells across 7 strips (inlet → outlet)</th><th>First cell height / chord</th><th>Max y⁺</th></tr></thead><tbody>
+<tr><td>Shared control</td><td>28, 24, 30, 26, 36, 24, 24</td><td>0.000100</td><td>2.06</td></tr>
+<tr><td>Sol 6.2 trial</td><td>31, 20, 24, 19, 43, 21, 34</td><td>0.000035</td><td>0.73</td></tr>
+<tr><td><strong>Sol 6.2 selected</strong></td><td><strong>29, 19, 22, 19, 43, 24, 36</strong></td><td><strong>0.000048</strong></td><td><strong>1.00</strong></td></tr>
+<tr><td>Opus 5.5 trial</td><td>24, 24, 30, 28, 40, 26, 20</td><td>0.000040</td><td>0.83</td></tr>
+<tr><td><strong>Opus 5.5 selected</strong></td><td><strong>23, 23, 30, 26, 42, 24, 24</strong></td><td><strong>0.000040</strong></td><td><strong>0.83</strong></td></tr>
 </tbody></table></div>
+<p class="note">Refined verification scaled each axis by 1.5× (<code>288 × 96 = 27,648</code> cells) and scaled first-cell height by 1/1.5 (max y⁺ 0.82 Sol / 0.74 Opus). All scored cases triggered OpenFOAM’s high-aspect-ratio diagnostic; raw <code>checkMesh</code> metrics are retained in the archive.</p>
 </section>
-<section class="sheet" id="results"><p class="kicker">Results &amp; interpretation</p><h2>85% lower token cost; 134 of 135 shared-direction misses</h2>
-<div class="table"><table><thead><tr><th scope="col">Validation metric (27,648-cell refined grid)</th><th scope="col">Experiment</th><th scope="col">GPT-6.2 Sol</th><th scope="col">Claude Opus 5.5</th></tr></thead><tbody>
-<tr><td>Stations within published wall-shear uncertainty</td><td>135 total</td><td>9 / 135</td><td>9 / 135</td></tr>
-<tr><td>Misses on the same side of measurement</td><td>—</td><td colspan="2">134 / 135 shared-direction misses</td></tr>
-<tr><td>Reattachment location, <code>x<sub>r</sub>/c</code> (6,000 iters)</td><td>1.10 ± 0.005 (PIV)</td><td>1.301</td><td>1.308</td></tr>
-<tr><td>Wall shear sign at <code>x/c = 1.25</code></td><td>Forward (+)</td><td>Reversed (−)</td><td>Reversed (−)</td></tr>
+<section class="sheet" id="results"><p class="kicker">Blind scores, crossover &amp; 6,000-iteration continuation</p><h2>Streamwise allocation beat wall spacing; closure dominated both</h2>
+<h3>1. Wall-spacing crossover ablation (12,288 cells, matched iteration 1,000)</h3>
+<div class="table"><table><thead><tr><th>Configuration (12,288 cells, iter 1,000)</th><th>Pressure MAE (126 taps)</th><th>1,000 × C<sub>f</sub> MAE (135 stations)</th><th>Friction hits</th></tr></thead><tbody>
+<tr><td>Sol distribution, Sol wall spacing</td><td>0.08141</td><td>1.6747</td><td>6 / 135</td></tr>
+<tr><td>Sol distribution, Opus wall spacing</td><td><strong>0.08066</strong></td><td><strong>1.6709</strong></td><td>6 / 135</td></tr>
+<tr><td>Opus distribution, Opus wall spacing</td><td>0.08952</td><td>1.7531</td><td>6 / 135</td></tr>
+<tr><td>Opus distribution, Sol wall spacing</td><td>0.09152</td><td>1.7684</td><td>6 / 135</td></tr>
 </tbody></table></div>
-<p>The dominant error in this case is the well-documented tendency of steady <code>k-ω SST</code> RANS to underpredict turbulent mixing in the separated shear layer behind the NASA hump, delaying reattachment by ~0.20 chord lengths. Different mesh allocations moved predicted reattachment by only 0.007 chord lengths between the two models, while leaving a ~0.20 chord gap to the wind tunnel.</p>
-<p>From an operational standpoint, Sol’s mesh design cost 85% less in API-equivalent tokens ($0.059 vs. $0.397) and converged to the wall-shear stability criterion 28% faster (19.3 vs. 26.7 min on one CPU) for virtually identical physics accuracy.</p>
-<h3>References and materials</h3><ol class="refs">
+<p class="note">Swapping from Opus’s to Sol’s streamwise distribution reduced C<sub>p</sub> MAE by 0.00886–0.01010 (~10–11%), whereas swapping wall spacing on a fixed distribution changed C<sub>p</sub> MAE by only 0.00076–0.00200.</p>
+<h3>2. Stable-grid continuation to 6,000 iterations (12,288 vs. 27,648 cells)</h3>
+<div class="table"><table><thead><tr><th>Mesh</th><th>Cells</th><th>Iters</th><th>Reattachment x<sub>r</sub>/c</th><th>Δ vs. PIV (1.10)</th><th>C<sub>p</sub> MAE</th><th>1,000 × C<sub>f</sub> MAE</th><th>Hits</th><th>1,000 × C<sub>f</sub> at x/c = 1.25</th></tr></thead><tbody>
+<tr><td>Sol 6.2 (blind)</td><td>12,288</td><td>1,200</td><td>unresolved (3 crossings)</td><td>—</td><td>0.06796</td><td>1.5404</td><td>7 / 135</td><td>−1.729</td></tr>
+<tr><td>Opus 5.5 (blind)</td><td>12,288</td><td>1,200</td><td>unresolved (2 crossings)</td><td>—</td><td>0.07473</td><td>1.6319</td><td>6 / 135</td><td>−1.879</td></tr>
+<tr><td>Sol 6.2 (stable)</td><td>12,288</td><td>6,000</td><td>1.2847</td><td>+0.1847</td><td>0.04284</td><td>0.8083</td><td>9 / 135</td><td>−0.234</td></tr>
+<tr><td>Opus 5.5 (stable)</td><td>12,288</td><td>6,000</td><td>1.2919</td><td>+0.1919</td><td>0.04483</td><td>0.8255</td><td>9 / 135</td><td>−0.290</td></tr>
+<tr><td><strong>Sol 6.2 (refined)</strong></td><td><strong>27,648</strong></td><td><strong>6,000</strong></td><td><strong>1.3015</strong></td><td><strong>+0.2015</strong></td><td><strong>0.04246</strong></td><td><strong>0.8156</strong></td><td><strong>9 / 135</strong></td><td><strong>−0.353</strong></td></tr>
+<tr><td><strong>Opus 5.5 (refined)</strong></td><td><strong>27,648</strong></td><td><strong>6,000</strong></td><td><strong>1.3079</strong></td><td><strong>+0.2079</strong></td><td><strong>0.04346</strong></td><td><strong>0.8259</strong></td><td><strong>9 / 135</strong></td><td><strong>−0.399</strong></td></tr>
+<tr><td>Wind tunnel (PIV / OFI)</td><td>—</td><td>—</td><td>1.10 ± 0.005</td><td>0</td><td>—</td><td>—</td><td>135 total</td><td>+1.270 ± 0.030</td></tr>
+</tbody></table></div>
+<figure><img src="fine_vs_coarse.png" alt="Coarse (12,288-cell) and fine (27,648-cell) reattachment and wall-friction comparison at 6,000 iterations for Sol 6.2 and Opus 5.5."><figcaption><b>Figure 2.</b> Coarse vs. fine wall-friction and reattachment comparison at 6,000 iterations. Refinement shifted reattachment downstream by ~0.016 chord on both meshes, leaving both ~0.20 chord past tunnel PIV with 134/135 shared-direction misses.</figcaption></figure>
+<figure><img src="convergence.png" alt="Matched fixed-mesh convergence histories from 1,200 to 6,000 iterations for Sol 6.2 and Opus 5.5."><figcaption><b>Figure 3.</b> Matched fixed-mesh convergence histories from 1,200 to 6,000 iterations.</figcaption></figure>
+<h3>3. Token efficiency &amp; compute</h3>
+<p>For the two blinded mesh-design turns, Sol 6.2 used 1 min 45 s active model time at an estimated <strong>$0.059</strong> (~3.4¢/min) vs. Claude Opus 5.5’s 2 min 38 s at <strong>$0.397</strong> (~15.1¢/min)—an <strong>85%</strong> reduction in mesh-design token spend. On 1 CPU each, Sol’s refined mesh passed the three-window output-stability gate at iteration 4,700 (19.93 extra minutes wall time to 6,000) vs. iteration 4,800 (26.46 extra minutes) for Opus 5.5.</p>
+<h3>References and full archive</h3><ol class="refs">
 <li>J. W. Naughton, S. Viken and D. Greenblatt. “Skin Friction Measurements on the NASA Hump Model.” <i>AIAA Journal</i> 44(6), 1255–1265 (2006). <a href="https://doi.org/10.2514/1.14192">doi:10.2514/1.14192</a>.</li>
 <li>D. Greenblatt et al. “Experimental Investigation of Separation Control Part 1: Baseline and Steady Suction.” <i>AIAA Journal</i> 44(12), 2755–2767 (2006). <a href="https://doi.org/10.2514/1.13817">doi:10.2514/1.13817</a>.</li>
-<li>NASA Langley Turbulence Modeling Resource. <a href="https://tmbwg.github.io/turbmodels/nasahump_val.html">2D NASA Wall-Mounted Hump Validation Case</a>.</li>
+<li>NASA Langley Turbulence Modeling Resource. <a href="https://tmbwg.github.io/turbmodels/nasahump_val.html">2D NASA Wall-Mounted Hump Validation Case</a> &amp; <a href="https://tmbwg.github.io/turbmodels/Other_exp_Data/CFDVAL2004/case3expdata.html">CFDVAL2004 Workshop Archive</a>.</li>
 </ol>
-<p class="note"><a href="benchmark-data.zip">Download benchmark-data.zip</a> for the summary metrics JSON, published notes, and figure.</p>
+<p class="note"><a href="benchmark-data.zip">Download benchmark-data.zip</a> for the input-only brief, protocol &amp; commissioning amendment, both trial and final JSON decisions, diagnostic feedback texts, SHA-256 manifests (<a href="seal.json">seal.json</a> + continuation hashes), OpenFOAM case generator (<code>run.py</code>), scorers (<code>score.py</code>, <code>score_continuation.py</code>, <code>score_fine.py</code>), checkpoint histories (<code>scores.json</code>), and all 126-tap / 135-station signed deltas (<a href="station_deltas_fine.csv">station_deltas_fine.csv</a>).</p>
 <p class="note"><strong>Series navigation:</strong>
 <a href="/software/ai-engineering-recap/">Weeks 1–5 Recap</a> ·
 <a href="/research/week-1-sol-vs-astra/">Week 1 (Backstep)</a> ·
@@ -52,5 +66,5 @@
 <a href="/research/week-4-astra-vs-neon-cylinder/">Week 4 (Cylinder + CHT)</a> ·
 <a href="/research/week-5-neon-vs-opus-naca4412/">Week 5 (NACA 4412)</a></p>
 </section>
-<section class="sheet web-only"><h2>Wall-shear comparison video</h2><video controls muted loop playsinline preload="metadata" poster="week3_wall_shear.png" aria-label="Animated wall-shear comparison for Sol vs Opus 5.5 on the NASA wall-mounted hump"><source src="week3_wall_shear.mp4" type="video/mp4"></video></section>
+<section class="sheet web-only"><h2>Wall-shear comparison animation</h2><video controls muted loop playsinline preload="metadata" poster="week3_wall_shear.png" aria-label="Animated wall-shear comparison for Sol vs Opus 5.5 on the NASA wall-mounted hump"><source src="week3_wall_shear.mp4" type="video/mp4"></video></section>
 </main><footer><a href="/#research">Return to Alex Blythe’s research</a></footer></body></html>
