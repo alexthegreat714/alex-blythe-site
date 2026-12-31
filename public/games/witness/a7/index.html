@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Witness A7 · A Morning in Capernaum</title>
+<link rel="canonical" href="https://alex-blythe.com/games/witness/a7/">
+<meta name="description" content="Watch the storm at Nahum’s stall, compare two Unreal Engine builds and download The Witness A7 for Windows.">
+<meta property="og:title" content="The Witness A7 · A Morning in Capernaum">
+<meta property="og:description" content="Rain is coming. Will you help Nahum save his catch? Watch the gameplay and play First Basket on Windows.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alex-blythe.com/games/witness/a7/">
+<meta property="og:image" content="https://alex-blythe.com/games/witness/a7/catch.png">
+<meta name="theme-color" content="#0b171b">
+<style>
+  :root {
+    --ink:#0b171b; --pale:#f5eedf; --sand:#e8c589; --muted:#b0c0c0;
+    --rule:#35474a; --paper:Georgia, "Times New Roman", serif;
+    --space:clamp(18px,4.5vw,72px);
+    font:16px/1.55 "Segoe UI", system-ui, sans-serif;
+    color:var(--pale); background:var(--ink);
+  }
+  * {box-sizing:border-box}
+  body,h1,h2,h3,p,figure {margin:0}
+  body {background:radial-gradient(ellipse 86% 650px at 74% 0,#203c40,transparent)}
+  main,header,footer {width:min(1250px,100% - var(--space)*2);margin:auto}
+  a {color:inherit;text-underline-offset:.23em}
+  a:hover,button:hover {color:white}
+  a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid var(--sand);outline-offset:4px}
+  button {font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  header,nav,.brand,.heading,.line,footer,.controls {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  header,footer,.heading,.line,.controls {justify-content:space-between}
+  header {min-height:80px;padding:16px 0;border-bottom:1px solid var(--rule)}
+  .brand,nav a {text-decoration:none}
+  .brand {font:1.34rem var(--paper);gap:.73rem;letter-spacing:.02em}
+  .brand svg {width:39px;height:39px;stroke:var(--sand);stroke-width:1.4;fill:none}
+  .brand span {border-left:1px solid #58706f;padding-left:13px}
+  nav {gap:clamp(1rem,2.8vw,2.4rem);font-size:.91rem;color:var(--muted)}
+  .meta,.brand span {font:600 .73rem/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--sand)}
+  .meta {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .meta b {width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+  .open {font-size:.9rem;color:var(--sand);text-decoration:none;white-space:nowrap}
+  .open::after {content:" ↗";font-size:1em}
+  .heading {align-items:end;margin-bottom:1.2rem;gap:.6rem}
+  h1,h2,h3 {font:normal 1.6rem/1.13 var(--paper);text-wrap:balance}
+  h1 {font-size:clamp(2.4rem,5vw,4.5rem);letter-spacing:-.035em;margin:.48rem 0 .24rem}
+  h2 {font-size:clamp(2rem,4vw,3rem);margin:.4rem 0}
+  h3 {font-size:clamp(1.4rem,2.6vw,1.85rem)}
+  .description,figcaption p,footer {color:var(--muted);font-size:.96rem}
+  .description {max-width:68ch}
+  main>section {padding:clamp(42px,5.5vw,80px) 0;border-bottom:1px solid var(--rule)}
+  main>section:first-child {padding-top:clamp(23px,3vw,44px)}
+  video,img {width:100%;display:block;aspect-ratio:16/9;background:#061012;object-fit:contain}
+  video {border:1px solid #46595a}
+  video:fullscreen {border:0;width:100%;height:100%}
+  #encounter {max-height:76vh}
+  .line {gap:.55rem 1rem}
+  figcaption .line {margin:.95rem 0 .33rem}
+  .pair,.grid {display:grid;gap:clamp(22px,2.4vw,36px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair {margin-top:clamp(32px,4vw,54px)}
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+  .grid a {display:block;text-decoration:none}
+  .grid a:hover img {outline:2px solid var(--sand)}
+  .grid span {display:flex;justify-content:space-between;align-items:center;margin-top:.55rem;font:1.12rem var(--paper)}
+  .grid span::after {content:"＋";color:var(--sand)}
+  .strip {margin-top:clamp(28px,4vw,46px)}
+  .strip video {aspect-ratio:1920/602}
+  .strip .line {margin:0 0 .85rem}
+  .strip .line>div {display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .strip .line p {font-variant-numeric:tabular-nums}
+  .strip p {margin-top:.48rem}
+  #jump {min-height:42px;color:var(--sand);font-size:.93rem;text-decoration:underline;text-underline-offset:4px}
+  #jump:hover {color:white}
+  footer {padding:1.65rem 0 3.5rem}
+  dialog {width:min(96vw,1600px);max-width:none;max-height:98dvh;margin:auto;color:var(--pale);background:#0e1c20;border:1px solid var(--rule);padding:0}
+  dialog::backdrop {background:#02080af5}
+  body:has(dialog[open]) {overflow:hidden}
+  dialog img {max-height:calc(98dvh - 8.5rem);background:#050909}
+  .controls {padding:.3rem 1rem;gap:.25rem .85rem}
+  .controls button {min-height:42px}
+  #still-title {font-size:1.28rem}
+  #position {color:var(--muted);font-size:.86rem}
+  .controls a {margin-left:auto}
+  #close {font-size:.94rem;color:var(--sand)}
+  .warning {padding:.7rem 0;color:var(--sand)}
+  @media(max-width:840px) {
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #encounter {max-height:none}
+  }
+  @media(max-width:690px) {
+    header {gap:.6rem}
+    nav {width:100%;justify-content:space-between;font-size:.86rem;gap:.25rem}
+    .pair {grid-template-columns:minmax(0,1fr);gap:30px}
+    .grid {gap:20px 14px}
+    .grid span {font-size:1rem}
+    .heading {align-items:start}
+    .meta {font-size:.68rem;gap:9px}
+    .strip .line>div {gap:.38rem .92rem}
+    .controls {padding:.25rem .55rem}
+    .controls button,.controls a {font-size:.85rem}
+    .description,figcaption p {font-size:.91rem}
+    .strip video {min-height:120px}
+  }
+  @media(max-width:420px) {
+    .grid {grid-template-columns:minmax(0,1fr)}
+    .grid span {font-size:1.08rem}
+    #position {display:none}
+    .controls a {margin-left:0}
+  }
+  .get {display:inline-flex;align-items:center;justify-content:center;font-weight:650;text-decoration:none;background:var(--sand);color:var(--ink);padding:.65rem 1rem;border-radius:4px}
+  .get:hover {color:var(--ink);background:var(--pale)}
+  .text-link {text-decoration:none;font-size:.92rem;color:var(--sand)}
+  #download,#notes {display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,1.75fr);gap:clamp(24px,5vw,85px)}
+  .copy {max-width:73ch;color:#c8d3d1}
+  .copy p+p, .copy details {margin-top:1rem}
+  .copy h3 {margin:1.8rem 0 .6rem;color:var(--pale)}
+  .copy strong {color:var(--pale)}
+  .copy summary {cursor:pointer;color:var(--sand)}
+  .copy details p {margin:.75rem 0}
+  .copy code {overflow-wrap:anywhere;font-size:.9rem}
+  #download h2,#notes h2 {margin:.6rem 0 1.25rem}
+  #download .meta, #notes .meta {font-size:.72rem}
+  table {width:100%;border-collapse:collapse;font-size:.96rem;margin:1.2rem 0;font-variant-numeric:tabular-nums}
+  td,th {border-bottom:1px solid var(--rule);text-align:right;padding:.6rem 0 .6rem .55rem}
+  th {font-weight:600;color:var(--pale)}
+  th:first-child,td:first-child {text-align:left;padding-left:0}
+  @media(max-width:740px) {#download,#notes{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px) {nav{font-size:.79rem;gap:.6rem .25rem}nav .get{padding:.5rem .55rem} .text-link{font-size:.86rem}}
+  @media(max-width:370px) {nav a[href="#stills"]{display:none}}
+</style>
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="../" aria-label="The Witness game page">
+    <svg aria-hidden="true" viewBox="0 0 42 42">
+      <path d="M22 2v22M18 7 5 22h13ZM26 10l10 12H26ZM3 26h36l-7 6H10ZM3 36h24m3 0h8M9 40h10"/>
+    </svg>
+    The Witness <span>A7</span>
+  </a>
+  <nav aria-label="Gallery">
+    <a href="#films">Films</a>
+    <a href="#comparisons">Comparisons</a>
+    <a href="#stills">Stills</a>
+    <a href="#notes">Notes</a>
+    <a class="get" href="#download">Download ↓</a>
+  </nav>
+</header>
+<main>
+  <section id="films" aria-labelledby="title">
+    <div class="heading">
+      <div>
+        <p class="meta">The Lake <b></b> Capernaum <b></b> AD 27</p>
+        <h1 id="title">Rain at the fish stall</h1>
+        <p class="description">A basket slips on Nahum’s counter. Reach for it or walk on. He’ll remember the next time you trade.</p>
+      </div>
+      <a class="open" href="rain.mp4" aria-label="Open the encounter film as an MP4">Open MP4</a>
+    </div>
+    <figure>
+      <video id="encounter" src="rain.mp4" poster="before-the-catch.png" controls playsinline preload="metadata" aria-labelledby="title"></video>
+      <figcaption class="line">
+        <p>Unreal Engine gameplay · 30 Hz · Game audio</p>
+        <a href="#download" class="text-link">Play First Basket on Windows ↓</a>
+      </figcaption>
+    </figure>
+    <div class="pair">
+      <figure>
+        <video src="journal.mp4" poster="dawn.png" controls playsinline preload="none" aria-labelledby="interface"></video>
+        <figcaption>
+          <div class="line">
+            <h3 id="interface">Finding your way</h3>
+            <a class="open" href="journal.mp4" aria-label="Open the interface film as an MP4">Open MP4</a>
+          </div>
+          <p>13 s · Silent · From the title screen to the journal, street map and travel kit.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <video src="market.mp4" poster="counter.png" controls playsinline preload="none" aria-labelledby="trade"></video>
+        <figcaption>
+          <div class="line">
+            <h3 id="trade">An ordinary morning</h3>
+            <a class="open" href="market.mp4" aria-label="Open the trade film as an MP4">Open MP4</a>
+          </div>
+          <p>5.8 s · Game audio · Hear how Nahum greets you at the same stall in clear weather.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="download" aria-labelledby="game-title">
+    <div>
+      <p class="meta">Windows 64-bit <b></b> A7</p>
+      <h2 id="game-title">A morning in Capernaum</h2>
+      <a href="https://sky.alex-blythe.com/games/witness/download/windows?rev=a7" class="get" id="windows">Download for Windows · 4.34 GB ↓</a>
+    </div>
+    <div class="copy">
+      <p><strong>Install.</strong> Allow 10 GB free on an NTFS or exFAT drive. Extract the entire ZIP to a new folder. Open <strong>Windows / Witness.exe</strong> with the Engine and Witness folders beside it. You’ll need DirectX 12 and the Microsoft Visual C++ x64 runtime.</p>
+      <p><strong>Try First Basket.</strong> Use the arrow keys and Enter to choose this separate save. Find Nahum’s striped counter. Stay nearby as the morning shower builds, outside a conversation. Face the basket and press <strong>E</strong> as it slips. A second chance comes when the fish spill.</p>
+      <p><strong>Play the campaign.</strong> Continue loads your last Lake checkpoint. New Story starts Night Catch and can replace your Lake save. The earlier Kinneret campaign is in Extras.</p>
+      <details><summary>Verify the A7 download</summary><p>The-Witness-Win64.zip · 4,337,498,497 bytes</p><p>SHA-256</p><code>ba73c55b446c682054d365c2e0585b66716dce6660a535c6f6ff57ec5792b355</code></details>
+    </div>
+  </section>
+  <section id="comparisons" aria-labelledby="compare-title">
+    <p class="meta">A6 on the left <b></b> A7 on the right</p>
+    <h2 id="compare-title">Side by side</h2>
+    <p class="description">All three comparisons run at a fixed 24 Hz. Only A7 audio plays. The street and market comparisons show the fourth A7 build. The ride and rain feature show the fifth. For a closer look on a phone, turn it sideways and use full screen.</p>
+    <figure class="strip">
+      <div class="line">
+        <div><h3 id="ride-title">Whistle and ride</h3><span class="meta">20 s</span></div>
+        <a href="ride-comparison.mp4" class="open" aria-label="Open the riding comparison as an MP4">Open MP4</a>
+      </div>
+      <video id="ride" src="ride-comparison.mp4" controls playsinline preload="none" aria-labelledby="ride-title"></video>
+      <figcaption class="line">
+        <p>Watch the flock scatter, then follow the rider’s weight as he takes his seat. <a class="open" href="dismount.mp4">Side view of the dismount</a></p>
+        <button type="button" id="jump" aria-controls="ride" hidden>Play from the mount · 0:16</button>
+      </figcaption>
+    </figure>
+    <figure class="strip">
+      <div class="line">
+        <div><h3 id="street-title">The shore road</h3><span class="meta">9.5 s</span></div>
+        <a class="open" href="street-comparison.mp4" aria-label="Open the street comparison as an MP4">Open MP4</a>
+      </div>
+      <video src="street-comparison.mp4" controls playsinline preload="none" aria-labelledby="street-title"></video>
+      <figcaption><p>Follow the player’s feet against the road as the camera moves through town.</p></figcaption>
+    </figure>
+    <figure class="strip">
+      <div class="line">
+        <div><h3 id="market-title">The basket in the rain</h3><span class="meta">6.9 s</span></div>
+        <a class="open" href="storm-comparison.mp4" aria-label="Open the market comparison as an MP4">Open MP4</a>
+      </div>
+      <video src="storm-comparison.mp4" controls playsinline preload="none" aria-labelledby="market-title"></video>
+      <figcaption><p>Compare the timing of the prompt, the reach across the counter and Nahum’s reply.</p></figcaption>
+    </figure>
+  </section>
+  <section id="stills" aria-labelledby="stills-title">
+    <div class="heading">
+      <div>
+        <p class="meta">Captured in Unreal Engine</p>
+        <h2 id="stills-title">Still frames</h2>
+        <p class="description">Select a frame to enlarge it or open the original PNG.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <a href="catch.png">
+        <img src="catch.png" loading="lazy" alt="The player reaches across the counter as Nahum steadies a basket of fish.">
+        <span>The catch</span>
+      </a>
+      <a href="nahum.png">
+        <img src="nahum.png" loading="lazy" alt="Nahum thanks the player beneath the awning, with moored boats behind him.">
+        <span>Nahum’s reply</span>
+      </a>
+      <a href="capernaum.png">
+        <img src="capernaum.png" loading="lazy" alt="An illustrated map of Capernaum with courtyards, roads, jetties and marked destinations.">
+        <span>Capernaum</span>
+      </a>
+      <a href="notebook.png">
+        <img src="notebook.png" loading="lazy" alt="The open journal at the second hour, with mission notes, a verse reference and the purse.">
+        <span>The journal</span>
+      </a>
+      <a href="travel-kit.png">
+        <img src="travel-kit.png" loading="lazy" alt="The oil lamp selected on the four-part travel wheel in the street.">
+        <span>The travel kit</span>
+      </a>
+      <a href="dawn.png">
+        <img src="dawn.png" loading="lazy" alt="A sailboat silhouetted against the hills behind the opening menu.">
+        <span>First light</span>
+      </a>
+    </div>
+  </section>
+  <section id="notes" aria-labelledby="changes">
+    <div><p class="meta">A7 <b></b> Release notes</p><h2 id="changes">What changed</h2><a class="text-link" href="#download">Play on Windows ↑</a></div>
+    <div class="copy">
+      <p><strong>Nahum remembers.</strong> Save the basket or catch the fish and you can earn a discount on your next purchase. If he loses his stock, he closes at noon. Bring him a spare basket the following morning to make up for the loss. Walk away from a conversation about stock or price and return within a minute of play to pick it up again.</p>
+      <h3>A quieter walk through town</h3>
+      <p>The title looks out over the lake at your saved hour. In town, hold <strong>B</strong> for your bearings or choose Guided in the pause menu. Press <strong>Escape</strong> for settings. Hold <strong>Tab</strong> to choose the lamp, whistle, notebook or map with the arrows or mouse wheel. Release to use it.</p>
+      <p><strong>J</strong> opens the handwritten journal. <strong>M</strong> brings up the map and <strong>Z</strong> changes scale. The local chart follows the actual courtyards, piers and roads. Unexplored ground stays covered. Reading pauses time. To sleep, go home to your mat.</p>
+      <h3>Voices under the awning</h3>
+      <p>Nahum has twelve generated voice clips. His voice follows him in space and his jaw follows the recording. Walls soften his voice. Rain, shoreline noise and market chatter ease during speech. Some dialogue remains subtitled only, and the rain can still mask his quieter reply.</p>
+      <h3>From the saddle to the street</h3>
+      <p>Call the donkey with <strong>T</strong> and mount with <strong>R</strong>. The rider braces his shoulders, reaches for the neck and lifts his hip as his knee crosses the saddle. The tunic folds around the moving knee. Watch the <a href="dismount.mp4">side view</a> for the remaining cloth intersections at the shin and hip.</p>
+      <p>At eleven gates and nine market stalls, sediment and runoff gather around groups of partly buried stone chips. The street pass adds 2,634 fragments in eight batches. Birds, boats, hearths and lamps also received changes to how they update.</p>
+      <h3>How it ran</h3>
+      <p>Four short, uncapped walking runs on an RTX 3090 used 1920 × 1080, DirectX 12 and software Lumen. We alternated builds in A6, A7, A7, A6 order. Each run included 60 warmup frames and 151 measured intervals, without recording video.</p>
+      <table aria-label="Walking test results"><thead><tr><th scope="col">Walking test</th><th scope="col">A6</th><th scope="col">A7</th></tr></thead><tbody>
+        <tr><td>Average FPS</td><td>31.64</td><td>36.48</td></tr>
+        <tr><td>Median frame</td><td>29.75 ms</td><td>25.92 ms</td></tr>
+        <tr><td>95th percentile</td><td>49.67 ms</td><td>41.68 ms</td></tr>
+        <tr><td>Frames over 50 ms</td><td>15 of 302</td><td>7 of 302</td></tr>
+      </tbody></table>
+      <p>The faster run covered less ground over the same number of frames. On the first five metres, A6 averaged 30.06 FPS and A7 averaged 35.91 FPS. The target remains 60 FPS. Other areas, machines and background activity can change performance.</p>
+      <details><summary>How we tested and filmed this alpha</summary>
+        <p>Seven automated test groups passed, including 17,112 schedule checks across six settlements, the market outcomes, donkey recall, timekeeping and the opening campaign through Death and Taxes. The full campaign and controller-only play remain unverified. You’ll still see repeated character models and stiff clothing.</p>
+        <p>The films show Unreal Engine gameplay with scripted controls at fixed time steps. The shower was triggered on day eight for a repeatable comparison. First Basket lets you encounter it on day one. The clear-weather conversation and two shorter comparisons use the fourth A7 candidate. The main rain film, journal and riding clips use the fifth, the downloadable build.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="../">← The Witness</a>
+  <a href="../#rev-04">Previous releases</a>
+  <a href="#top">Back to the lake ↑</a>
+</footer>
+<dialog id="viewer" aria-labelledby="still-title">
+  <div class="controls">
+    <h2 id="still-title" aria-live="polite">Still frame</h2>
+    <button type="button" id="close" autofocus>Close ×</button>
+  </div>
+  <img id="full" src="catch.png" loading="lazy" alt="">
+  <div class="controls">
+    <button type="button" id="previous">← Previous</button>
+    <span id="position"></span>
+    <button type="button" id="next">Next →</button>
+    <a id="original" class="open" href="catch.png">Open PNG</a>
+  </div>
+</dialog>
+<script>
+  const byId = id => document.getElementById(id);
+  const videos = [...document.querySelectorAll("video")];
+  function pauseOthers(current) {
+    for (const clip of videos) if (clip !== current && !clip.paused) clip.pause();
+  }
+  for (const clip of videos) {
+    clip.addEventListener("play", () => pauseOthers(clip));
+    const warn = () => {
+      if (clip.parentNode.querySelector(".warning")) return;
+      const p = document.createElement("p");
+      p.className = "warning";
+      p.textContent = "Playback failed. Try the Open MP4 link to watch this clip directly.";
+      clip.after(p);
+    };
+    clip.addEventListener("error", warn);
+    if (clip.error) warn();
+  }
+  const ride = byId("ride");
+  const jump = byId("jump");
+  jump.hidden = false;
+  jump.addEventListener("click", () => {
+    ride.currentTime = 16;
+    ride.play().catch(() => ride.focus());
+  });
+  const viewer = byId("viewer");
+  const stills = [...document.querySelectorAll(".grid a")];
+  let index = 0;
+  function showStill(n) {
+    index = (n + stills.length) % stills.length;
+    const link = stills[index];
+    const source = link.getAttribute("href");
+    byId("full").src = source;
+    byId("full").alt = link.querySelector("img").alt;
+    byId("original").href = source;
+    byId("still-title").textContent = link.querySelector("span").textContent;
+    byId("position").textContent = (index + 1) + " / " + stills.length;
+  }
+  if (typeof viewer.showModal === "function") {
+    stills.forEach((link,n) => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      pauseOthers();
+      showStill(n);
+      viewer.showModal();
+    }));
+    byId("previous").addEventListener("click", () => showStill(index - 1));
+    byId("next").addEventListener("click", () => showStill(index + 1));
+    byId("close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") showStill(index - 1);
+      if (event.key === "ArrowRight") showStill(index + 1);
+    });
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
+</body>
+</html>
